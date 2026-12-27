@@ -3,7 +3,7 @@ using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Read;
 using Unova.Web.Services;
 
-namespace Unova.Web.Components.Pages.Admin;
+namespace Unova.Web.Components.Pages.Collection;
 
 public partial class Books
 {

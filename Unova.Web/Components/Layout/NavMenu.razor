@@ -9,14 +9,16 @@
         <MudNavLink Href="/admin/reservas" Icon="@Icons.Material.Outlined.Event">Reservas</MudNavLink>
         <MudNavLink Href="/admin/inventarios" Icon="@Icons.Material.Outlined.Inventory2">Inventarios</MudNavLink>
         <MudNavLink Href="/admin/usuarios" Icon="@Icons.Material.Outlined.People">Usuarios</MudNavLink>
+    </AuthorizeView>
 
-        <p class="nav-title">Fondo</p>
-        <MudNavLink Href="/admin/libros" Icon="@Icons.Material.Outlined.Book">Libros</MudNavLink>
-        <MudNavLink Href="/admin/ejemplares" Icon="@Icons.Material.Outlined.LibraryBooks">Ejemplares</MudNavLink>
-        <MudNavLink Href="/admin/autores" Icon="@Icons.Material.Outlined.HistoryEdu">Autores</MudNavLink>
-        <MudNavLink Href="/admin/categorias" Icon="@Icons.Material.Outlined.Category">Categorías</MudNavLink>
-        <MudNavLink Href="/admin/ubicaciones" Icon="@Icons.Material.Outlined.TableRows">Ubicaciones</MudNavLink>
+    <p class="nav-title">Fondo</p>
+    <MudNavLink Href="/admin/libros" Icon="@Icons.Material.Outlined.Book">Libros</MudNavLink>
+    <MudNavLink Href="/admin/ejemplares" Icon="@Icons.Material.Outlined.LibraryBooks">Ejemplares</MudNavLink>
+    <MudNavLink Href="/admin/autores" Icon="@Icons.Material.Outlined.HistoryEdu">Autores</MudNavLink>
+    <MudNavLink Href="/admin/categorias" Icon="@Icons.Material.Outlined.Category">Categorías</MudNavLink>
+    <MudNavLink Href="/admin/ubicaciones" Icon="@Icons.Material.Outlined.TableRows">Ubicaciones</MudNavLink>
 
+    <AuthorizeView Policy="admin">
         <p class="nav-title">Configuración</p>
         <MudNavLink Href="/admin/direcciones" Icon="@Icons.Material.Outlined.Place">Direcciones</MudNavLink>
         <MudNavLink Href="/admin/idiomas" Icon="@Icons.Material.Outlined.Language">Idiomas</MudNavLink>

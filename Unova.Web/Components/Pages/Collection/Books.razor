@@ -1,6 +1,6 @@
 @page "/admin/libros"
 
-<CrudPage T="BookReadDto" TForm="BookCreateDto" Title="Libros" Endpoint="api/books"
+<CrudPage T="BookReadDto" TForm="BookCreateDto" Title="Libros" Endpoint="api/books" ExportEntity="books"
           NewText="Nuevo libro" EditText="Editar libro" Name="x => x.Title" SearchText="@(x => $"{x.Title} {x.AuthorName} {x.CategoryName} {x.ISBN}")"
           NewForm="() => new() { PublicationAt = DateTime.UtcNow.Date }" ToForm="ToForm" LoadLookups="LoadLookups"
           DeleteNote="Solo se puede eliminar si no tiene ejemplares ni inventarios. No se puede deshacer.">

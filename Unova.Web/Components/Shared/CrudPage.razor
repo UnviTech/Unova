@@ -4,7 +4,7 @@
 @inherits ApiComponent
 
 <PageHeader Title="@Title" Text="@Text">
-    @if (NewForm is not null)
+    @if (isAdmin && NewForm is not null)
     {
         <MudButton Color="Color.Primary" Variant="Variant.Filled" StartIcon="@Icons.Material.Outlined.Add"
                    Disabled="Loading || Error is not null" OnClick="() => Open(null)">@NewText</MudButton>
@@ -17,12 +17,20 @@
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Search"
                       Variant="Variant.Outlined" Margin="Margin.Dense" Class="toolbar-search" aria-label="Buscar" />
         @Filters
+        @if (ExportEntity is not null)
+        {
+            <MudMenu Label="Exportar" StartIcon="@Icons.Material.Outlined.FileDownload" Variant="Variant.Outlined" Class="ms-auto flex-none"
+                     AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+                <MudMenuItem OnClick="@(() => Export("excel"))">Excel</MudMenuItem>
+                <MudMenuItem OnClick="@(() => Export("csv"))">CSV</MudMenuItem>
+            </MudMenu>
+        }
     </div>
     <MudDataGrid T="T" Items="items" QuickFilter="Visible" Elevation="0" Hover="true" Dense="true" Class="grid"
                  SortMode="SortMode.Single" Filterable="false" ShowColumnOptions="false" ShowMenuIcon="false" RowsPerPage="25">
         <Columns>
             @Columns
-            <TemplateColumn Title="Acciones" Sortable="false" CellClass="actions" HeaderClass="actions">
+            <TemplateColumn Title="Acciones" Hidden="!isAdmin" Sortable="false" CellClass="actions" HeaderClass="actions">
                 <CellTemplate Context="cell">
                     @if (RowActions is not null)
                     {

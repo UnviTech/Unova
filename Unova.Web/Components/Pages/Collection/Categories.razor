@@ -1,6 +1,6 @@
 @page "/admin/categorias"
 
-<CrudPage T="CategoryReadDto" TForm="CategoryCreateDto" Title="Categorías" Endpoint="api/categories"
+<CrudPage T="CategoryReadDto" TForm="CategoryCreateDto" Title="Categorías" Endpoint="api/categories" ExportEntity="categories"
           NewText="Nueva categoría" EditText="Editar categoría" Name="x => x.Name"
           NewForm="() => new()" ToForm="x => new() { Name = x.Name }"
           DeleteNote="Solo se puede eliminar si no tiene libros. No se puede deshacer.">

@@ -1,6 +1,6 @@
 @page "/admin/ejemplares"
 
-<CrudPage T="CopyReadDto" TForm="CopyUpdateDto" Title="Ejemplares" Endpoint="api/copies"
+<CrudPage T="CopyReadDto" TForm="CopyUpdateDto" Title="Ejemplares" Endpoint="api/copies" ExportEntity="copies"
           NewText="Nuevo ejemplar" EditText="Editar ejemplar" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.BookTitle} {x.LocationCode} {x.LocationName}")"
           NewForm="() => new()" ToForm="x => new() { Code = x.Code, BookID = x.BookID, LocationID = x.LocationID, IsActive = x.IsActive }"
           LoadLookups="LoadLookups" Filter="x => state == 0 || State(x) == state"

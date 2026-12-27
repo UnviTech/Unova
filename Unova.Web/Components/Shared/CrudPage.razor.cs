@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using MudBlazor;
 using Unova.Web.Services;
 
@@ -6,6 +7,12 @@ namespace Unova.Web.Components.Shared;
 
 public partial class CrudPage<T, TForm>
 {
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    [CascadingParameter] private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    //Sin rol admin el listado es de solo lectura, igual que en la API
+    private bool isAdmin;
     private List<T> items = [];
     private string? query;
 
@@ -31,8 +38,13 @@ public partial class CrudPage<T, TForm>
     [Parameter] public bool CanDelete { get; set; } = true;
     [Parameter] public string DeleteNote { get; set; } = "No se puede deshacer.";
 
+    //Entidad de api/export. Sin ella no se muestra el boton
+    [Parameter] public string? ExportEntity { get; set; }
+
     protected override async Task Load()
     {
+        isAdmin = (await Authentication).User.HasClaim(x => x.Type == "admin");
+
         var lookups = LoadLookups?.Invoke() ?? Task.CompletedTask;
         var list = Api.List<T>(Endpoint);
         await Task.WhenAll(lookups, list);
@@ -71,6 +83,9 @@ public partial class CrudPage<T, TForm>
         var body = ToBody?.Invoke(form) ?? form.Model;
         return item is null ? Api.Post(Endpoint, body) : Api.Put($"{Endpoint}/{item.ID}", body);
     }
+
+    //El navegador descarga el archivo sin salir de la pagina
+    private void Export(string format) => Navigation.NavigateTo($"/exportar/{format}/{ExportEntity}", forceLoad: true);
 
     private async Task Delete(T item)
     {

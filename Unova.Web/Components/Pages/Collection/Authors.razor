@@ -1,6 +1,6 @@
 @page "/admin/autores"
 
-<CrudPage T="AuthorReadDto" TForm="AuthorCreateDto" Title="Autores" Endpoint="api/authors"
+<CrudPage T="AuthorReadDto" TForm="AuthorCreateDto" Title="Autores" Endpoint="api/authors" ExportEntity="authors"
           NewText="Nuevo autor" EditText="Editar autor" Name="x => x.FullName" SearchText="@(x => $"{x.Code} {x.FullName}")"
           NewForm="() => new()" ToForm="x => new() { Code = x.Code, FirstName = x.FirstName, LastName = x.LastName }"
           DeleteNote="Solo se puede eliminar si no tiene libros. No se puede deshacer.">

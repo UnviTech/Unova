@@ -50,6 +50,7 @@ API REST en ASP.NET Core y aplicación web en Blazor.
 | 📅 **Reservas** | Un ejemplar solo puede tener **una reserva activa**, garantizado por un índice único en base de datos aunque lleguen peticiones simultáneas. |
 | ⏰ **Caducidad automática** | Un servicio en segundo plano marca como expiradas las reservas no recogidas a tiempo (3 días). |
 | 📊 **Inventarios** | Recuento de ejemplares totales, activos, inactivos, reservados y disponibles por libro. |
+| 📤 **Exportación** | Libros, ejemplares, ubicaciones, categorías y autores en Excel o CSV, desde cada listado. |
 | 🔐 **Seguridad** | JWT + ASP.NET Identity, con roles **usuario** y **admin**. Las reservas se asignan siempre al usuario del token. |
 | 👤 **Baja lógica** | Los usuarios no se borran: se dan de baja y pueden reactivarse, sin perder su historial. |
 | 🌍 **Multiidioma** | Recursos de texto traducibles según el idioma de cada usuario (ES, EN, EU, FR). |
@@ -205,6 +206,7 @@ Authorization: Bearer <token>
 |---|:---:|:---:|
 | Registrarse e iniciar sesión | ✅ | ✅ |
 | Consultar el catálogo (libros, ejemplares, autores, categorías, idiomas, ubicaciones, direcciones, recursos) | ✅ | ✅ |
+| Exportar libros, ejemplares, ubicaciones, categorías y autores a Excel o CSV | ✅ | ✅ |
 | Crear, editar y eliminar en el catálogo | ❌ | ✅ |
 | Editar su propio nombre de usuario e idioma | ✅ | ✅ |
 | Reservar, ver y cancelar **sus** reservas | ✅ | ✅ |
@@ -318,6 +320,18 @@ Todos siguen el mismo patrón:
 | `GET` | `/api/inventories/detail/{id}` | 🛡️ | Detalle con libro y usuario |
 | `POST` | `/api/inventories` | 🛡️ | Hace el recuento de un libro |
 | `DELETE` | `/api/inventories/{id}` | 🛡️ | Eliminar |
+
+</details>
+
+<details>
+<summary>📤 <b>Exportación</b> · <code>/api/export</code></summary>
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|:---:|---|
+| `GET` | `/api/export/excel/{entity}` | 🔑 | Excel de una entidad |
+| `GET` | `/api/export/csv/{entity}` | 🔑 | CSV de una entidad (separado por `;`, UTF-8) |
+
+**Entidades:** `books` · `copies` · `locations` · `categories` · `authors`
 
 </details>
 
@@ -440,6 +454,7 @@ Todos los errores devuelven el mismo formato:
 - [ ] Tests automáticos (xUnit + `WebApplicationFactory`)
 - [x] Endpoints de edición (`PUT`)
 - [x] Frontend en Blazor
+- [x] Exportación a Excel y CSV
 - [ ] Préstamo y devolución de ejemplares
 - [x] Cancelar reservas sin borrarlas (estado `Cancelled`)
 - [ ] Bloqueo de cuenta tras varios intentos fallidos

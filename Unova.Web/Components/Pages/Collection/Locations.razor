@@ -1,6 +1,6 @@
 @page "/admin/ubicaciones"
 
-<CrudPage T="LocationReadDto" TForm="LocationCreateDto" Title="Ubicaciones" Endpoint="api/locations"
+<CrudPage T="LocationReadDto" TForm="LocationCreateDto" Title="Ubicaciones" Endpoint="api/locations" ExportEntity="locations"
           NewText="Nueva ubicación" EditText="Editar ubicación" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.Location}")"
           NewForm="() => new() { Limit = 5 }" ToForm="x => new() { Code = x.Code, Aisle = x.Aisle, Shelf = x.Shelf, Column = x.Column, Limit = x.Limit }"
           DeleteNote="Solo se puede eliminar si está vacía. No se puede deshacer.">
