@@ -26,38 +26,6 @@ public class AuthService : IAuthService
         _context = context;
     }
 
-    public async Task<AuthResponse> Register(UserCreateDto dto)
-    {
-        //Si el email ya consta en la base de datos, lanzamos badrequest
-        var emailUnique = await _userManager.FindByEmailAsync(dto.Email);
-        if (emailUnique is not null)
-            throw new BadRequestException($"El email {dto.Email} ya está registrado");
-
-        //Si el CIF ya consta en la base de datos, lanzamos badrequest
-        var cifUnique = await _userManager.Users.AnyAsync(x => x.CIF.Equals(dto.CIF));
-        if (cifUnique)
-            throw new BadRequestException($"El CIF {dto.CIF} ya está registrado");
-
-        var languageExists = await _context.Languages.AnyAsync(x => x.ID == dto.LanguageID);
-
-        if (!languageExists)
-            throw new NotFoundException($"El idioma con ID {dto.LanguageID} no existe");
-
-        var user = new User
-        {
-            CIF = dto.CIF,
-            LanguageID = dto.LanguageID,
-            UserName = dto.UserName,
-            Email = dto.Email
-        };
-
-        var result = await _userManager.CreateAsync(user, dto.Password);
-        if (!result.Succeeded)
-            throw new BadRequestException($"No se pudo crear el usuario: {string.Join(", ", result.Errors.Select(x => x.Description))}");
-
-        return await GetJwtToken(dto.Email);
-    }
-
     public async Task<AuthResponse> Login(LoginDto dto)
     {
         const string LOGIN_ERROR_MSG = "Email o contraseña incorrectos";

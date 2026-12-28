@@ -9,7 +9,7 @@ public static class ExportEndpoints
     public static void MapExportEndpoints(this WebApplication app)
     {
         app.MapGet("/exportar/{format}/{entity}", (HttpContext context, IHttpClientFactory factory, string format, string entity) =>
-            Download(context, factory, $"api/export/{Uri.EscapeDataString(format)}/{Uri.EscapeDataString(entity)}")).RequireAuthorization();
+            Download(context, factory, $"api/export/{Uri.EscapeDataString(format)}/{Uri.EscapeDataString(entity)}")).RequireAuthorization("admin");
     }
 
     private static async Task<IResult> Download(HttpContext context, IHttpClientFactory factory, string path)
@@ -23,6 +23,9 @@ public static class ExportEndpoints
 
             if (response.StatusCode == HttpStatusCode.Unauthorized)
                 return Results.LocalRedirect("/account/expired");
+
+            if (response.StatusCode == HttpStatusCode.Forbidden)
+                return Results.LocalRedirect("/sin-permiso");
 
             response.EnsureSuccessStatusCode();
 

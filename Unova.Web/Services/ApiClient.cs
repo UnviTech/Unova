@@ -32,7 +32,7 @@ public class ApiClient(
     public async Task Delete(string path) =>
         (await Send(HttpMethod.Delete, path, null, await CurrentToken())).Dispose();
 
-    //Para el inicio de sesion y el registro, cuando todavia no hay cookie
+    //Para el inicio de sesion, cuando todavia no hay cookie
     public async Task<T> GetWithToken<T>(string path, string? token)
     {
         using var response = await Send(HttpMethod.Get, path, null, token);

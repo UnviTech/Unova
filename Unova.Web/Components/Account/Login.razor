@@ -22,7 +22,8 @@ else if (Expired)
     <label for="password">Contraseña</label>
     <div class="pwd-field">
         <InputText id="password" type="password" autocomplete="current-password" @bind-Value="Input.Password" />
-        <button type="button" class="pwd-toggle" aria-label="Mostrar contraseña" aria-controls="password" aria-pressed="false">
+        <button type="button" class="pwd-toggle" aria-label="Mostrar contraseña" aria-controls="password"
+                aria-pressed="false">
             <MudIcon Icon="@Icons.Material.Outlined.VisibilityOff" Class="pwd-closed" />
             <MudIcon Icon="@Icons.Material.Outlined.Visibility" Class="pwd-open" />
         </button>
@@ -32,4 +33,4 @@ else if (Expired)
     <button type="submit">Iniciar sesión</button>
 </EditForm>
 
-<p>¿No tienes cuenta? <a href="/registro">Crea una</a></p>
+<p>¿No tienes cuenta? Pídesela a un administrador. O bien, envía un email a unovaof.gmail.com.</p>

@@ -8,7 +8,7 @@ public partial class App
 {
     [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
 
-    //Login y registro son estaticos porque tienen que escribir la cookie en la respuesta
+    //Login es estatico porque tiene que escribir la cookie en la respuesta
     private IComponentRenderMode? Mode => HttpContext.AcceptsInteractiveRouting()
         ? new InteractiveServerRenderMode(prerender: false)
         : null;

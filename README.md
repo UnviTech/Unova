@@ -50,8 +50,8 @@ API REST en ASP.NET Core y aplicación web en Blazor.
 | 📅 **Reservas** | Un ejemplar solo puede tener **una reserva activa**, garantizado por un índice único en base de datos aunque lleguen peticiones simultáneas. |
 | ⏰ **Caducidad automática** | Un servicio en segundo plano marca como expiradas las reservas no recogidas a tiempo (3 días). |
 | 📊 **Inventarios** | Recuento de ejemplares totales, activos, inactivos, reservados y disponibles por libro. |
-| 📤 **Exportación** | Libros, ejemplares, ubicaciones, categorías y autores en Excel o CSV, desde cada listado. |
-| 🔐 **Seguridad** | JWT + ASP.NET Identity, con roles **usuario** y **admin**. Las reservas se asignan siempre al usuario del token. |
+| 📤 **Exportación** | Libros, ejemplares, ubicaciones, categorías y autores en Excel o CSV, solo para administradores. |
+| 🔐 **Seguridad** | JWT + ASP.NET Identity, con roles **usuario** y **admin**. Solo los administradores pueden exportar datos y crear usuarios. Las reservas se asignan siempre al usuario del token. |
 | 👤 **Baja lógica** | Los usuarios no se borran: se dan de baja y pueden reactivarse, sin perder su historial. |
 | 🌍 **Multiidioma** | Recursos de texto traducibles según el idioma de cada usuario (ES, EN, EU, FR). |
 | 🖥️ **Aplicación web** | Frontend en Blazor con catálogo y reservas para usuarios, y panel de administración. Tema claro y oscuro, adaptado a móvil. |
@@ -196,7 +196,7 @@ stateDiagram-v2
 
 ## 🔐 Autenticación y roles
 
-La API usa **JWT Bearer**. Obtén el token con `POST /api/auth/login` (o al registrarte) y envíalo en cada petición:
+La API usa **JWT Bearer**. Obtén el token con `POST /api/auth/login` y envíalo en cada petición:
 
 ```http
 Authorization: Bearer <token>
@@ -204,9 +204,9 @@ Authorization: Bearer <token>
 
 | Acción | 👤 Usuario | 🛡️ Admin |
 |---|:---:|:---:|
-| Registrarse e iniciar sesión | ✅ | ✅ |
+| Registrarse e iniciar sesión | ❌ | ✅ |
 | Consultar el catálogo (libros, ejemplares, autores, categorías, idiomas, ubicaciones, direcciones, recursos) | ✅ | ✅ |
-| Exportar libros, ejemplares, ubicaciones, categorías y autores a Excel o CSV | ✅ | ✅ |
+| Exportar libros, ejemplares, ubicaciones, categorías y autores a Excel o CSV | ❌ | ✅ |
 | Crear, editar y eliminar en el catálogo | ❌ | ✅ |
 | Editar su propio nombre de usuario e idioma | ✅ | ✅ |
 | Reservar, ver y cancelar **sus** reservas | ✅ | ✅ |
@@ -217,7 +217,7 @@ Authorization: Bearer <token>
 | Conceder y retirar el rol admin | ❌ | ✅ |
 
 > [!NOTE]
-> **Primer administrador:** se crea junto con la base de datos, con `ADMIN_EMAIL` y `ADMIN_PASSWORD`. En `Development` es `admin@unova.local` / `Admin123!`. Si ya existe algún administrador, no se crea otro.
+> **Primer administrador:** se crea junto con la base de datos, con `ADMIN_EMAIL` y `ADMIN_PASSWORD`. En `Development` es `admin@unova.local` / `Admin123!`. En una instalación nueva estos valores son **imprescindibles**: sin un primer admin nadie puede crear cuentas. Si ya existe algún administrador, no se crea otro.
 >
 > Si `ADMIN_EMAIL` corresponde a un usuario ya registrado, la API le asigna el rol admin al arrancar.
 
@@ -235,7 +235,7 @@ Authorization: Bearer <token>
 
 | Método | Ruta | Acceso | Descripción |
 |---|---|:---:|---|
-| `POST` | `/api/auth/register` | 🔓 | Registra un usuario y devuelve su token |
+| `POST` | `/api/auth/register` | 🛡️ | Crea un usuario (solo administradores) |
 | `POST` | `/api/auth/login` | 🔓 | Inicia sesión y devuelve el token |
 | `POST` | `/api/auth/admin/add` | 🛡️ | Concede el rol admin |
 | `POST` | `/api/auth/admin/remove` | 🛡️ | Retira el rol admin (nunca al último admin activo) |
@@ -289,7 +289,7 @@ Todos siguen el mismo patrón:
 | `PUT` | `/api/{recurso}/{id}` | 🛡️ | Editar |
 | `DELETE` | `/api/{recurso}/{id}` | 🛡️ | Eliminar (si no tiene datos relacionados) |
 
-> `GET /api/languages` es 🔓 público, porque lo necesita el registro, y `GET /api/languages/detail/{id}` es 🛡️ solo admin, porque incluye usuarios.
+> `GET /api/languages` es 🔑 solo para usuarios autenticados, y `GET /api/languages/detail/{id}` es 🛡️ solo admin, porque incluye usuarios.
 
 **Recursos:** `books` · `copies` · `authors` · `categories` · `languages` · `locations` · `addresses`
 

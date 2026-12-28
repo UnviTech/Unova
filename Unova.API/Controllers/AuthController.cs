@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Unova.App.Contracts;
 using Unova.Contracts.DTOs.Auth;
 using Unova.Contracts.DTOs.Create;
+using Unova.Contracts.DTOs.Read;
 using Unova.Contracts.Responses;
 
 namespace Unova.API.Controllers;
@@ -13,16 +14,19 @@ namespace Unova.API.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
+    private readonly IUserService _userService;
 
-    public AuthController(IAuthService authService)
+    public AuthController(IAuthService authService, IUserService userService)
     {
         _authService = authService;
+        _userService = userService;
     }
 
     [HttpPost]
     [Route("register")]
-    public async Task<ActionResult<AuthResponse>> Register([FromBody] UserCreateDto dto) =>
-        Ok(await _authService.Register(dto));
+    [Authorize(Policy = "admin")]
+    public async Task<ActionResult<UserReadDto>> Register([FromBody] UserCreateDto dto) =>
+        Ok(await _userService.Create(dto));
 
     [HttpPost]
     [Route("login")]

@@ -19,8 +19,6 @@ public class LanguageController : UnovaController
         _languageService = languageService;
     }
 
-    //Publico: el formulario de registro necesita los idiomas
-    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<LanguageReadDto>>> GetAll() =>
         Ok(await _languageService.GetAll());

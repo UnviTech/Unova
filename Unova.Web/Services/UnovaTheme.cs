@@ -69,7 +69,7 @@ public static class UnovaTheme
     //Ids validos para el script que aplica el tema antes de pintar (wwwroot/theme.js)
     public static string IDs => string.Join(' ', All.Select(x => x.ID));
 
-    //Variables CSS por tema, para las paginas estaticas (login y registro) y los detalles que MudBlazor no cubre
+    //Variables CSS por tema, para las paginas estaticas (login) y los detalles que MudBlazor no cubre
     public static string Css { get; } = BuildCss();
 
     private static string BuildCss()

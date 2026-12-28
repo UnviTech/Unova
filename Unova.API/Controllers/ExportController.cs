@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 using Unova.API.Controllers.Common;
@@ -7,6 +8,7 @@ using Unova.Contracts.Responses;
 namespace Unova.API.Controllers;
 
 [Route("api/export")]
+[Authorize(Policy = "admin")]
 public class ExportController : UnovaController
 {
     private readonly IExportService _exportService;

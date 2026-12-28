@@ -17,7 +17,7 @@
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Search"
                       Variant="Variant.Outlined" Margin="Margin.Dense" Class="toolbar-search" aria-label="Buscar" />
         @Filters
-        @if (ExportEntity is not null)
+        @if (isAdmin && ExportEntity is not null)
         {
             <MudMenu Label="Exportar" StartIcon="@Icons.Material.Outlined.FileDownload" Variant="Variant.Outlined" Class="ms-auto flex-none"
                      AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
