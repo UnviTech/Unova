@@ -73,7 +73,7 @@ public class ResourceService : IResourceService
 
         var languageExists = await _context.Languages
             .AnyAsync(x => x.ID == dto.LanguageID);
-        if (!languageExists)
+        if (languageExists is false)
             throw new BadRequestException($"El idioma con ID {dto.LanguageID} no existe");
 
         var resource = _mapper.Map<Resource>(dto);
@@ -95,7 +95,7 @@ public class ResourceService : IResourceService
             throw new BadRequestException($"Ya existe un recurso con el código {dto.Code} para el idioma con ID {dto.LanguageID}");
 
         var languageExists = await _context.Languages.AnyAsync(x => x.ID == dto.LanguageID);
-        if (!languageExists)
+        if (languageExists is false)
             throw new BadRequestException($"El idioma con ID {dto.LanguageID} no existe");
 
         _mapper.Map(dto, resource);

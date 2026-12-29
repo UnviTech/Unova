@@ -45,7 +45,7 @@ AppTime.Zone = TimeZoneInfo.FindSystemTimeZoneById(builder.Configuration["TimeZo
 
 var app = builder.Build();
 
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() is false)
 {
     app.UseExceptionHandler("/error", createScopeForErrors: true);
     app.UseHsts();

@@ -39,7 +39,7 @@ public class BookingService : IBookingService
     {
         var userExists = await _userManager.Users
             .AnyAsync(x => x.Id == userID);
-        if (!userExists)
+        if (userExists is false)
             throw new NotFoundException($"El usuario con ID {userID} no existe");
 
         var bookings = await _context.Bookings
@@ -80,7 +80,7 @@ public class BookingService : IBookingService
         var copy = await _context.Copies.FirstOrDefaultAsync(x => x.ID == dto.CopyID)
             ?? throw new NotFoundException($"El ejemplar con ID {dto.CopyID} no existe");
 
-        if (!copy.IsActive)
+        if (copy.IsActive is false)
             throw new BadRequestException($"El ejemplar con ID {dto.CopyID} no está disponible para reservar");
 
 
@@ -148,7 +148,7 @@ public class BookingService : IBookingService
             ?? throw new NotFoundException($"La reserva con ID {ID} no existe");
         CheckOwner(ID, booking.UserID);
 
-        if (booking.Status != EBookingStatus.Active)
+        if (booking.Status is not EBookingStatus.Active)
             throw new BadRequestException($"La reserva con ID {ID} no está activa");
 
         booking.Status = EBookingStatus.Cancelled;
@@ -160,7 +160,7 @@ public class BookingService : IBookingService
     //Solo el propietario de la reserva o un administrador pueden acceder a ella
     private void CheckOwner(int bookingID, int ownerID)
     {
-        if (ownerID != _currentUser.UserID && !_currentUser.IsAdmin)
+        if (ownerID != _currentUser.UserID && _currentUser.IsAdmin is false)
             throw new ForbiddenException($"No tienes permisos sobre la reserva con ID {bookingID}");
     }
 }

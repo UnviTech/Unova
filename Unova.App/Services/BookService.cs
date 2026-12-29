@@ -49,7 +49,7 @@ public class BookService : IBookService
             ?? throw new NotFoundException($"El libro con ID {ID} no existe");
 
         //Los inventarios son solo para administradores
-        if (!_currentUser.IsAdmin)
+        if (_currentUser.IsAdmin is false)
             book.Inventories.Clear();
 
         return book;
@@ -62,11 +62,11 @@ public class BookService : IBookService
             throw new BadRequestException($"Ya existe un libro con el ISBN {dto.ISBN}");
 
         var categoryExists = await _context.Categories.AnyAsync(x => x.ID == dto.CategoryID);
-        if (!categoryExists)
+        if (categoryExists is false)
             throw new NotFoundException($"La categoría con ID {dto.CategoryID} no existe");
 
         var authorExists = await _context.Authors.AnyAsync(x => x.ID == dto.AuthorID);
-        if (!authorExists)
+        if (authorExists is false)
             throw new NotFoundException($"El autor con ID {dto.AuthorID} no existe");
 
         //Si la fecha es mayor a la fecha actual, lanzamos badrequest
@@ -89,10 +89,10 @@ public class BookService : IBookService
         if (duplicated)
             throw new BadRequestException($"Ya existe un libro con el ISBN {dto.ISBN}");
 
-        if (!await _context.Categories.AnyAsync(x => x.ID == dto.CategoryID))
+        if (await _context.Categories.AnyAsync(x => x.ID == dto.CategoryID) is false)
             throw new NotFoundException($"La categoría con ID {dto.CategoryID} no existe");
 
-        if (!await _context.Authors.AnyAsync(x => x.ID == dto.AuthorID))
+        if (await _context.Authors.AnyAsync(x => x.ID == dto.AuthorID) is false)
             throw new NotFoundException($"El autor con ID {dto.AuthorID} no existe");
 
         if (dto.PublicationAt > DateTime.UtcNow)

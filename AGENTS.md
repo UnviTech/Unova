@@ -67,6 +67,8 @@ dotnet ef migrations add <Nombre> --project Unova.Infrastructure --startup-proje
 
 - Sigue el estilo del archivo que edites y haz cambios pequeños, centrados en lo pedido.
 - Namespaces con ámbito de archivo, `Nullable` activado, campos privados inyectados con `_camelCase` en el backend e `ID` en mayúsculas en las propiedades.
+- En las condiciones, usa `is`, `is not`, `and` y `or` siempre que se pueda: `isActive is false` en lugar de `!isActive`, `user is not null`, `status is not EBookingStatus.Active`, `size is 25 or 50 or 100`.
+- `==` se puede usar para comparar con un valor. Mantén `&&`, `||` y `!` solo cuando sean necesarios: al combinar condiciones sobre valores distintos, al comparar con valores que no son constantes, al invertir un valor (`open = !open`) y en las expresiones que EF Core y AutoMapper traducen a SQL, que no admiten patrones.
 - Comenta solo el porqué de lo que no sea evidente, con el formato `//Comentario`. No uses `#region`.
 - No dupliques lógica, no dejes código muerto y no añadas paquetes NuGet sin consultarlo.
 

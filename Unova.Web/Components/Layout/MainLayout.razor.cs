@@ -18,7 +18,7 @@ public partial class MainLayout
     protected override async Task OnInitializedAsync()
     {
         //En las paginas estaticas (errores) no hay circuito: el tema lo pone theme.js con las variables CSS
-        if (!RendererInfo.IsInteractive)
+        if (RendererInfo.IsInteractive is false)
         {
             ready = true;
             return;

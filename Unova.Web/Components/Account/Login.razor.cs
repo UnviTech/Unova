@@ -21,7 +21,7 @@ public partial class Login
     protected override void OnInitialized()
     {
         Input ??= new();
-        if (HttpMethods.IsGet(HttpContext.Request.Method) && HttpContext.User.Identity?.IsAuthenticated == true)
+        if (HttpMethods.IsGet(HttpContext.Request.Method) && HttpContext.User.Identity?.IsAuthenticated is true)
             Navigation.NavigateTo("/");
     }
 

@@ -73,7 +73,7 @@ builder.Services.AddAuthentication().AddJwtBearer(cfg =>
                 ? await db.Users.AnyAsync(x => x.Id == ID && x.IsActive)
                 : await db.Users.AnyAsync(x => x.Email == email && x.IsActive);
 
-            if (!isActive)
+            if (isActive is false)
                 context.Fail("El usuario no existe o está dado de baja");
         }
     };
@@ -100,7 +100,7 @@ if (app.Environment.IsDevelopment())
 
 //Si se configura ADMIN_EMAIL y ese usuario existe, se le asigna el claim admin al arrancar
 var adminEmail = app.Configuration["ADMIN_EMAIL"];
-if (!string.IsNullOrWhiteSpace(adminEmail))
+if (string.IsNullOrWhiteSpace(adminEmail) is false)
 {
     using var scope = app.Services.CreateScope();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
@@ -108,7 +108,7 @@ if (!string.IsNullOrWhiteSpace(adminEmail))
 
     if (adminUser is null)
         app.Logger.LogWarning("ADMIN_EMAIL {Email} no corresponde a ningún usuario", adminEmail);
-    else if (!(await userManager.GetClaimsAsync(adminUser)).Any(x => x.Type == "admin"))
+    else if ((await userManager.GetClaimsAsync(adminUser)).Any(x => x.Type == "admin") is false)
         await userManager.AddClaimAsync(adminUser, new Claim("admin", "true"));
 }
 

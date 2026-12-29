@@ -53,7 +53,7 @@ public class CopyService : ICopyService
     {
         // Validar que el libro existe
         var bookExists = await _context.Books.AnyAsync(x => x.ID == dto.BookID);
-        if (!bookExists)
+        if (bookExists is false)
             throw new NotFoundException($"El libro con ID {dto.BookID} no existe");
 
         // Validar que no existe un ejemplar duplicado con el mismo código
@@ -93,7 +93,7 @@ public class CopyService : ICopyService
             if (await _context.Bookings.AnyAsync(x => x.CopyID == ID))
                 throw new BadRequestException($"No se puede cambiar el libro del ejemplar con ID {ID} porque tiene reservas asociadas");
 
-            if (!await _context.Books.AnyAsync(x => x.ID == dto.BookID))
+            if (await _context.Books.AnyAsync(x => x.ID == dto.BookID) is false)
                 throw new NotFoundException($"El libro con ID {dto.BookID} no existe");
         }
 
@@ -106,7 +106,7 @@ public class CopyService : ICopyService
                 throw new BadRequestException($"La ubicación con ID {dto.LocationID} ha alcanzado su límite de ejemplares ({location.Limit})");
         }
 
-        if (!dto.IsActive && await _context.Bookings.AnyAsync(x => x.CopyID == ID && x.Status == EBookingStatus.Active))
+        if (dto.IsActive is false && await _context.Bookings.AnyAsync(x => x.CopyID == ID && x.Status == EBookingStatus.Active))
             throw new BadRequestException($"No se puede desactivar el ejemplar con ID {ID} porque tiene una reserva activa");
 
         _mapper.Map<CopyCreateDto, Copy>(dto, copy);

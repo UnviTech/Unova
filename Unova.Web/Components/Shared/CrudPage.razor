@@ -30,7 +30,7 @@
                  SortMode="SortMode.Single" Filterable="false" ShowColumnOptions="false" ShowMenuIcon="false" RowsPerPage="25">
         <Columns>
             @Columns
-            <TemplateColumn Title="Acciones" Hidden="!isAdmin" Sortable="false" CellClass="actions" HeaderClass="actions">
+            <TemplateColumn Title="Acciones" Hidden="isAdmin is false" Sortable="false" CellClass="actions" HeaderClass="actions">
                 <CellTemplate Context="cell">
                     @if (RowActions is not null)
                     {

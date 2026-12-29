@@ -26,7 +26,7 @@
         <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="Código" MaxLength="50" Variant="Variant.Outlined" Margin="Margin.Dense" />
         <LookupField @bind-Value="f.Model.BookID" For="() => f.Model.BookID" Label="Libro" Options="books" />
         <LookupField @bind-Value="f.Model.LocationID" For="() => f.Model.LocationID" Label="Ubicación" Options="locations" />
-        @if (!f.IsNew)
+        @if (f.IsNew is false)
         {
             <MudSwitch @bind-Value="f.Model.IsActive" Color="Color.Primary" Label="Se puede reservar" />
         }

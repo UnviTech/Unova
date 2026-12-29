@@ -52,7 +52,7 @@ public partial class Users
 
     private async Task Act(string title, string text, string yes, Func<Task> action, string success)
     {
-        if (await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: "Volver") != true) return;
+        if (await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: "Volver") is not true) return;
 
         try
         {

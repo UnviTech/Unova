@@ -23,7 +23,7 @@ public partial class Catalog
     private List<BookReadDto> Results => books
         .Where(x => category == 0 || x.CategoryID == category)
         .Where(x => author == 0 || x.AuthorID == author)
-        .Where(x => !onlyAvailable || x.AvailableCopies > 0)
+        .Where(x => onlyAvailable is false || x.AvailableCopies > 0)
         .Where(x => TextSearch.Matches($"{x.Title} {x.AuthorName} {x.ISBN}", query))
         .ToList();
 

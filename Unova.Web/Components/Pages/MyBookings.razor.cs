@@ -8,7 +8,7 @@ public partial class MyBookings
     private List<BookingReadDto> bookings = [];
 
     private List<BookingReadDto> Active => bookings.Where(x => x.Status == BookingRules.ACTIVE).OrderBy(x => x.PickupDeadline).ToList();
-    private List<BookingReadDto> Past => bookings.Where(x => x.Status != BookingRules.ACTIVE).OrderByDescending(x => x.PickupDeadline).ToList();
+    private List<BookingReadDto> Past => bookings.Where(x => x.Status is not BookingRules.ACTIVE).OrderByDescending(x => x.PickupDeadline).ToList();
 
     protected override async Task Load() => bookings = await Api.List<BookingReadDto>("api/bookings/me");
 

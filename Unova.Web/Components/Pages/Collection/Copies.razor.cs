@@ -14,7 +14,7 @@ public partial class Copies
     private Dictionary<int, string> books = [];
     private Dictionary<int, string> locations = [];
 
-    private static int State(CopyReadDto x) => !x.IsActive ? 3 : x.IsReserved ? 2 : 1;
+    private static int State(CopyReadDto x) => x.IsActive is false ? 3 : x.IsReserved ? 2 : 1;
 
     private static string StateKind(CopyReadDto x) => State(x) switch { 1 => "ok", 2 => "warn", _ => "off" };
 

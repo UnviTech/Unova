@@ -36,10 +36,10 @@ public class AuthService : IAuthService
         //Verificamos credenciales
         var result = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
 
-        if (!result.Succeeded)
+        if (result.Succeeded is false)
             throw new BadRequestException(LOGIN_ERROR_MSG);
 
-        if (!user.IsActive)
+        if (user.IsActive is false)
             throw new BadRequestException($"El usuario con email {dto.Email} está dado de baja");
 
         return await GetJwtToken(dto.Email);
@@ -63,7 +63,7 @@ public class AuthService : IAuthService
             ?? throw new NotFoundException($"El usuario con email {dto.Email} no existe");
 
         var isAdmin = (await _userManager.GetClaimsAsync(user)).Any(x => x.Type == "admin");
-        if (!isAdmin)
+        if (isAdmin is false)
             throw new BadRequestException($"El usuario {dto.Email} no es administrador");
 
         //No permitimos quedarnos sin ningun administrador activo

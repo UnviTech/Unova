@@ -17,5 +17,5 @@ public class CopyReadDto : UnovaDTO
 
     public bool IsReserved { get; set; }
 
-    public bool IsAvailable => IsActive && !IsReserved;
+    public bool IsAvailable => IsActive && IsReserved is false;
 }

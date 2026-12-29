@@ -63,7 +63,7 @@ public class InventoryService : IInventoryService
         var inventory = _mapper.Map<Inventory>(dto);
 
         var totalCopies = book.Copies.Count();
-        var inactiveCopies = book.Copies.Count(x => !x.IsActive);
+        var inactiveCopies = book.Copies.Count(x => x.IsActive is false);
         var activeCopies = totalCopies - inactiveCopies;
         var reservedCopies = await _context.Bookings
             .CountAsync(x => x.Copy!.BookID == dto.BookID

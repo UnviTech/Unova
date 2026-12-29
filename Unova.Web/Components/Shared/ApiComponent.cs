@@ -52,5 +52,5 @@ public abstract class ApiComponent : ComponentBase
     }
 
     protected async Task<bool> Confirm(string title, string text, string yes) =>
-        await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: "Volver") == true;
+        await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: "Volver") is true;
 }

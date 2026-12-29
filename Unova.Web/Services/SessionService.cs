@@ -47,5 +47,5 @@ public class SessionService(ApiClient api)
 
     //Evita redirecciones a otros sitios a traves de returnUrl
     public static string LocalUrl(string? url) =>
-        url is ['/', ..] and not ['/', '/' or '\\', ..] && !url.Any(char.IsControl) ? url : "/";
+        url is ['/', ..] and not ['/', '/' or '\\', ..] && url.Any(char.IsControl) is false ? url : "/";
 }

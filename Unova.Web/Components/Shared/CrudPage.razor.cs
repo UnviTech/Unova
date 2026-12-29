@@ -18,7 +18,7 @@ public partial class CrudPage<T, TForm>
     private string? query;
     private int lastFilterValue;
 
-    private bool IsFiltered => !string.IsNullOrWhiteSpace(query) || FilterValue != 0;
+    private bool IsFiltered => string.IsNullOrWhiteSpace(query) is false || FilterValue is not 0;
 
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter] public string? Text { get; set; }
@@ -79,7 +79,7 @@ public partial class CrudPage<T, TForm>
         }
 
         //Una carga mas reciente ya se ocupa del mensaje
-        if (!token.IsCancellationRequested)
+        if (token.IsCancellationRequested is false)
             gridError = error;
         return data;
     }
@@ -87,7 +87,7 @@ public partial class CrudPage<T, TForm>
     private async Task<GridData<T>> ReadPage(GridState<T> state)
     {
         var sort = state.SortDefinitions.FirstOrDefault();
-        if (!IsFiltered && sort is null)
+        if (IsFiltered is false && sort is null)
         {
             var page = await Api.Page<T>(Endpoint, state.Page + 1, state.PageSize);
             return new() { Items = page.Items, TotalItems = page.Total };
