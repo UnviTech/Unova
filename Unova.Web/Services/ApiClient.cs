@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using Unova.Contracts;
 using Unova.Contracts.Responses;
 
 namespace Unova.Web.Services;
@@ -55,6 +57,7 @@ public class ApiClient(
     private async Task<HttpResponseMessage> Send(HttpMethod method, string path, object? body, string? token)
     {
         using var request = new HttpRequestMessage(method, path);
+        request.Headers.AcceptLanguage.TryParseAdd(CultureInfo.CurrentUICulture.Name);
         if (token is not null)
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         if (body is not null)
@@ -68,7 +71,7 @@ public class ApiClient(
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
             logger.LogError(ex, "No se pudo conectar con la API en {Method} {Path}", method, path);
-            throw new ApiException(null, "No se puede conectar con el servidor. Comprueba que la API está en marcha y vuelve a intentarlo.");
+            throw new ApiException(null, Texts.Get("Error.Connection"));
         }
 
         if (response.IsSuccessStatusCode)
@@ -80,7 +83,7 @@ public class ApiClient(
             if (response.StatusCode == HttpStatusCode.Unauthorized)
             {
                 navigation.NavigateTo("/account/expired", forceLoad: true);
-                throw new ApiException(response.StatusCode, "Tu sesión ha caducado. Vuelve a iniciar sesión.");
+                throw new ApiException(response.StatusCode, Texts.Get("Error.SessionExpired"));
             }
 
             throw new ApiException(response.StatusCode, ReadError(response.StatusCode, await response.Content.ReadAsStringAsync()));
@@ -89,7 +92,7 @@ public class ApiClient(
 
     private static async Task<T> Read<T>(HttpResponseMessage response) =>
         await response.Content.ReadFromJsonAsync<T>()
-        ?? throw new ApiException(response.StatusCode, "El servidor ha devuelto una respuesta vacía.");
+        ?? throw new ApiException(response.StatusCode, Texts.Get("Error.EmptyResponse"));
 
     //La API responde con { StatusCode, Message } o, si falla la validacion del modelo, con ProblemDetails
     public static string ReadError(HttpStatusCode status, string content)
@@ -112,9 +115,9 @@ public class ApiClient(
 
         return status switch
         {
-            HttpStatusCode.Forbidden => "No tienes permisos para hacer esto.",
-            HttpStatusCode.NotFound => "El elemento ya no existe. Actualiza la página.",
-            _ => $"El servidor ha devuelto un error ({(int)status}). Vuelve a intentarlo.",
+            HttpStatusCode.Forbidden => Texts.Get("Error.Forbidden"),
+            HttpStatusCode.NotFound => Texts.Get("Error.NotFound"),
+            _ => Texts.Get("Error.Status", (int)status),
         };
     }
 }

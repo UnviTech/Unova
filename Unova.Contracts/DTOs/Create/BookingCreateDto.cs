@@ -4,6 +4,6 @@ public class BookingCreateDto
 {
     public DateTime? StartTime { get; set; }
 
-    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una opción")]
+    [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Select))]
     public int CopyID { get; set; }
 }

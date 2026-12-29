@@ -33,7 +33,7 @@ public class LanguageService : ILanguageService
             .AsNoTracking()
             .ProjectTo<LanguageReadDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El idioma con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.LanguageNotFound", ID));
 
         return language;
     }
@@ -44,7 +44,7 @@ public class LanguageService : ILanguageService
             .AsNoTracking()
             .ProjectTo<LanguageDetailDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El idioma con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.LanguageNotFound", ID));
 
         return language;
     }
@@ -58,7 +58,7 @@ public class LanguageService : ILanguageService
         var existsLanguage = await _context.Languages
             .AnyAsync(x => x.Iso639Code.Equals(dto.Iso639Code));
         if (existsLanguage)
-            throw new BadRequestException($"Ya existe un idioma con el código {dto.Iso639Code}");
+            throw new BadRequestException(Texts.Get("Error.LanguageCodeExists", dto.Iso639Code));
 
         var language = _mapper.Map<Language>(dto);
         _context.Add(language);
@@ -69,13 +69,13 @@ public class LanguageService : ILanguageService
     public async Task<LanguageReadDto> Update(int ID, LanguageCreateDto dto)
     {
         var language = await _context.Languages.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El idioma con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.LanguageNotFound", ID));
 
         dto.Iso639Code = dto.Iso639Code.ToUpper();
 
         var duplicated = await _context.Languages.AnyAsync(x => x.ID != ID && x.Iso639Code == dto.Iso639Code);
         if (duplicated)
-            throw new BadRequestException($"Ya existe un idioma con el código {dto.Iso639Code}");
+            throw new BadRequestException(Texts.Get("Error.LanguageCodeExists", dto.Iso639Code));
 
 
         _mapper.Map(dto, language);
@@ -89,15 +89,11 @@ public class LanguageService : ILanguageService
     public async Task Delete(int ID)
     {
         var language = await _context.Languages.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El idioma con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.LanguageNotFound", ID));
 
         var languageHasAnyUser = await _context.Users.AnyAsync(x => x.LanguageID == ID);
         if (languageHasAnyUser)
-            throw new BadRequestException($"No se puede eliminar el idioma con ID {ID} porque tiene usuarios asociados");
-
-        var languageHasAnyResource = await _context.Resources.AnyAsync(x => x.LanguageID == ID);
-        if (languageHasAnyResource)
-            throw new BadRequestException($"No se puede eliminar el idioma con ID {ID} porque tiene recursos asociados");
+            throw new BadRequestException(Texts.Get("Error.LanguageHasUsers", ID));
 
         _context.Remove(language);
         await _context.SaveChangesAsync();

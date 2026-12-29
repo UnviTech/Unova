@@ -1,3 +1,5 @@
+using Unova.Contracts;
+
 namespace Unova.Web.Services;
 
 //La API guarda y devuelve las fechas en UTC sin indicar la zona. Aqui se convierten a la hora de la biblioteca
@@ -29,12 +31,12 @@ public static class AppTime
 
         return left switch
         {
-            { Ticks: <= 0 } => "Plazo vencido",
-            { TotalHours: < 1 } => "Queda menos de 1 hora",
-            { TotalHours: < 2 } => "Queda 1 hora",
-            { TotalDays: < 1 } => $"Quedan {(int)left.TotalHours} horas",
-            { TotalDays: < 2 } => "Queda 1 día",
-            _ => $"Quedan {(int)left.TotalDays} días",
+            { Ticks: <= 0 } => Texts.Get("Booking.Overdue"),
+            { TotalHours: < 1 } => Texts.Get("Booking.LessThanHour"),
+            { TotalHours: < 2 } => Texts.Get("Booking.OneHour"),
+            { TotalDays: < 1 } => Texts.Get("Booking.Hours", (int)left.TotalHours),
+            { TotalDays: < 2 } => Texts.Get("Booking.OneDay"),
+            _ => Texts.Get("Booking.Days", (int)left.TotalDays),
         };
     }
 

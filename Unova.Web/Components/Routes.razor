@@ -4,9 +4,9 @@
             <NotAuthorized>
                 @if (context.User.Identity?.IsAuthenticated is true)
                 {
-                    <EmptyState Title="No tienes permiso para ver esta página"
-                                Text="Esta sección es solo para administradores."
-                                Action="Ir al catálogo" Href="/catalogo" />
+                    <EmptyState Title="@Texts.Get("App.ForbiddenTitle")"
+                                Text="@Texts.Get("App.ForbiddenText")"
+                                Action="@Texts.Get("Common.GoToCatalog")" Href="/catalogo" />
                 }
                 else
                 {

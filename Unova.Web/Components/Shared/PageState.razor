@@ -1,12 +1,12 @@
 @if (Loading)
 {
-    <MudProgressLinear Indeterminate="true" Color="Color.Primary" Size="Size.Small" aria-label="Cargando" />
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" Size="Size.Small" aria-label="@Texts.Get("Common.Loading")" />
 }
 else if (Error is not null)
 {
     <MudAlert Severity="Severity.Error" Class="mb-4">
         <div>@Error</div>
-        <MudButton Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined" Class="mt-2" OnClick="OnRetry">Reintentar</MudButton>
+        <MudButton Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined" Class="mt-2" OnClick="OnRetry">@Texts.Get("Common.Retry")</MudButton>
     </MudAlert>
 }
 else

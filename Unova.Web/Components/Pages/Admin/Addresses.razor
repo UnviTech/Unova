@@ -1,24 +1,24 @@
 @page "/admin/direcciones"
 
-<CrudPage T="AddressReadDto" TForm="AddressCreateDto" Title="Direcciones" Endpoint="api/addresses"
-          NewText="Nueva dirección" EditText="Editar dirección" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.MainAddress} {x.District} {x.PostalCode} {x.City} {x.Country}")"
+<CrudPage T="AddressReadDto" TForm="AddressCreateDto" Title="@Texts.Get("Addresses.Title")" Endpoint="api/addresses"
+          NewText="@Texts.Get("Addresses.New")" EditText="@Texts.Get("Addresses.Edit")" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.MainAddress} {x.District} {x.PostalCode} {x.City} {x.Country}")"
           NewForm="() => new()" ToForm="ToForm">
     <Columns>
-        <PropertyColumn Property="x => x.Code" Title="Código" />
-        <PropertyColumn Property="x => x.MainAddress" Title="Dirección" />
-        <PropertyColumn Property="x => x.PostalCode" Title="Código postal" />
-        <PropertyColumn Property="x => x.City" Title="Ciudad" />
-        <PropertyColumn Property="x => x.Country" Title="País" />
+        <PropertyColumn Property="x => x.Code" Title="@Texts.Get("Field.Code")" />
+        <PropertyColumn Property="x => x.MainAddress" Title="@Texts.Get("Field.Address")" />
+        <PropertyColumn Property="x => x.PostalCode" Title="@Texts.Get("Field.PostalCode")" />
+        <PropertyColumn Property="x => x.City" Title="@Texts.Get("Field.City")" />
+        <PropertyColumn Property="x => x.Country" Title="@Texts.Get("Field.Country")" />
     </Columns>
     <Fields Context="f">
-        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="Código" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        <MudTextField @bind-Value="f.Model.MainAddress" For="() => f.Model.MainAddress" Label="Dirección" MaxLength="2000" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        <MudTextField @bind-Value="f.Model.SecondAddress" For="() => f.Model.SecondAddress" Label="Piso, puerta u otros datos (opcional)" MaxLength="2000" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="@Texts.Get("Field.Code")" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.MainAddress" For="() => f.Model.MainAddress" Label="@Texts.Get("Field.Address")" MaxLength="2000" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.SecondAddress" For="() => f.Model.SecondAddress" Label="@Texts.Get("Field.SecondAddress")" MaxLength="2000" Variant="Variant.Outlined" Margin="Margin.Dense" />
         <div class="fields fields-2">
-            <MudTextField @bind-Value="f.Model.District" For="() => f.Model.District" Label="Distrito" MaxLength="255" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="f.Model.PostalCode" For="() => f.Model.PostalCode" Label="Código postal" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="f.Model.City" For="() => f.Model.City" Label="Ciudad" MaxLength="255" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="f.Model.Country" For="() => f.Model.Country" Label="País" MaxLength="255" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.District" For="() => f.Model.District" Label="@Texts.Get("Field.District")" MaxLength="255" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.PostalCode" For="() => f.Model.PostalCode" Label="@Texts.Get("Field.PostalCode")" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.City" For="() => f.Model.City" Label="@Texts.Get("Field.City")" MaxLength="255" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.Country" For="() => f.Model.Country" Label="@Texts.Get("Field.Country")" MaxLength="255" Variant="Variant.Outlined" Margin="Margin.Dense" />
         </div>
     </Fields>
 </CrudPage>

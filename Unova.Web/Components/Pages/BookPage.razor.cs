@@ -32,7 +32,7 @@ public partial class BookPage
         var dialog = await Dialogs.ShowAsync<ReserveDialog>(null, parameters);
 
         if (await dialog.Result is { Canceled: false })
-            Snackbar.Add("Libro reservado", Severity.Success);
+            Snackbar.Add(Texts.Get("Book.ReservedOk"), Severity.Success);
 
         //Tambien al volver: puede que otro usuario lo haya reservado mientras tanto
         await Reload();

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Unova.Contracts;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.DTOs.Read;
@@ -27,7 +28,7 @@ public partial class Profile
     private async Task Save()
     {
         //El nombre se guarda en la cookie de sesion, asi que hay que renovarla
-        if (await Run(() => Api.Put("api/users/me", form), "Perfil guardado"))
+        if (await Run(() => Api.Put("api/users/me", form), Texts.Get("Profile.Saved")))
             Navigation.NavigateTo("/account/refresh?returnUrl=/perfil", forceLoad: true);
     }
 }

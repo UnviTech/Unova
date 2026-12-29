@@ -1,0 +1,1050 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Common.Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Common.NoMatches" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common.EditItem" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
+  <data name="Common.DeleteItem" xml:space="preserve">
+    <value>Delete {0}</value>
+  </data>
+  <data name="Common.DeleteConfirm" xml:space="preserve">
+    <value>Delete {0}?</value>
+  </data>
+  <data name="Common.DeleteNote" xml:space="preserve">
+    <value>This cannot be undone.</value>
+  </data>
+  <data name="Common.Deleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="Common.Saved" xml:space="preserve">
+    <value>Changes saved</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Common.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Common.Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Common.RowsPerPage" xml:space="preserve">
+    <value>Rows per page:</value>
+  </data>
+  <data name="Common.PageInfo" xml:space="preserve">
+    <value>{first_item}-{last_item} of {all_items}</value>
+  </data>
+  <data name="Common.Empty" xml:space="preserve">
+    <value>There is nothing here yet. Add the first record.</value>
+  </data>
+  <data name="Common.NoResults" xml:space="preserve">
+    <value>No results match your search.</value>
+  </data>
+  <data name="Common.Of" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common.LongDate" xml:space="preserve">
+    <value>{0:d MMMM yyyy}</value>
+  </data>
+  <data name="Common.SearchCatalog" xml:space="preserve">
+    <value>Search the catalogue</value>
+  </data>
+  <data name="Common.GoToCatalog" xml:space="preserve">
+    <value>Go to the catalogue</value>
+  </data>
+  <data name="Common.GoHome" xml:space="preserve">
+    <value>Go to the home page</value>
+  </data>
+  <data name="Common.Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="App.PageFailedTitle" xml:space="preserve">
+    <value>This page has failed</value>
+  </data>
+  <data name="App.PageFailedText" xml:space="preserve">
+    <value>The error has been logged. Reload the page to try again.</value>
+  </data>
+  <data name="App.ServerErrorTitle" xml:space="preserve">
+    <value>Something went wrong on the server</value>
+  </data>
+  <data name="App.ServerErrorText" xml:space="preserve">
+    <value>The error has been logged. Please try again in a few minutes.</value>
+  </data>
+  <data name="App.Reconnecting" xml:space="preserve">
+    <value>The connection was lost. Reconnecting…</value>
+  </data>
+  <data name="App.ReconnectFailed" xml:space="preserve">
+    <value>The connection could not be restored.</value>
+  </data>
+  <data name="App.ReconnectReload" xml:space="preserve">
+    <value>Reload the page</value>
+  </data>
+  <data name="App.ForbiddenTitle" xml:space="preserve">
+    <value>You do not have permission to view this page</value>
+  </data>
+  <data name="App.ForbiddenText" xml:space="preserve">
+    <value>This section is for administrators only. If you have just been given access, sign out and sign in again.</value>
+  </data>
+  <data name="App.ForbiddenPage" xml:space="preserve">
+    <value>No permission</value>
+  </data>
+  <data name="App.NotFoundPage" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="App.NotFoundTitle" xml:space="preserve">
+    <value>This page does not exist</value>
+  </data>
+  <data name="App.NotFoundText" xml:space="preserve">
+    <value>The address may be misspelled or the item may have been deleted.</value>
+  </data>
+  <data name="Login.Title" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Login.Expired" xml:space="preserve">
+    <value>Your session has expired. Sign in again to continue.</value>
+  </data>
+  <data name="Login.ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="Login.NoAccount" xml:space="preserve">
+    <value>No account? Ask an administrator for one, or send an email to unovaof.gmail.com.</value>
+  </data>
+  <data name="Layout.ToggleMenu" xml:space="preserve">
+    <value>Show or hide the menu</value>
+  </data>
+  <data name="Layout.Logout" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Layout.Font" xml:space="preserve">
+    <value>Font: {0}</value>
+  </data>
+  <data name="Layout.Themes" xml:space="preserve">
+    <value>Colour theme</value>
+  </data>
+  <data name="Layout.Theme" xml:space="preserve">
+    <value>{0} theme</value>
+  </data>
+  <data name="Layout.DarkTheme" xml:space="preserve">
+    <value>{0} theme, dark</value>
+  </data>
+  <data name="Theme.bosque" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Theme.indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="Theme.burdeos" xml:space="preserve">
+    <value>Burgundy</value>
+  </data>
+  <data name="Theme.pizarra" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="Theme.noche" xml:space="preserve">
+    <value>Night</value>
+  </data>
+  <data name="Theme.ciruela" xml:space="preserve">
+    <value>Plum</value>
+  </data>
+  <data name="Nav.Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav.Circulation" xml:space="preserve">
+    <value>Circulation</value>
+  </data>
+  <data name="Nav.Collection" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Field.Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Field.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field.FirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Field.LastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Field.Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Field.Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field.UserName" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Field.TaxID" xml:space="preserve">
+    <value>Tax ID</value>
+  </data>
+  <data name="Field.Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Field.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Field.Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Field.User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Field.Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="Field.Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Field.Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Field.Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Field.Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Field.Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Field.ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Field.Published" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Field.PublicationDate" xml:space="preserve">
+    <value>Publication date</value>
+  </data>
+  <data name="Field.Stock" xml:space="preserve">
+    <value>Stock</value>
+  </data>
+  <data name="Field.Synopsis" xml:space="preserve">
+    <value>Synopsis</value>
+  </data>
+  <data name="Field.Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Field.Reserved" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="Field.Aisle" xml:space="preserve">
+    <value>Aisle</value>
+  </data>
+  <data name="Field.Column" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="Field.Shelf" xml:space="preserve">
+    <value>Shelf</value>
+  </data>
+  <data name="Field.Limit" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="Field.Capacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="Field.Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Field.Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Field.DoneBy" xml:space="preserve">
+    <value>Done by</value>
+  </data>
+  <data name="Field.Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Field.NotesOptional" xml:space="preserve">
+    <value>Notes (optional)</value>
+  </data>
+  <data name="Field.Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Field.SecondAddress" xml:space="preserve">
+    <value>Floor, door or other details (optional)</value>
+  </data>
+  <data name="Field.District" xml:space="preserve">
+    <value>District</value>
+  </data>
+  <data name="Field.PostalCode" xml:space="preserve">
+    <value>Postcode</value>
+  </data>
+  <data name="Field.City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Field.Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="Field.Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Home.Greeting" xml:space="preserve">
+    <value>Hello, {0}</value>
+  </data>
+  <data name="Home.ToCollect" xml:space="preserve">
+    <value>To collect</value>
+  </data>
+  <data name="Home.EmptyTitle" xml:space="preserve">
+    <value>You have no active bookings</value>
+  </data>
+  <data name="Home.EmptyText" xml:space="preserve">
+    <value>Find a book and reserve it to collect it from the library.</value>
+  </data>
+  <data name="Home.NewBooks" xml:space="preserve">
+    <value>New arrivals</value>
+  </data>
+  <data name="Home.SeeCatalog" xml:space="preserve">
+    <value>See the whole catalogue</value>
+  </data>
+  <data name="Availability.One" xml:space="preserve">
+    <value>1 available</value>
+  </data>
+  <data name="Availability.Many" xml:space="preserve">
+    <value>{0} available</value>
+  </data>
+  <data name="Availability.NoneFree" xml:space="preserve">
+    <value>No copies available</value>
+  </data>
+  <data name="Availability.NoCopies" xml:space="preserve">
+    <value>No copies</value>
+  </data>
+  <data name="Catalog.Title" xml:space="preserve">
+    <value>Catalogue</value>
+  </data>
+  <data name="Catalog.SearchPlaceholder" xml:space="preserve">
+    <value>Title, author or ISBN</value>
+  </data>
+  <data name="Catalog.SearchLabel" xml:space="preserve">
+    <value>Search by title, author or ISBN</value>
+  </data>
+  <data name="Catalog.Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Catalog.Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Catalog.OnlyAvailable" xml:space="preserve">
+    <value>Available only</value>
+  </data>
+  <data name="Catalog.CountOne" xml:space="preserve">
+    <value>1 book</value>
+  </data>
+  <data name="Catalog.CountMany" xml:space="preserve">
+    <value>{0} books</value>
+  </data>
+  <data name="Catalog.PageSize" xml:space="preserve">
+    <value>Books per page</value>
+  </data>
+  <data name="Catalog.EmptyTitle" xml:space="preserve">
+    <value>The catalogue is empty</value>
+  </data>
+  <data name="Catalog.EmptyText" xml:space="preserve">
+    <value>Books will appear here once the library adds them.</value>
+  </data>
+  <data name="Catalog.NoResultsTitle" xml:space="preserve">
+    <value>No books match</value>
+  </data>
+  <data name="Catalog.NoResultsText" xml:space="preserve">
+    <value>Try fewer words or remove a filter.</value>
+  </data>
+  <data name="Catalog.ClearFilters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Book.NoSynopsis" xml:space="preserve">
+    <value>This book has no synopsis.</value>
+  </data>
+  <data name="Book.EmptyTitle" xml:space="preserve">
+    <value>There are no copies of this book</value>
+  </data>
+  <data name="Book.EmptyText" xml:space="preserve">
+    <value>It is in the catalogue, but the library has none to lend yet.</value>
+  </data>
+  <data name="Book.CallNumber" xml:space="preserve">
+    <value>Aisle, column and shelf</value>
+  </data>
+  <data name="Book.ReserveCopy" xml:space="preserve">
+    <value>Reserve copy {0}</value>
+  </data>
+  <data name="Book.ReservedByYou" xml:space="preserve">
+    <value>Reserved by you</value>
+  </data>
+  <data name="Book.SeeMyBookings" xml:space="preserve">
+    <value>See my bookings</value>
+  </data>
+  <data name="Book.ReservedOk" xml:space="preserve">
+    <value>Book reserved</value>
+  </data>
+  <data name="Copy.Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Copy.Reserved" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="Copy.NotForLoan" xml:space="preserve">
+    <value>Not for loan</value>
+  </data>
+  <data name="Reserve.Title" xml:space="preserve">
+    <value>Reserve {0}</value>
+  </data>
+  <data name="Reserve.Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Reserve.At" xml:space="preserve">
+    <value>at location</value>
+  </data>
+  <data name="Reserve.Soon" xml:space="preserve">
+    <value>As soon as possible (in 1 hour)</value>
+  </data>
+  <data name="Reserve.Later" xml:space="preserve">
+    <value>Choose date and time</value>
+  </data>
+  <data name="Reserve.Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Reserve.Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Reserve.Deadline" xml:space="preserve">
+    <value>You will have until {0} to collect it. After that, the booking expires.</value>
+  </data>
+  <data name="Reserve.Submit" xml:space="preserve">
+    <value>Reserve</value>
+  </data>
+  <data name="Reserve.DateRequired" xml:space="preserve">
+    <value>Enter the day and time.</value>
+  </data>
+  <data name="Reserve.DatePast" xml:space="preserve">
+    <value>That time has already passed. Choose a later one.</value>
+  </data>
+  <data name="Booking.Copy" xml:space="preserve">
+    <value>Copy {0}</value>
+  </data>
+  <data name="Booking.CollectBy" xml:space="preserve">
+    <value>Collect by {0}</value>
+  </data>
+  <data name="Booking.AvailableFrom" xml:space="preserve">
+    <value>Available from {0}</value>
+  </data>
+  <data name="Booking.EndedOn" xml:space="preserve">
+    <value>The deadline ended on {0}</value>
+  </data>
+  <data name="Booking.Cancel" xml:space="preserve">
+    <value>Cancel booking</value>
+  </data>
+  <data name="Booking.CancelConfirm" xml:space="preserve">
+    <value>Cancel the booking for {0}?</value>
+  </data>
+  <data name="Booking.CancelNote" xml:space="preserve">
+    <value>The copy will be free for other people.</value>
+  </data>
+  <data name="Booking.CancelledOk" xml:space="preserve">
+    <value>Booking cancelled</value>
+  </data>
+  <data name="Booking.DeleteLabel" xml:space="preserve">
+    <value>Delete the booking for {0}</value>
+  </data>
+  <data name="Booking.DeleteConfirm" xml:space="preserve">
+    <value>Delete the booking for {0}?</value>
+  </data>
+  <data name="Booking.DeleteNote" xml:space="preserve">
+    <value>If it is active, the copy will become free. The booking will disappear from the history.</value>
+  </data>
+  <data name="Booking.DeletedOk" xml:space="preserve">
+    <value>Booking deleted</value>
+  </data>
+  <data name="Booking.Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Booking.Expired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Booking.Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Booking.Overdue" xml:space="preserve">
+    <value>Deadline passed</value>
+  </data>
+  <data name="Booking.LessThanHour" xml:space="preserve">
+    <value>Less than 1 hour left</value>
+  </data>
+  <data name="Booking.OneHour" xml:space="preserve">
+    <value>1 hour left</value>
+  </data>
+  <data name="Booking.Hours" xml:space="preserve">
+    <value>{0} hours left</value>
+  </data>
+  <data name="Booking.OneDay" xml:space="preserve">
+    <value>1 day left</value>
+  </data>
+  <data name="Booking.Days" xml:space="preserve">
+    <value>{0} days left</value>
+  </data>
+  <data name="MyBookings.Title" xml:space="preserve">
+    <value>My bookings</value>
+  </data>
+  <data name="MyBookings.EmptyTitle" xml:space="preserve">
+    <value>You have not reserved anything yet</value>
+  </data>
+  <data name="MyBookings.EmptyText" xml:space="preserve">
+    <value>Choose a book from the catalogue and you will have {0} days to collect it.</value>
+  </data>
+  <data name="MyBookings.Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="MyBookings.Past" xml:space="preserve">
+    <value>Past</value>
+  </data>
+  <data name="Profile.Title" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="Profile.EmailHelp" xml:space="preserve">
+    <value>You sign in with it and it cannot be changed</value>
+  </data>
+  <data name="Profile.TaxIDHelp" xml:space="preserve">
+    <value>If it is wrong, ask an administrator to change it</value>
+  </data>
+  <data name="Profile.Saved" xml:space="preserve">
+    <value>Profile saved</value>
+  </data>
+  <data name="Dashboard.Title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard.ActiveBookings" xml:space="preserve">
+    <value>Active bookings</value>
+  </data>
+  <data name="Dashboard.AvailableCopies" xml:space="preserve">
+    <value>Available copies</value>
+  </data>
+  <data name="Dashboard.OfTotal" xml:space="preserve">
+    <value>of {0}</value>
+  </data>
+  <data name="Dashboard.Books" xml:space="preserve">
+    <value>Books in the catalogue</value>
+  </data>
+  <data name="Dashboard.ActiveUsers" xml:space="preserve">
+    <value>Active users</value>
+  </data>
+  <data name="Dashboard.ExpiringSoon" xml:space="preserve">
+    <value>Expiring soon</value>
+  </data>
+  <data name="Dashboard.NoActiveBookings" xml:space="preserve">
+    <value>There are no active bookings.</value>
+  </data>
+  <data name="Dashboard.BookedBy" xml:space="preserve">
+    <value>Copy {0}, reserved by {1}</value>
+  </data>
+  <data name="Dashboard.Fullest" xml:space="preserve">
+    <value>Fullest locations</value>
+  </data>
+  <data name="Dashboard.NoLocations" xml:space="preserve">
+    <value>There are no locations yet.</value>
+  </data>
+  <data name="Dashboard.Popular" xml:space="preserve">
+    <value>Most reserved books</value>
+  </data>
+  <data name="Dashboard.BookingsOne" xml:space="preserve">
+    <value>1 booking</value>
+  </data>
+  <data name="Dashboard.BookingsMany" xml:space="preserve">
+    <value>{0} bookings</value>
+  </data>
+  <data name="Dashboard.ByCategory" xml:space="preserve">
+    <value>Availability by category</value>
+  </data>
+  <data name="Dashboard.NoCopies" xml:space="preserve">
+    <value>There are no copies yet.</value>
+  </data>
+  <data name="Bookings.Title" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="Bookings.Name" xml:space="preserve">
+    <value>the booking for {0} by {1}</value>
+  </data>
+  <data name="Bookings.Empty" xml:space="preserve">
+    <value>There are no bookings yet.</value>
+  </data>
+  <data name="Bookings.Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Bookings.CollectBy" xml:space="preserve">
+    <value>Collect by</value>
+  </data>
+  <data name="Inventories.Title" xml:space="preserve">
+    <value>Stock checks</value>
+  </data>
+  <data name="Inventories.Text" xml:space="preserve">
+    <value>Each stock check stores the count of a book at the time it is done.</value>
+  </data>
+  <data name="Inventories.New" xml:space="preserve">
+    <value>New stock check</value>
+  </data>
+  <data name="Inventories.Name" xml:space="preserve">
+    <value>the stock check of {0}</value>
+  </data>
+  <data name="Inventories.Empty" xml:space="preserve">
+    <value>There are no stock checks yet. Do the first one to store the count of a book.</value>
+  </data>
+  <data name="Users.Title" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Users.New" xml:space="preserve">
+    <value>New user</value>
+  </data>
+  <data name="Users.Edit" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="Users.Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Users.Inactive" xml:space="preserve">
+    <value>Deactivated</value>
+  </data>
+  <data name="Users.MoreActions" xml:space="preserve">
+    <value>More actions for {0}</value>
+  </data>
+  <data name="Users.PasswordHelp" xml:space="preserve">
+    <value>At least 6 characters, with an uppercase letter, a lowercase letter, a number and a symbol</value>
+  </data>
+  <data name="Users.MakeAdmin" xml:space="preserve">
+    <value>Make administrator</value>
+  </data>
+  <data name="Users.MakeAdminConfirm" xml:space="preserve">
+    <value>Make {0} an administrator?</value>
+  </data>
+  <data name="Users.MakeAdminNote" xml:space="preserve">
+    <value>They will be able to manage the catalogue, bookings and users. It takes effect the next time they sign in.</value>
+  </data>
+  <data name="Users.MakeAdminOk" xml:space="preserve">
+    <value>{0} is now an administrator</value>
+  </data>
+  <data name="Users.RemoveAdmin" xml:space="preserve">
+    <value>Remove administrator role</value>
+  </data>
+  <data name="Users.RemoveAdminConfirm" xml:space="preserve">
+    <value>Remove the administrator role from {0}?</value>
+  </data>
+  <data name="Users.RemoveAdminNote" xml:space="preserve">
+    <value>They keep access until they sign out or the session expires, in 8 hours at most. To cut it off now, deactivate the user.</value>
+  </data>
+  <data name="Users.RemoveAdminYes" xml:space="preserve">
+    <value>Remove role</value>
+  </data>
+  <data name="Users.RemoveAdminOk" xml:space="preserve">
+    <value>{0} is no longer an administrator</value>
+  </data>
+  <data name="Users.Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Users.DeactivateConfirm" xml:space="preserve">
+    <value>Deactivate {0}?</value>
+  </data>
+  <data name="Users.DeactivateNote" xml:space="preserve">
+    <value>They will lose access immediately. Their history is kept and you can reactivate them.</value>
+  </data>
+  <data name="Users.DeactivateOk" xml:space="preserve">
+    <value>{0} is deactivated</value>
+  </data>
+  <data name="Users.Reactivate" xml:space="preserve">
+    <value>Reactivate</value>
+  </data>
+  <data name="Users.ReactivateConfirm" xml:space="preserve">
+    <value>Reactivate {0}?</value>
+  </data>
+  <data name="Users.ReactivateNote" xml:space="preserve">
+    <value>They will be able to sign in again.</value>
+  </data>
+  <data name="Users.ReactivateOk" xml:space="preserve">
+    <value>{0} is active again</value>
+  </data>
+  <data name="Books.Title" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Books.New" xml:space="preserve">
+    <value>New book</value>
+  </data>
+  <data name="Books.Edit" xml:space="preserve">
+    <value>Edit book</value>
+  </data>
+  <data name="Books.DeleteNote" xml:space="preserve">
+    <value>It can only be deleted if it has no copies or stock checks. This cannot be undone.</value>
+  </data>
+  <data name="Books.ISBNHelp" xml:space="preserve">
+    <value>Without hyphens</value>
+  </data>
+  <data name="Copies.Title" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="Copies.New" xml:space="preserve">
+    <value>New copy</value>
+  </data>
+  <data name="Copies.Edit" xml:space="preserve">
+    <value>Edit copy</value>
+  </data>
+  <data name="Copies.DeleteNote" xml:space="preserve">
+    <value>It can only be deleted if it has never been reserved. If it is no longer in the library, edit it and take it off loan.</value>
+  </data>
+  <data name="Copies.CanReserve" xml:space="preserve">
+    <value>Can be reserved</value>
+  </data>
+  <data name="Copies.LocationOption" xml:space="preserve">
+    <value>{0} ({1}), {2} of {3} taken</value>
+  </data>
+  <data name="Authors.Title" xml:space="preserve">
+    <value>Authors</value>
+  </data>
+  <data name="Authors.New" xml:space="preserve">
+    <value>New author</value>
+  </data>
+  <data name="Authors.Edit" xml:space="preserve">
+    <value>Edit author</value>
+  </data>
+  <data name="Authors.DeleteNote" xml:space="preserve">
+    <value>It can only be deleted if it has no books. This cannot be undone.</value>
+  </data>
+  <data name="Categories.Title" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Categories.New" xml:space="preserve">
+    <value>New category</value>
+  </data>
+  <data name="Categories.Edit" xml:space="preserve">
+    <value>Edit category</value>
+  </data>
+  <data name="Locations.Title" xml:space="preserve">
+    <value>Locations</value>
+  </data>
+  <data name="Locations.New" xml:space="preserve">
+    <value>New location</value>
+  </data>
+  <data name="Locations.Edit" xml:space="preserve">
+    <value>Edit location</value>
+  </data>
+  <data name="Locations.DeleteNote" xml:space="preserve">
+    <value>It can only be deleted if it is empty. This cannot be undone.</value>
+  </data>
+  <data name="Locations.CallNumber" xml:space="preserve">
+    <value>Call number</value>
+  </data>
+  <data name="Locations.Occupancy" xml:space="preserve">
+    <value>Occupancy</value>
+  </data>
+  <data name="Locations.CapacityHelp" xml:space="preserve">
+    <value>Maximum number of copies</value>
+  </data>
+  <data name="Addresses.Title" xml:space="preserve">
+    <value>Addresses</value>
+  </data>
+  <data name="Addresses.New" xml:space="preserve">
+    <value>New address</value>
+  </data>
+  <data name="Addresses.Edit" xml:space="preserve">
+    <value>Edit address</value>
+  </data>
+  <data name="Languages.Title" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="Languages.New" xml:space="preserve">
+    <value>New language</value>
+  </data>
+  <data name="Languages.Edit" xml:space="preserve">
+    <value>Edit language</value>
+  </data>
+  <data name="Languages.DeleteNote" xml:space="preserve">
+    <value>It can only be deleted if no user has it. This cannot be undone.</value>
+  </data>
+  <data name="Languages.IsoCode" xml:space="preserve">
+    <value>ISO code</value>
+  </data>
+  <data name="Languages.Iso639Code" xml:space="preserve">
+    <value>ISO 639 code</value>
+  </data>
+  <data name="Languages.CodeHelp" xml:space="preserve">
+    <value>For example, ES</value>
+  </data>
+  <data name="Export.AuthorID" xml:space="preserve">
+    <value>Author ID</value>
+  </data>
+  <data name="Export.CategoryID" xml:space="preserve">
+    <value>Category ID</value>
+  </data>
+  <data name="Export.BookID" xml:space="preserve">
+    <value>Book ID</value>
+  </data>
+  <data name="Export.LocationID" xml:space="preserve">
+    <value>Location ID</value>
+  </data>
+  <data name="Validation.Required" xml:space="preserve">
+    <value>Required field</value>
+  </data>
+  <data name="Validation.MaxLength" xml:space="preserve">
+    <value>{1} characters maximum</value>
+  </data>
+  <data name="Validation.Email" xml:space="preserve">
+    <value>Invalid email</value>
+  </data>
+  <data name="Validation.Select" xml:space="preserve">
+    <value>Select an option</value>
+  </data>
+  <data name="Validation.NotNegative" xml:space="preserve">
+    <value>It cannot be negative</value>
+  </data>
+  <data name="Validation.Positive" xml:space="preserve">
+    <value>It must be greater than zero</value>
+  </data>
+  <data name="Validation.Page" xml:space="preserve">
+    <value>The page must be between {1} and {2}</value>
+  </data>
+  <data name="Validation.PageSize" xml:space="preserve">
+    <value>The page size must be between {1} and {2}</value>
+  </data>
+  <data name="Identity.DuplicateUserName" xml:space="preserve">
+    <value>the username {0} is already taken</value>
+  </data>
+  <data name="Identity.InvalidUserName" xml:space="preserve">
+    <value>the username {0} can only contain unaccented letters, numbers and the symbols - . _ @ +</value>
+  </data>
+  <data name="Identity.PasswordTooShort" xml:space="preserve">
+    <value>the password must have at least {0} characters</value>
+  </data>
+  <data name="Identity.PasswordRequiresDigit" xml:space="preserve">
+    <value>the password must include a number</value>
+  </data>
+  <data name="Identity.PasswordRequiresLower" xml:space="preserve">
+    <value>the password must include a lowercase letter</value>
+  </data>
+  <data name="Identity.PasswordRequiresUpper" xml:space="preserve">
+    <value>the password must include an uppercase letter</value>
+  </data>
+  <data name="Identity.PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>the password must include a symbol</value>
+  </data>
+  <data name="Error.Connection" xml:space="preserve">
+    <value>Cannot connect to the server. Check that the API is running and try again.</value>
+  </data>
+  <data name="Error.SessionExpired" xml:space="preserve">
+    <value>Your session has expired. Sign in again.</value>
+  </data>
+  <data name="Error.EmptyResponse" xml:space="preserve">
+    <value>The server returned an empty response.</value>
+  </data>
+  <data name="Error.Forbidden" xml:space="preserve">
+    <value>You do not have permission to do this.</value>
+  </data>
+  <data name="Error.NotFound" xml:space="preserve">
+    <value>The item no longer exists. Refresh the page.</value>
+  </data>
+  <data name="Error.Status" xml:space="preserve">
+    <value>The server returned an error ({0}). Try again.</value>
+  </data>
+  <data name="Error.Unexpected" xml:space="preserve">
+    <value>An unexpected server error has occurred. Please try again later.</value>
+  </data>
+  <data name="Error.NotAuthenticated" xml:space="preserve">
+    <value>There is no authenticated user</value>
+  </data>
+  <data name="Error.InvalidToken" xml:space="preserve">
+    <value>The token does not contain the user. Sign in again</value>
+  </data>
+  <data name="Error.LoginFailed" xml:space="preserve">
+    <value>Incorrect email or password</value>
+  </data>
+  <data name="Error.AddressNotFound" xml:space="preserve">
+    <value>Address with ID {0} does not exist</value>
+  </data>
+  <data name="Error.AddressCodeExists" xml:space="preserve">
+    <value>An address with the code {0} already exists</value>
+  </data>
+  <data name="Error.UserEmailInactive" xml:space="preserve">
+    <value>The user with email {0} is deactivated</value>
+  </data>
+  <data name="Error.UserEmailNotFound" xml:space="preserve">
+    <value>The user with email {0} does not exist</value>
+  </data>
+  <data name="Error.UserAlreadyAdmin" xml:space="preserve">
+    <value>The user {0} is already an administrator</value>
+  </data>
+  <data name="Error.UserNotAdmin" xml:space="preserve">
+    <value>The user {0} is not an administrator</value>
+  </data>
+  <data name="Error.LastAdminRole" xml:space="preserve">
+    <value>The last administrator cannot be removed</value>
+  </data>
+  <data name="Error.LastAdminDeactivate" xml:space="preserve">
+    <value>The last administrator cannot be deactivated</value>
+  </data>
+  <data name="Error.AuthorNotFound" xml:space="preserve">
+    <value>Author with ID {0} does not exist</value>
+  </data>
+  <data name="Error.AuthorCodeExists" xml:space="preserve">
+    <value>An author with the code {0} already exists</value>
+  </data>
+  <data name="Error.AuthorHasBooks" xml:space="preserve">
+    <value>Author with ID {0} cannot be deleted because it has books</value>
+  </data>
+  <data name="Error.BookNotFound" xml:space="preserve">
+    <value>Book with ID {0} does not exist</value>
+  </data>
+  <data name="Error.BookIsbnExists" xml:space="preserve">
+    <value>A book with the ISBN {0} already exists</value>
+  </data>
+  <data name="Error.BookFutureDate" xml:space="preserve">
+    <value>The publication date cannot be later than today</value>
+  </data>
+  <data name="Error.BookHasCopies" xml:space="preserve">
+    <value>Book with ID {0} cannot be deleted because it has copies</value>
+  </data>
+  <data name="Error.BookHasInventories" xml:space="preserve">
+    <value>Book with ID {0} cannot be deleted because it has stock checks</value>
+  </data>
+  <data name="Error.CategoryNotFound" xml:space="preserve">
+    <value>Category with ID {0} does not exist</value>
+  </data>
+  <data name="Error.CategoryNameExists" xml:space="preserve">
+    <value>A category with the name {0} already exists</value>
+  </data>
+  <data name="Error.CategoryHasBooks" xml:space="preserve">
+    <value>Category with ID {0} cannot be deleted because it has books</value>
+  </data>
+  <data name="Error.UserNotFound" xml:space="preserve">
+    <value>User with ID {0} does not exist</value>
+  </data>
+  <data name="Error.BookingNotFound" xml:space="preserve">
+    <value>Booking with ID {0} does not exist</value>
+  </data>
+  <data name="Error.BookingActive" xml:space="preserve">
+    <value>The booking is active and cannot be deleted.</value>
+  </data>
+  <data name="Error.BookingNotActive" xml:space="preserve">
+    <value>Booking with ID {0} is not active</value>
+  </data>
+  <data name="Error.BookingForbidden" xml:space="preserve">
+    <value>You do not have permission over the booking with ID {0}</value>
+  </data>
+  <data name="Error.BookingStartRange" xml:space="preserve">
+    <value>The start date must be between now and one month from now</value>
+  </data>
+  <data name="Error.CopyNotFound" xml:space="preserve">
+    <value>Copy with ID {0} does not exist</value>
+  </data>
+  <data name="Error.CopyUnavailable" xml:space="preserve">
+    <value>Copy with ID {0} is not available for booking</value>
+  </data>
+  <data name="Error.CopyReserved" xml:space="preserve">
+    <value>Copy with ID {0} is already reserved</value>
+  </data>
+  <data name="Error.CopyCodeExists" xml:space="preserve">
+    <value>A copy with the code {0} already exists</value>
+  </data>
+  <data name="Error.CopyBookLocked" xml:space="preserve">
+    <value>The book of the copy with ID {0} cannot be changed because it has bookings</value>
+  </data>
+  <data name="Error.CopyHasActiveBooking" xml:space="preserve">
+    <value>Copy with ID {0} cannot be disabled because it has an active booking</value>
+  </data>
+  <data name="Error.CopyHasBookings" xml:space="preserve">
+    <value>Copy with ID {0} cannot be deleted because it has bookings</value>
+  </data>
+  <data name="Error.LocationNotFound" xml:space="preserve">
+    <value>Location with ID {0} does not exist</value>
+  </data>
+  <data name="Error.LocationFull" xml:space="preserve">
+    <value>Location with ID {0} has reached its copy limit ({1})</value>
+  </data>
+  <data name="Error.LocationCodeExists" xml:space="preserve">
+    <value>A location with the code {0} already exists</value>
+  </data>
+  <data name="Error.LocationLimit" xml:space="preserve">
+    <value>The limit cannot be lower than the {0} copies already in the location</value>
+  </data>
+  <data name="Error.LocationMissingCopies" xml:space="preserve">
+    <value>Location with ID {0} cannot be deleted because it is the location for missing copies</value>
+  </data>
+  <data name="Error.LocationHasCopies" xml:space="preserve">
+    <value>Location with ID {0} cannot be deleted because it has copies</value>
+  </data>
+  <data name="Error.ExportUnknown" xml:space="preserve">
+    <value>'{0}' cannot be exported</value>
+  </data>
+  <data name="Error.InventoryNotFound" xml:space="preserve">
+    <value>Stock check with ID {0} does not exist</value>
+  </data>
+  <data name="Error.LanguageNotFound" xml:space="preserve">
+    <value>Language with ID {0} does not exist</value>
+  </data>
+  <data name="Error.LanguageCodeExists" xml:space="preserve">
+    <value>A language with the code {0} already exists</value>
+  </data>
+  <data name="Error.LanguageHasUsers" xml:space="preserve">
+    <value>Language with ID {0} cannot be deleted because it has users</value>
+  </data>
+  <data name="Error.UserTaxIDExists" xml:space="preserve">
+    <value>The tax ID {0} is already registered</value>
+  </data>
+  <data name="Error.UserEmailExists" xml:space="preserve">
+    <value>The email {0} is already registered</value>
+  </data>
+  <data name="Error.UserUpdate" xml:space="preserve">
+    <value>The user could not be updated: {0}</value>
+  </data>
+  <data name="Error.UserCreate" xml:space="preserve">
+    <value>The user could not be created: {0}</value>
+  </data>
+  <data name="Error.UserDeactivate" xml:space="preserve">
+    <value>The user could not be deactivated: {0}</value>
+  </data>
+  <data name="Error.UserReactivate" xml:space="preserve">
+    <value>The user could not be reactivated: {0}</value>
+  </data>
+  <data name="Error.UserInactive" xml:space="preserve">
+    <value>User with ID {0} is already deactivated</value>
+  </data>
+  <data name="Error.UserActive" xml:space="preserve">
+    <value>User with ID {0} is already active</value>
+  </data>
+  <data name="Error.UserHasBookings" xml:space="preserve">
+    <value>User with ID {0} cannot be deactivated because they have active bookings</value>
+  </data>
+</root>

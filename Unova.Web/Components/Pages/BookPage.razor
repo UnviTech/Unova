@@ -10,20 +10,20 @@
         <div>
             <h1 tabindex="-1">@book.Title</h1>
             <p class="book-page-author"><MudLink Href="@($"/catalogo?autor={book.AuthorID}")">@book.AuthorName</MudLink></p>
-            <p class="book-page-synopsis">@(string.IsNullOrWhiteSpace(book.Synopsis) ? "Este libro no tiene sinopsis." : book.Synopsis)</p>
+            <p class="book-page-synopsis">@(string.IsNullOrWhiteSpace(book.Synopsis) ? Texts.Get("Book.NoSynopsis") : book.Synopsis)</p>
             <dl class="facts">
-                <div><dt>Categoría</dt><dd><MudLink Href="@($"/catalogo?categoria={book.CategoryID}")">@book.CategoryName</MudLink></dd></div>
-                <div><dt>Publicado</dt><dd>@book.PublicationAt.ToString("d 'de' MMMM 'de' yyyy")</dd></div>
-                <div><dt>ISBN</dt><dd>@book.ISBN</dd></div>
+                <div><dt>@Texts.Get("Field.Category")</dt><dd><MudLink Href="@($"/catalogo?categoria={book.CategoryID}")">@book.CategoryName</MudLink></dd></div>
+                <div><dt>@Texts.Get("Field.Published")</dt><dd>@Texts.Get("Common.LongDate", book.PublicationAt)</dd></div>
+                <div><dt>@Texts.Get("Field.ISBN")</dt><dd>@book.ISBN</dd></div>
             </dl>
         </div>
     </article>
 
     <section class="block">
-        <h2>Ejemplares</h2>
+        <h2>@Texts.Get("Copies.Title")</h2>
         @if (book.Copies.Count == 0)
         {
-            <EmptyState Title="No hay ejemplares de este libro" Text="Está en el catálogo, pero la biblioteca aún no tiene ninguno para prestar." />
+            <EmptyState Title="@Texts.Get("Book.EmptyTitle")" Text="@Texts.Get("Book.EmptyText")" />
         }
         else
         {
@@ -31,22 +31,22 @@
                 @foreach (var copy in Copies)
                 {
                     <li @key="copy.ID">
-                        <span class="call-number" title="Pasillo, columna y estantería">@copy.LocationName</span>
+                        <span class="call-number" title="@Texts.Get("Book.CallNumber")">@copy.LocationName</span>
                         <span class="copies-code">@copy.Code</span>
                         @if (copy.IsAvailable)
                         {
-                            <Status Kind="ok">Disponible</Status>
+                            <Status Kind="ok">@Texts.Get("Copy.Available")</Status>
                             <MudButton Color="Color.Primary" Variant="Variant.Filled" Size="Size.Small" OnClick="() => Reserve(copy)"
-                                       aria-label="@($"Reservar el ejemplar {copy.Code}")">Reservar</MudButton>
+                                       aria-label="@Texts.Get("Book.ReserveCopy", copy.Code)">@Texts.Get("Reserve.Submit")</MudButton>
                         }
                         else if (mine.Contains(copy.ID))
                         {
-                            <Status Kind="ok">Reservado por ti</Status>
-                            <MudButton Href="/reservas" Size="Size.Small">Ver mis reservas</MudButton>
+                            <Status Kind="ok">@Texts.Get("Book.ReservedByYou")</Status>
+                            <MudButton Href="/reservas" Size="Size.Small">@Texts.Get("Book.SeeMyBookings")</MudButton>
                         }
                         else
                         {
-                            <Status Kind="@(copy.IsActive ? "warn" : "off")">@(copy.IsActive ? "Reservado" : "Fuera de préstamo")</Status>
+                            <Status Kind="@(copy.IsActive ? "warn" : "off")">@(Texts.Get(copy.IsActive ? "Copy.Reserved" : "Copy.NotForLoan"))</Status>
                         }
                     </li>
                 }

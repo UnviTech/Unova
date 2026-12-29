@@ -17,7 +17,7 @@ public partial class Dashboard
 
     private IEnumerable<(string, int, int, string)> Fullest => locations
         .OrderByDescending(x => x.CopiesCount / (double)x.Limit).Take(6)
-        .Select(x => (x.Code, x.CopiesCount, x.Limit, $"{x.CopiesCount} de {x.Limit}"));
+        .Select(x => (x.Code, x.CopiesCount, x.Limit, Texts.Get("Common.Of", x.CopiesCount, x.Limit)));
 
     private IEnumerable<(string, int, int, string)> Popular
     {
@@ -25,14 +25,14 @@ public partial class Dashboard
         {
             var top = bookings.GroupBy(x => x.BookID).Select(x => (Title: x.First().BookTitle ?? "", Count: x.Count()))
                 .OrderByDescending(x => x.Count).Take(6).ToList();
-            return top.Select(x => (x.Title, x.Count, top[0].Count, x.Count == 1 ? "1 reserva" : $"{x.Count} reservas"));
+            return top.Select(x => (x.Title, x.Count, top[0].Count, x.Count == 1 ? Texts.Get("Dashboard.BookingsOne") : Texts.Get("Dashboard.BookingsMany", x.Count)));
         }
     }
 
     private IEnumerable<(string, int, int, string)> Categories => books.GroupBy(x => x.CategoryName ?? "")
         .Select(x => (Name: x.Key, Free: x.Sum(b => b.AvailableCopies), Total: x.Sum(b => b.TotalCopies)))
         .Where(x => x.Total > 0).OrderByDescending(x => x.Total).Take(6)
-        .Select(x => (x.Name, x.Free, x.Total, $"{x.Free} de {x.Total}"));
+        .Select(x => (x.Name, x.Free, x.Total, Texts.Get("Common.Of", x.Free, x.Total)));
 
     protected override async Task Load()
     {

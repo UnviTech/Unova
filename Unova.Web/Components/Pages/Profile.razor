@@ -1,19 +1,19 @@
 @page "/perfil"
 @inherits ApiComponent
 
-<PageHeader Title="Mi perfil" />
+<PageHeader Title="@Texts.Get("Profile.Title")" />
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     <div class="panel panel-padded narrow">
         <EditForm Model="form" OnValidSubmit="Save">
             <DataAnnotationsValidator />
             <div class="fields">
-                <MudTextField @bind-Value="form.UserName" For="() => form.UserName" Label="Nombre de usuario" MaxLength="25" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                <LookupField @bind-Value="form.LanguageID" For="() => form.LanguageID" Label="Idioma" Options="languages" />
-                <MudTextField Value="me!.Email" T="string" ReadOnly="true" Label="Email" Variant="Variant.Outlined" Margin="Margin.Dense" HelperText="Es tu identificador de acceso y no se puede cambiar" />
-                <MudTextField Value="me!.CIF" T="string" ReadOnly="true" Label="CIF" Variant="Variant.Outlined" Margin="Margin.Dense" HelperText="Si no es correcto, pide a un administrador que lo cambie" />
+                <MudTextField @bind-Value="form.UserName" For="() => form.UserName" Label="@Texts.Get("Field.UserName")" MaxLength="25" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                <LookupField @bind-Value="form.LanguageID" For="() => form.LanguageID" Label="@Texts.Get("Field.Language")" Options="languages" />
+                <MudTextField Value="me!.Email" T="string" ReadOnly="true" Label="@Texts.Get("Field.Email")" Variant="Variant.Outlined" Margin="Margin.Dense" HelperText="@Texts.Get("Profile.EmailHelp")" />
+                <MudTextField Value="me!.CIF" T="string" ReadOnly="true" Label="@Texts.Get("Field.TaxID")" Variant="Variant.Outlined" Margin="Margin.Dense" HelperText="@Texts.Get("Profile.TaxIDHelp")" />
             </div>
-            <MudButton ButtonType="ButtonType.Submit" Color="Color.Primary" Variant="Variant.Filled" Class="mt-4">Guardar</MudButton>
+            <MudButton ButtonType="ButtonType.Submit" Color="Color.Primary" Variant="Variant.Filled" Class="mt-4">@Texts.Get("Common.Save")</MudButton>
         </EditForm>
     </div>
 </PageState>

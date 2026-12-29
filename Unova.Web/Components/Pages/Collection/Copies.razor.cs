@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Unova.Contracts;
 using Unova.Contracts.DTOs.Read;
 using Unova.Web.Services;
 
@@ -8,7 +9,7 @@ public partial class Copies
 {
     [Inject] private ApiClient Api { get; set; } = default!;
 
-    private static readonly Dictionary<int, string> States = new() { [1] = "Disponible", [2] = "Reservado", [3] = "Fuera de préstamo" };
+    private Dictionary<int, string> States => new() { [1] = Texts.Get("Copy.Available"), [2] = Texts.Get("Copy.Reserved"), [3] = Texts.Get("Copy.NotForLoan") };
 
     private int state;
     private Dictionary<int, string> books = [];
@@ -22,6 +23,6 @@ public partial class Copies
     {
         books = (await Api.List<BookReadDto>("api/books")).ToDictionary(x => x.ID, x => $"{x.Title} ({x.ISBN})");
         locations = (await Api.List<LocationReadDto>("api/locations"))
-            .ToDictionary(x => x.ID, x => $"{x.Code} ({x.Location}), {x.CopiesCount} de {x.Limit} ocupados");
+            .ToDictionary(x => x.ID, x => Texts.Get("Copies.LocationOption", x.Code, x.Location, x.CopiesCount, x.Limit));
     }
 }

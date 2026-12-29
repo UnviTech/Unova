@@ -1,50 +1,50 @@
 @page "/admin/usuarios"
 
-<CrudPage @ref="crud" T="UserReadDto" TForm="UserForm" Title="Usuarios" Endpoint="api/users"
-          NewText="Nuevo usuario" EditText="Editar usuario" Name="x => x.UserName" SearchText="@(x => $"{x.UserName} {x.Email} {x.CIF}")"
+<CrudPage @ref="crud" T="UserReadDto" TForm="UserForm" Title="@Texts.Get("Users.Title")" Endpoint="api/users"
+          NewText="@Texts.Get("Users.New")" EditText="@Texts.Get("Users.Edit")" Name="x => x.UserName" SearchText="@(x => $"{x.UserName} {x.Email} {x.CIF}")"
           Filter="x => state == 0 || x.IsActive == (state == 1)" FilterValue="state" CanDelete="false"
           NewForm="() => new() { IsNew = true }" ToForm="x => new() { UserName = x.UserName, CIF = x.CIF, LanguageID = x.LanguageID }"
           ToBody="f => f.Model.ToBody()" LoadLookups="LoadLookups">
     <Filters>
-        <LookupField @bind-Value="state" Options="States" Label="Estado" Clearable="true" Class="toolbar-filter" />
+        <LookupField @bind-Value="state" Options="States" Label="@Texts.Get("Field.Status")" Clearable="true" Class="toolbar-filter" />
     </Filters>
     <Columns>
-        <PropertyColumn Property="x => x.UserName" Title="Usuario" />
-        <PropertyColumn Property="x => x.Email" Title="Email" />
-        <PropertyColumn Property="x => x.CIF" Title="CIF" />
-        <PropertyColumn Property="x => x.IsAdmin" Title="Rol"><CellTemplate Context="cell">@(cell.Item!.IsAdmin ? "Administrador" : "Usuario")</CellTemplate></PropertyColumn>
-        <PropertyColumn Property="x => x.IsActive" Title="Estado"><CellTemplate Context="cell"><Status Kind="@(cell.Item!.IsActive ? "ok" : "off")">@(cell.Item.IsActive ? "Activo" : "De baja")</Status></CellTemplate></PropertyColumn>
+        <PropertyColumn Property="x => x.UserName" Title="@Texts.Get("Field.User")" />
+        <PropertyColumn Property="x => x.Email" Title="@Texts.Get("Field.Email")" />
+        <PropertyColumn Property="x => x.CIF" Title="@Texts.Get("Field.TaxID")" />
+        <PropertyColumn Property="x => x.IsAdmin" Title="@Texts.Get("Field.Role")"><CellTemplate Context="cell">@(Texts.Get(cell.Item!.IsAdmin ? "Users.Admin" : "Field.User"))</CellTemplate></PropertyColumn>
+        <PropertyColumn Property="x => x.IsActive" Title="@Texts.Get("Field.Status")"><CellTemplate Context="cell"><Status Kind="@(cell.Item!.IsActive ? "ok" : "off")">@(Texts.Get(cell.Item.IsActive ? "Field.Active" : "Users.Inactive"))</Status></CellTemplate></PropertyColumn>
     </Columns>
     <RowActions Context="user">
-        <MudMenu Icon="@Icons.Material.Outlined.MoreVert" Size="Size.Small" Dense="true" AriaLabel="@($"Más acciones para {user.UserName}")"
+        <MudMenu Icon="@Icons.Material.Outlined.MoreVert" Size="Size.Small" Dense="true" AriaLabel="@Texts.Get("Users.MoreActions", user.UserName)"
                  AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
             @if (user.IsAdmin)
             {
-                <MudMenuItem OnClick="() => RemoveAdmin(user)">Quitar rol de administrador</MudMenuItem>
+                <MudMenuItem OnClick="() => RemoveAdmin(user)">@Texts.Get("Users.RemoveAdmin")</MudMenuItem>
             }
             else if (user.IsActive)
             {
-                <MudMenuItem OnClick="() => MakeAdmin(user)">Hacer administrador</MudMenuItem>
+                <MudMenuItem OnClick="() => MakeAdmin(user)">@Texts.Get("Users.MakeAdmin")</MudMenuItem>
             }
             @if (user.IsActive)
             {
-                <MudMenuItem OnClick="() => Deactivate(user)">Dar de baja</MudMenuItem>
+                <MudMenuItem OnClick="() => Deactivate(user)">@Texts.Get("Users.Deactivate")</MudMenuItem>
             }
             else
             {
-                <MudMenuItem OnClick="() => Reactivate(user)">Reactivar</MudMenuItem>
+                <MudMenuItem OnClick="() => Reactivate(user)">@Texts.Get("Users.Reactivate")</MudMenuItem>
             }
         </MudMenu>
     </RowActions>
     <Fields Context="f">
-        <MudTextField @bind-Value="f.Model.UserName" For="() => f.Model.UserName" Label="Nombre de usuario" MaxLength="25" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.UserName" For="() => f.Model.UserName" Label="@Texts.Get("Field.UserName")" MaxLength="25" Variant="Variant.Outlined" Margin="Margin.Dense" />
         @if (f.IsNew)
         {
-            <MudTextField @bind-Value="f.Model.Email" For="() => f.Model.Email" Label="Email" InputType="InputType.Email" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="f.Model.Password" For="() => f.Model.Password" Label="Contraseña" InputType="InputType.Password" autocomplete="new-password"
-                          HelperText="Mínimo 6 caracteres, con mayúscula, minúscula, número y símbolo" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.Email" For="() => f.Model.Email" Label="@Texts.Get("Field.Email")" InputType="InputType.Email" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.Password" For="() => f.Model.Password" Label="@Texts.Get("Field.Password")" InputType="InputType.Password" autocomplete="new-password"
+                          HelperText="@Texts.Get("Users.PasswordHelp")" Variant="Variant.Outlined" Margin="Margin.Dense" />
         }
-        <MudTextField @bind-Value="f.Model.CIF" For="() => f.Model.CIF" Label="CIF" MaxLength="9" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        <LookupField @bind-Value="f.Model.LanguageID" For="() => f.Model.LanguageID" Label="Idioma" Options="languages" />
+        <MudTextField @bind-Value="f.Model.CIF" For="() => f.Model.CIF" Label="@Texts.Get("Field.TaxID")" MaxLength="9" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <LookupField @bind-Value="f.Model.LanguageID" For="() => f.Model.LanguageID" Label="@Texts.Get("Field.Language")" Options="languages" />
     </Fields>
 </CrudPage>

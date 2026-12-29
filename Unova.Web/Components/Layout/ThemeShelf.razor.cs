@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Unova.Contracts;
 using Unova.Web.Services;
 
 namespace Unova.Web.Components.Layout;
@@ -9,4 +10,6 @@ public partial class ThemeShelf
 
     [Parameter, EditorRequired] public UnovaPalette Current { get; set; } = default!;
     [Parameter] public EventCallback<UnovaPalette> OnSelect { get; set; }
+
+    private string Name(UnovaPalette theme) => Texts.Get($"Theme.{theme.ID}");
 }

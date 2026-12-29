@@ -40,7 +40,7 @@ public class BookingService : IBookingService
         var userExists = await _userManager.Users
             .AnyAsync(x => x.Id == userID);
         if (userExists is false)
-            throw new NotFoundException($"El usuario con ID {userID} no existe");
+            throw new NotFoundException(Texts.Get("Error.UserNotFound", userID));
 
         var bookings = await _context.Bookings
             .Where(x => x.UserID == userID)
@@ -59,7 +59,7 @@ public class BookingService : IBookingService
             .AsNoTracking()
             .ProjectTo<BookingReadDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La reserva con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookingNotFound", ID));
         CheckOwner(booking.ID, booking.UserID);
         return booking;
     }
@@ -70,7 +70,7 @@ public class BookingService : IBookingService
             .AsNoTracking()
             .ProjectTo<BookingDetailDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La reserva con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookingNotFound", ID));
         CheckOwner(booking.ID, booking.UserID);
         return booking;
     }
@@ -78,21 +78,21 @@ public class BookingService : IBookingService
     public async Task<BookingReadDto> Create(BookingCreateDto dto)
     {
         var copy = await _context.Copies.FirstOrDefaultAsync(x => x.ID == dto.CopyID)
-            ?? throw new NotFoundException($"El ejemplar con ID {dto.CopyID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.CopyNotFound", dto.CopyID));
 
         if (copy.IsActive is false)
-            throw new BadRequestException($"El ejemplar con ID {dto.CopyID} no está disponible para reservar");
+            throw new BadRequestException(Texts.Get("Error.CopyUnavailable", dto.CopyID));
 
 
         //El usuario de la reserva es siempre el del token
         var userID = _currentUser.UserID;
         var userExists = await _userManager.FindByIdAsync(userID.ToString())
-            ?? throw new NotFoundException($"El usuario con ID {userID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserNotFound", userID));
 
         if (dto.StartTime is null) dto.StartTime = DateTime.UtcNow.AddHours(1);
 
         if (dto.StartTime < DateTime.UtcNow || dto.StartTime > DateTime.UtcNow.AddMonths(1))
-            throw new BadRequestException($"La fecha de inicio debe estar entre la fecha actual y un mes después");
+            throw new BadRequestException(Texts.Get("Error.BookingStartRange"));
 
         //Caducamos aqui la reserva vencida de este ejemplar, por si el servicio de caducidad aun no ha pasado
         var now = DateTime.UtcNow;
@@ -106,7 +106,7 @@ public class BookingService : IBookingService
         var activeBooking = await _context.Bookings
             .AnyAsync(x => x.CopyID == dto.CopyID && x.Status == EBookingStatus.Active);
         if (activeBooking)
-            throw new BadRequestException($"El ejemplar con ID {dto.CopyID} ya está reservado");
+            throw new BadRequestException(Texts.Get("Error.CopyReserved", dto.CopyID));
 
         var booking = _mapper.Map<Booking>(dto);
         booking.UserID = userID;
@@ -122,7 +122,7 @@ public class BookingService : IBookingService
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
         {
-            throw new BadRequestException($"El ejemplar con ID {dto.CopyID} ya está reservado");
+            throw new BadRequestException(Texts.Get("Error.CopyReserved", dto.CopyID));
         }
 
         return await GetByID(booking.ID);
@@ -131,10 +131,10 @@ public class BookingService : IBookingService
     public async Task Delete(int bookingID)
     {
         var booking = await _context.Bookings.FirstOrDefaultAsync(x => x.ID == bookingID)
-            ?? throw new NotFoundException($"La reserva con ID {bookingID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookingNotFound", bookingID));
         
         if (booking.Status == EBookingStatus.Active)
-            throw new BadRequestException($"La reserva esta activa y no puede ser eliminada.");
+            throw new BadRequestException(Texts.Get("Error.BookingActive"));
         
         CheckOwner(booking.ID, booking.UserID);
 
@@ -145,11 +145,11 @@ public class BookingService : IBookingService
     public async Task<bool> Cancel(int ID)
     {
         var booking = await _context.Bookings.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La reserva con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookingNotFound", ID));
         CheckOwner(ID, booking.UserID);
 
         if (booking.Status is not EBookingStatus.Active)
-            throw new BadRequestException($"La reserva con ID {ID} no está activa");
+            throw new BadRequestException(Texts.Get("Error.BookingNotActive", ID));
 
         booking.Status = EBookingStatus.Cancelled;
         booking.UpdatedAt = DateTime.UtcNow;
@@ -161,6 +161,6 @@ public class BookingService : IBookingService
     private void CheckOwner(int bookingID, int ownerID)
     {
         if (ownerID != _currentUser.UserID && _currentUser.IsAdmin is false)
-            throw new ForbiddenException($"No tienes permisos sobre la reserva con ID {bookingID}");
+            throw new ForbiddenException(Texts.Get("Error.BookingForbidden", bookingID));
     }
 }

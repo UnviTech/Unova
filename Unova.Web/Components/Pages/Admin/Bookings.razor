@@ -1,20 +1,20 @@
 @page "/admin/reservas"
 
-<CrudPage T="BookingReadDto" TForm="BookingCreateDto" Title="Reservas" Endpoint="api/bookings"
-          Name="@(x => $"la reserva de {x.BookTitle} de {x.UserName}")" SearchText="@(x => $"{x.BookTitle} {x.CopyCode} {x.UserName}")"
-          Filter="x => state == 0 || State(x) == state" FilterValue="state" EmptyText="Todavía no hay reservas."
-          DeleteNote="Si está activa, el ejemplar quedará libre. La reserva desaparecerá del historial.">
+<CrudPage T="BookingReadDto" TForm="BookingCreateDto" Title="@Texts.Get("Bookings.Title")" Endpoint="api/bookings"
+          Name="@(x => Texts.Get("Bookings.Name", x.BookTitle, x.UserName))" SearchText="@(x => $"{x.BookTitle} {x.CopyCode} {x.UserName}")"
+          Filter="x => state == 0 || State(x) == state" FilterValue="state" EmptyText="@Texts.Get("Bookings.Empty")"
+          DeleteNote="@Texts.Get("Booking.DeleteNote")">
     <Filters>
-        <LookupField @bind-Value="state" Options="States" Label="Estado" Clearable="true" Class="toolbar-filter" />
+        <LookupField @bind-Value="state" Options="States" Label="@Texts.Get("Field.Status")" Clearable="true" Class="toolbar-filter" />
     </Filters>
     <Columns>
-        <PropertyColumn Property="x => x.BookTitle" Title="Libro">
+        <PropertyColumn Property="x => x.BookTitle" Title="@Texts.Get("Field.Book")">
             <CellTemplate Context="cell"><a href="/libros/@cell.Item!.BookID">@cell.Item.BookTitle</a></CellTemplate>
         </PropertyColumn>
-        <PropertyColumn Property="x => x.CopyCode" Title="Ejemplar" />
-        <PropertyColumn Property="x => x.UserName" Title="Usuario" />
-        <PropertyColumn Property="x => x.StartTime" Title="Inicio"><CellTemplate Context="cell">@AppTime.Short(cell.Item!.StartTime)</CellTemplate></PropertyColumn>
-        <PropertyColumn Property="x => x.PickupDeadline" Title="Recoger hasta"><CellTemplate Context="cell">@AppTime.Short(cell.Item!.PickupDeadline)</CellTemplate></PropertyColumn>
-        <PropertyColumn Property="x => x.Status" Title="Estado"><CellTemplate Context="cell"><BookingStatus Value="cell.Item!.Status" /></CellTemplate></PropertyColumn>
+        <PropertyColumn Property="x => x.CopyCode" Title="@Texts.Get("Field.Copy")" />
+        <PropertyColumn Property="x => x.UserName" Title="@Texts.Get("Field.User")" />
+        <PropertyColumn Property="x => x.StartTime" Title="@Texts.Get("Bookings.Start")"><CellTemplate Context="cell">@AppTime.Short(cell.Item!.StartTime)</CellTemplate></PropertyColumn>
+        <PropertyColumn Property="x => x.PickupDeadline" Title="@Texts.Get("Bookings.CollectBy")"><CellTemplate Context="cell">@AppTime.Short(cell.Item!.PickupDeadline)</CellTemplate></PropertyColumn>
+        <PropertyColumn Property="x => x.Status" Title="@Texts.Get("Field.Status")"><CellTemplate Context="cell"><BookingStatus Value="cell.Item!.Status" /></CellTemplate></PropertyColumn>
     </Columns>
 </CrudPage>

@@ -1,12 +1,12 @@
 @if (Book.AvailableCopies > 0)
 {
-    <Status Kind="ok">@(Book.AvailableCopies == 1 ? "1 disponible" : $"{Book.AvailableCopies} disponibles")</Status>
+    <Status Kind="ok">@(Book.AvailableCopies == 1 ? Texts.Get("Availability.One") : Texts.Get("Availability.Many", Book.AvailableCopies))</Status>
 }
 else if (Book.TotalCopies > 0)
 {
-    <Status Kind="warn">Sin ejemplares libres</Status>
+    <Status Kind="warn">@Texts.Get("Availability.NoneFree")</Status>
 }
 else
 {
-    <Status Kind="off">Sin ejemplares</Status>
+    <Status Kind="off">@Texts.Get("Availability.NoCopies")</Status>
 }

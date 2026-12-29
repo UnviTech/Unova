@@ -1,31 +1,31 @@
 
 <MudDialog>
-    <TitleContent><MudText Typo="Typo.h6">Reservar @Copy.BookTitle</MudText></TitleContent>
+    <TitleContent><MudText Typo="Typo.h6">@Texts.Get("Reserve.Title", Copy.BookTitle)</MudText></TitleContent>
     <DialogContent>
         @if (error is not null)
         {
             <MudAlert Severity="Severity.Error" Dense="true" Class="mb-4">@error</MudAlert>
         }
-        <p>Ejemplar <span class="call-number">@Copy.Code</span> en la ubicación <span class="call-number">@Copy.LocationName</span></p>
+        <p>@Texts.Get("Reserve.Copy") <span class="call-number">@Copy.Code</span> @Texts.Get("Reserve.At") <span class="call-number">@Copy.LocationName</span></p>
 
         <MudRadioGroup T="bool" @bind-Value="later" Class="my-4">
-            <MudRadio T="bool" Value="false" Color="Color.Primary">Lo antes posible (en 1 hora)</MudRadio>
-            <MudRadio T="bool" Value="true" Color="Color.Primary">Elegir fecha y hora</MudRadio>
+            <MudRadio T="bool" Value="false" Color="Color.Primary">@Texts.Get("Reserve.Soon")</MudRadio>
+            <MudRadio T="bool" Value="true" Color="Color.Primary">@Texts.Get("Reserve.Later")</MudRadio>
         </MudRadioGroup>
 
         @if (later)
         {
             <div class="fields fields-2">
-                <MudDatePicker @bind-Date="date" Label="Día" Variant="Variant.Outlined" Margin="Margin.Dense"
+                <MudDatePicker @bind-Date="date" Label="@Texts.Get("Reserve.Day")" Variant="Variant.Outlined" Margin="Margin.Dense"
                                MinDate="AppTime.Now.Date" MaxDate="AppTime.Now.Date.AddMonths(1)" DateFormat="dd/MM/yyyy" />
-                <MudTimePicker @bind-Time="time" Label="Hora" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                <MudTimePicker @bind-Time="time" Label="@Texts.Get("Reserve.Time")" Variant="Variant.Outlined" Margin="Margin.Dense" />
             </div>
         }
 
-        <p class="note">Tendrás hasta el <strong>@AppTime.Short(StartUtc.AddDays(BookingRules.PICKUP_DAYS))</strong> para recogerlo. Después, la reserva caduca.</p>
+        <p class="note">@Texts.Get("Reserve.Deadline", AppTime.Short(StartUtc.AddDays(BookingRules.PICKUP_DAYS)))</p>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Volver</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="saving" OnClick="Reserve">Reservar</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@Texts.Get("Common.Back")</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="saving" OnClick="Reserve">@Texts.Get("Reserve.Submit")</MudButton>
     </DialogActions>
 </MudDialog>

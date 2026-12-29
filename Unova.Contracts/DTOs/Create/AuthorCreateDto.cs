@@ -2,14 +2,14 @@ namespace Unova.Contracts.DTOs.Create;
 
 public class AuthorCreateDto
 {
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(55, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(55, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string Code { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(55, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(55, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string FirstName { get; set; } = string.Empty;
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(55, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(55, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string LastName { get; set; } = string.Empty;
 }

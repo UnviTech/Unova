@@ -33,7 +33,7 @@ public class AddressService : IAddressService
             .AsNoTracking()
             .ProjectTo<AddressReadDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La dirección con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.AddressNotFound", ID));
 
         return address;
     }
@@ -44,7 +44,7 @@ public class AddressService : IAddressService
             .AsNoTracking()
             .ProjectTo<AddressDetailDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La dirección con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.AddressNotFound", ID));
 
         return address;
     }
@@ -55,7 +55,7 @@ public class AddressService : IAddressService
             .AnyAsync(x => x.Code.Equals(dto.Code));
 
         if (addressExists)
-            throw new BadRequestException($"Ya existe una dirección con el código {dto.Code}");
+            throw new BadRequestException(Texts.Get("Error.AddressCodeExists", dto.Code));
 
         var address = _mapper.Map<Address>(dto);
 
@@ -68,11 +68,11 @@ public class AddressService : IAddressService
     public async Task<AddressReadDto> Update(int ID, AddressCreateDto dto)
     {
         var address = await _context.Addresses.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La dirección con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.AddressNotFound", ID));
 
         var duplicated = await _context.Addresses.AnyAsync(x => x.ID != ID && x.Code == dto.Code);
         if (duplicated)
-            throw new BadRequestException($"Ya existe una dirección con el código {dto.Code}");
+            throw new BadRequestException(Texts.Get("Error.AddressCodeExists", dto.Code));
 
 
         _mapper.Map(dto, address);
@@ -87,7 +87,7 @@ public class AddressService : IAddressService
     {
         var address = await _context.Addresses
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La dirección con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.AddressNotFound", ID));
 
         _context.Addresses.Remove(address);
         await _context.SaveChangesAsync();

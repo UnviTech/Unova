@@ -71,26 +71,26 @@ public class ExportService : IExportService
 
     private async Task<Table> GetTable(string entity) => entity switch
     {
-        "books" => Build("Libros", await _books.GetAll(),
-            ("ISBN", x => x.ISBN), ("Título", x => x.Title), ("ID de autor", x => x.AuthorID), ("Autor", x => x.AuthorName),
-            ("ID de categoría", x => x.CategoryID), ("Categoría", x => x.CategoryName), ("Fecha de publicación", x => x.PublicationAt), ("Stock", x => x.Stock),
-            ("Ejemplares", x => x.TotalCopies), ("Disponibles", x => x.AvailableCopies), ("Sinopsis", x => x.Synopsis)),
-        "copies" => Build("Ejemplares", await _copies.GetAll(),
-            ("Código", x => x.Code), ("ID de libro", x => x.BookID), ("Título", x => x.BookTitle),
-            ("ID de ubicación", x => x.LocationID), ("Ubicación", x => x.LocationName), ("Reservado", x => YesNo(x.IsReserved))),
-        "locations" => Build("Ubicaciones", await _locations.GetAll(),
-            ("Código", x => x.Code), ("Pasillo", x => x.Aisle), ("Estantería", x => x.Shelf), ("Columna", x => x.Column),
-            ("Límite", x => x.Limit), ("Ejemplares", x => x.CopiesCount)),
-        "categories" => Build("Categorías", await _categories.GetAll(),
-            ("Nombre", x => x.Name), ("Libros", x => x.BooksCount)),
-        "authors" => Build("Autores", await _authors.GetAll(),
-            ("Código", x => x.Code), ("Nombre", x => x.FirstName), ("Apellidos", x => x.LastName), ("Libros", x => x.BooksCount)),
-        _ => throw new BadRequestException($"No se puede exportar '{entity}'"),
+        "books" => Build("Books.Title", await _books.GetAll(),
+            ("Field.ISBN", x => x.ISBN), ("Field.Title", x => x.Title), ("Export.AuthorID", x => x.AuthorID), ("Field.Author", x => x.AuthorName),
+            ("Export.CategoryID", x => x.CategoryID), ("Field.Category", x => x.CategoryName), ("Field.PublicationDate", x => x.PublicationAt), ("Field.Stock", x => x.Stock),
+            ("Copies.Title", x => x.TotalCopies), ("Field.Available", x => x.AvailableCopies), ("Field.Synopsis", x => x.Synopsis)),
+        "copies" => Build("Copies.Title", await _copies.GetAll(),
+            ("Field.Code", x => x.Code), ("Export.BookID", x => x.BookID), ("Field.Title", x => x.BookTitle),
+            ("Export.LocationID", x => x.LocationID), ("Field.Location", x => x.LocationName), ("Copy.Reserved", x => YesNo(x.IsReserved))),
+        "locations" => Build("Locations.Title", await _locations.GetAll(),
+            ("Field.Code", x => x.Code), ("Field.Aisle", x => x.Aisle), ("Field.Shelf", x => x.Shelf), ("Field.Column", x => x.Column),
+            ("Field.Limit", x => x.Limit), ("Copies.Title", x => x.CopiesCount)),
+        "categories" => Build("Categories.Title", await _categories.GetAll(),
+            ("Field.Name", x => x.Name), ("Books.Title", x => x.BooksCount)),
+        "authors" => Build("Authors.Title", await _authors.GetAll(),
+            ("Field.Code", x => x.Code), ("Field.FirstName", x => x.FirstName), ("Field.LastName", x => x.LastName), ("Books.Title", x => x.BooksCount)),
+        _ => throw new BadRequestException(Texts.Get("Error.ExportUnknown", entity)),
     };
 
     private static Table Build<T>(string name, IEnumerable<T> items, params (string Header, Func<T, object?> Value)[] columns) where T : UnovaDTO =>
-        new(name,
-            ["ID", .. columns.Select(x => x.Header), "Activo"],
+        new(Texts.Get(name),
+            ["ID", .. columns.Select(x => Texts.Get(x.Header)), Texts.Get("Field.Active")],
             items.Select(item => (object?[])[item.ID, .. columns.Select(x => x.Value(item)), YesNo(item.IsActive)]).ToList());
 
     private static string ToCsvField(object? value)
@@ -108,7 +108,7 @@ public class ExportService : IExportService
 
     private static string FormatDate(DateTime date) => date.ToString(DATE_FORMAT, CultureInfo.InvariantCulture);
 
-    private static string YesNo(bool value) => value ? "Sí" : "No";
+    private static string YesNo(bool value) => Texts.Get(value ? "Common.Yes" : "Common.No");
 
     private static string FileName(Table table, string extension) => $"unova-{table.Name.ToLowerInvariant()}-{DateTime.UtcNow:yyyy-MM-dd}.{extension}";
 

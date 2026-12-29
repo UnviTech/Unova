@@ -13,12 +13,12 @@ public class CurrentUserService : ICurrentUserService
     }
 
     private ClaimsPrincipal User => _accessor.HttpContext?.User
-        ?? throw new UnauthorizedAccessException("No hay un usuario autenticado");
+        ?? throw new UnauthorizedAccessException(Texts.Get("Error.NotAuthenticated"));
 
     //El ID se lee del token, nunca del body de la peticion
     public int UserID => int.TryParse(User.FindFirstValue("userID"), out var ID)
         ? ID
-        : throw new UnauthorizedAccessException("El token no contiene el usuario. Vuelve a iniciar sesión");
+        : throw new UnauthorizedAccessException(Texts.Get("Error.InvalidToken"));
 
     public bool IsAdmin => User.HasClaim(x => x.Type == "admin");
 }

@@ -1,6 +1,6 @@
 @* Selector de tipografia. Cada opcion se escribe con su propia letra *@
 
-<MudMenu Icon="@Icons.Material.Outlined.FontDownload" Color="Color.Inherit" AriaLabel="@($"Tipografía: {current.Name}")"
+<MudMenu Icon="@Icons.Material.Outlined.FontDownload" Color="Color.Inherit" AriaLabel="@Texts.Get("Layout.Font", current.Name)"
          AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
     @foreach (var font in UnovaFonts.All)
     {

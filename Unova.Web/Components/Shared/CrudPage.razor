@@ -13,13 +13,13 @@
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     <div class="toolbar">
-        <MudTextField T="string" Value="query" ValueChanged="SearchBy" Immediate="true" DebounceInterval="200" Placeholder="Buscar" Clearable="true"
+        <MudTextField T="string" Value="query" ValueChanged="SearchBy" Immediate="true" DebounceInterval="200" Placeholder="@Texts.Get("Common.Search")" Clearable="true"
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Search"
-                      Variant="Variant.Outlined" Margin="Margin.Dense" Class="toolbar-search" aria-label="Buscar" />
+                      Variant="Variant.Outlined" Margin="Margin.Dense" Class="toolbar-search" aria-label="@Texts.Get("Common.Search")" />
         @Filters
         @if (isAdmin && ExportEntity is not null)
         {
-            <MudMenu Label="Exportar" StartIcon="@Icons.Material.Outlined.FileDownload" Variant="Variant.Outlined" Class="ms-auto flex-none"
+            <MudMenu Label="@Texts.Get("Common.Export")" StartIcon="@Icons.Material.Outlined.FileDownload" Variant="Variant.Outlined" Class="ms-auto flex-none"
                      AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
                 <MudMenuItem OnClick="@(() => Export("excel"))">Excel</MudMenuItem>
                 <MudMenuItem OnClick="@(() => Export("csv"))">CSV</MudMenuItem>
@@ -30,7 +30,7 @@
                  SortMode="SortMode.Single" Filterable="false" ShowColumnOptions="false" ShowMenuIcon="false" RowsPerPage="25">
         <Columns>
             @Columns
-            <TemplateColumn Title="Acciones" Hidden="isAdmin is false" Sortable="false" CellClass="actions" HeaderClass="actions">
+            <TemplateColumn Title="@Texts.Get("Common.Actions")" Hidden="isAdmin is false" Sortable="false" CellClass="actions" HeaderClass="actions">
                 <CellTemplate Context="cell">
                     @if (RowActions is not null)
                     {
@@ -39,12 +39,12 @@
                     @if (ToForm is not null)
                     {
                         <MudIconButton Icon="@Icons.Material.Outlined.Edit" Size="Size.Small"
-                                       OnClick="() => Open(cell.Item)" title="Editar" aria-label="@($"Editar {Name(cell.Item!)}")" />
+                                       OnClick="() => Open(cell.Item)" title="@Texts.Get("Common.Edit")" aria-label="@Texts.Get("Common.EditItem", Name(cell.Item!))" />
                     }
                     @if (CanDelete)
                     {
                         <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small"
-                                       OnClick="() => Delete(cell.Item!)" title="Eliminar" aria-label="@($"Eliminar {Name(cell.Item!)}")" />
+                                       OnClick="() => Delete(cell.Item!)" title="@Texts.Get("Common.Delete")" aria-label="@Texts.Get("Common.DeleteItem", Name(cell.Item!))" />
                     }
                 </CellTemplate>
             </TemplateColumn>
@@ -54,19 +54,19 @@
             {
                 <MudAlert Severity="Severity.Error">
                     <div>@gridError</div>
-                    <MudButton Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined" Class="mt-2" OnClick="() => grid!.ReloadServerData()">Reintentar</MudButton>
+                    <MudButton Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined" Class="mt-2" OnClick="() => grid!.ReloadServerData()">@Texts.Get("Common.Retry")</MudButton>
                 </MudAlert>
             }
             else
             {
-                <p class="grid-empty">@(IsFiltered ? "Ningún resultado coincide con la búsqueda." : EmptyText)</p>
+                <p class="grid-empty">@(IsFiltered ? Texts.Get("Common.NoResults") : EmptyText ?? Texts.Get("Common.Empty"))</p>
             }
         </NoRecordsContent>
         <LoadingContent>
-            <p class="grid-empty">Cargando…</p>
+            <p class="grid-empty">@Texts.Get("Common.Loading")…</p>
         </LoadingContent>
         <PagerContent>
-            <MudDataGridPager T="T" PageSizeOptions="[25, 50, 100]" RowsPerPageString="Filas por página:" InfoFormat="{first_item}-{last_item} de {all_items}" />
+            <MudDataGridPager T="T" PageSizeOptions="[25, 50, 100]" RowsPerPageString="@Texts.Get("Common.RowsPerPage")" InfoFormat="@Texts.Get("Common.PageInfo")" />
         </PagerContent>
     </MudDataGrid>
 </PageState>

@@ -5,7 +5,8 @@ Gestión de bibliotecas: API REST en ASP.NET Core y web en Blazor, sobre .NET 10
 ## Comunicación
 
 - Responde siempre en español, de forma clara y directa.
-- Escribe en español los mensajes al usuario, los comentarios, los commits y la documentación. Los nombres de clases, métodos y variables van en inglés.
+- Los textos que ve el usuario no se escriben en el código: van en `Unova.Contracts/Resources`, en español (`Texts.resx`) y en inglés (`Texts.en.resx`), y se leen con `Texts.Get`.
+- Escribe en español los comentarios, los commits y la documentación. Los nombres de clases, métodos y variables van en inglés.
 - Si una petición es ambigua y la respuesta cambia el resultado, pregunta antes de programar.
 - Si te piden un plan, no toques el código hasta que lo aprueben.
 - Di qué has comprobado y qué no. No des por probado algo que solo has compilado.
@@ -28,7 +29,7 @@ Gestión de bibliotecas: API REST en ASP.NET Core y web en Blazor, sobre .NET 10
 
 - **Controladores:** heredan de `UnovaController`, que ya exige autenticación. Solo delegan en el servicio y devuelven la respuesta HTTP.
 - **Servicios:** cada uno tiene su interfaz en `Unova.App/Contracts` y se registra en `Unova.API/Program.cs`. Reutiliza `IUnovaContract` e `IUnovaEditable`.
-- **DTOs:** no devuelvas entidades. Usa `Create`, `Read` y `Detail`, con validaciones por atributos y mensajes en español.
+- **DTOs:** no devuelvas entidades. Usa `Create`, `Read` y `Detail`, con validaciones por atributos y mensajes de `ValidationTexts`.
 - **Mapeos:** hereda de `UnovaProfile`. Los campos calculados van en `ConfigureRead`, para que `ProjectTo` los traduzca a SQL.
 - **Consultas:** asíncronas y, si son de lectura, con `AsNoTracking()` y `ProjectTo`. Evita las consultas dentro de bucles.
 - **Errores:** lanza `BadRequestException`, `NotFoundException` o `ForbiddenException`. `UnovaCatchMiddleware` las convierte en respuesta; no captures excepciones en los controladores.
@@ -53,7 +54,7 @@ dotnet ef migrations add <Nombre> --project Unova.Infrastructure --startup-proje
 - Las páginas que cargan datos heredan de `ApiComponent` y usan `PageState`, `Run` y `Confirm`. Los mantenimientos usan `CrudPage`.
 - Antes de crear un componente, busca uno en `Components/Shared`. Usa MudBlazor y las variables de tema en lugar de colores fijos.
 - Muestra las fechas en la zona horaria de la biblioteca con `AppTime`.
-- Las rutas y los textos van en español. Cuida la accesibilidad (`aria-label`, etiquetas) y la vista en móvil.
+- Las rutas van en español. Cuida la accesibilidad (`aria-label`, etiquetas) y la vista en móvil.
 
 ## Seguridad
 

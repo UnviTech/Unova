@@ -3,22 +3,13 @@ using Microsoft.AspNetCore.Identity;
 namespace Unova.Infrastructure;
 
 //Crea el administrador por defecto al crear o migrar la base de datos
-public static class AdminSeeder
+internal static class AdminSeeder
 {
     private const string USER_NAME = "admin";
     private const string CIF = "ADMIN";
-    private const int LANGUAGE_ID = 1; //Español, cargado en LanguageConfiguration
+    private const string LANGUAGE = "ES";
 
-    public static DbContextOptionsBuilder UseAdminSeeding(this DbContextOptionsBuilder options, string? email, string? password) => options
-        .UseSeeding((context, _) => Seed(context, email, password))
-        //EF usa esta variante con MigrateAsync, y la sincrona con Migrate y dotnet ef
-        .UseAsyncSeeding((context, _, _) =>
-        {
-            Seed(context, email, password);
-            return Task.CompletedTask;
-        });
-
-    private static void Seed(DbContext context, string? email, string? password)
+    public static void Seed(DbContext context, string? email, string? password)
     {
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             return;
@@ -42,7 +33,7 @@ public static class AdminSeeder
             Email = email,
             NormalizedEmail = normalizedEmail,
             CIF = CIF,
-            LanguageID = LANGUAGE_ID,
+            LanguageID = context.Set<Language>().Single(x => x.Iso639Code == LANGUAGE).ID,
             LockoutEnabled = true,
             SecurityStamp = Guid.NewGuid().ToString()
         };

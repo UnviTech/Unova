@@ -1,25 +1,25 @@
 @page "/admin/ubicaciones"
 
-<CrudPage T="LocationReadDto" TForm="LocationCreateDto" Title="Ubicaciones" Endpoint="api/locations" ExportEntity="locations"
-          NewText="Nueva ubicación" EditText="Editar ubicación" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.Location}")"
+<CrudPage T="LocationReadDto" TForm="LocationCreateDto" Title="@Texts.Get("Locations.Title")" Endpoint="api/locations" ExportEntity="locations"
+          NewText="@Texts.Get("Locations.New")" EditText="@Texts.Get("Locations.Edit")" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.Location}")"
           NewForm="() => new() { Limit = 5 }" ToForm="x => new() { Code = x.Code, Aisle = x.Aisle, Shelf = x.Shelf, Column = x.Column, Limit = x.Limit }"
-          DeleteNote="Solo se puede eliminar si está vacía. No se puede deshacer.">
+          DeleteNote="@Texts.Get("Locations.DeleteNote")">
     <Columns>
-        <PropertyColumn Property="x => x.Code" Title="Código" />
-        <PropertyColumn Property="x => x.Location" Title="Signatura">
+        <PropertyColumn Property="x => x.Code" Title="@Texts.Get("Field.Code")" />
+        <PropertyColumn Property="x => x.Location" Title="@Texts.Get("Locations.CallNumber")">
             <CellTemplate Context="cell"><span class="call-number">@cell.Item!.Location</span></CellTemplate>
         </PropertyColumn>
-        <PropertyColumn Property="x => x.CopiesCount / (double)x.Limit" Title="Ocupación">
-            <CellTemplate Context="cell"><Meter WarnWhenFull="true" Value="cell.Item!.CopiesCount" Max="cell.Item.Limit" Label="@($"{cell.Item.CopiesCount} de {cell.Item.Limit}")" /></CellTemplate>
+        <PropertyColumn Property="x => x.CopiesCount / (double)x.Limit" Title="@Texts.Get("Locations.Occupancy")">
+            <CellTemplate Context="cell"><Meter WarnWhenFull="true" Value="cell.Item!.CopiesCount" Max="cell.Item.Limit" Label="@Texts.Get("Common.Of", cell.Item.CopiesCount, cell.Item.Limit)" /></CellTemplate>
         </PropertyColumn>
     </Columns>
     <Fields Context="f">
-        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="Código" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="@Texts.Get("Field.Code")" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
         <div class="fields fields-3">
-            <MudTextField @bind-Value="f.Model.Aisle" For="() => f.Model.Aisle" Label="Pasillo" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="f.Model.Column" For="() => f.Model.Column" Label="Columna" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="f.Model.Shelf" For="() => f.Model.Shelf" Label="Estantería" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.Aisle" For="() => f.Model.Aisle" Label="@Texts.Get("Field.Aisle")" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.Column" For="() => f.Model.Column" Label="@Texts.Get("Field.Column")" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="f.Model.Shelf" For="() => f.Model.Shelf" Label="@Texts.Get("Field.Shelf")" MaxLength="5" Variant="Variant.Outlined" Margin="Margin.Dense" />
         </div>
-        <MudNumericField @bind-Value="f.Model.Limit" For="() => f.Model.Limit" Label="Capacidad" Min="1" HelperText="Número máximo de ejemplares" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudNumericField @bind-Value="f.Model.Limit" For="() => f.Model.Limit" Label="@Texts.Get("Field.Capacity")" Min="1" HelperText="@Texts.Get("Locations.CapacityHelp")" Variant="Variant.Outlined" Margin="Margin.Dense" />
     </Fields>
 </CrudPage>

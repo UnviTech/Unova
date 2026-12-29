@@ -1,18 +1,18 @@
 @page "/admin/autores"
 
-<CrudPage T="AuthorReadDto" TForm="AuthorCreateDto" Title="Autores" Endpoint="api/authors" ExportEntity="authors"
-          NewText="Nuevo autor" EditText="Editar autor" Name="x => x.FullName" SearchText="@(x => $"{x.Code} {x.FullName}")"
+<CrudPage T="AuthorReadDto" TForm="AuthorCreateDto" Title="@Texts.Get("Authors.Title")" Endpoint="api/authors" ExportEntity="authors"
+          NewText="@Texts.Get("Authors.New")" EditText="@Texts.Get("Authors.Edit")" Name="x => x.FullName" SearchText="@(x => $"{x.Code} {x.FullName}")"
           NewForm="() => new()" ToForm="x => new() { Code = x.Code, FirstName = x.FirstName, LastName = x.LastName }"
-          DeleteNote="Solo se puede eliminar si no tiene libros. No se puede deshacer.">
+          DeleteNote="@Texts.Get("Authors.DeleteNote")">
     <Columns>
-        <PropertyColumn Property="x => x.Code" Title="Código" />
-        <PropertyColumn Property="x => x.LastName" Title="Apellidos" />
-        <PropertyColumn Property="x => x.FirstName" Title="Nombre" />
-        <PropertyColumn Property="x => x.BooksCount" Title="Libros" />
+        <PropertyColumn Property="x => x.Code" Title="@Texts.Get("Field.Code")" />
+        <PropertyColumn Property="x => x.LastName" Title="@Texts.Get("Field.LastName")" />
+        <PropertyColumn Property="x => x.FirstName" Title="@Texts.Get("Field.FirstName")" />
+        <PropertyColumn Property="x => x.BooksCount" Title="@Texts.Get("Books.Title")" />
     </Columns>
     <Fields Context="f">
-        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="Código" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        <MudTextField @bind-Value="f.Model.FirstName" For="() => f.Model.FirstName" Label="Nombre" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        <MudTextField @bind-Value="f.Model.LastName" For="() => f.Model.LastName" Label="Apellidos" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="@Texts.Get("Field.Code")" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.FirstName" For="() => f.Model.FirstName" Label="@Texts.Get("Field.FirstName")" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <MudTextField @bind-Value="f.Model.LastName" For="() => f.Model.LastName" Label="@Texts.Get("Field.LastName")" MaxLength="55" Variant="Variant.Outlined" Margin="Margin.Dense" />
     </Fields>
 </CrudPage>

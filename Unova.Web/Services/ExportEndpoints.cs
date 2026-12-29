@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 
@@ -16,6 +17,9 @@ public static class ExportEndpoints
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, path);
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", context.User.FindFirst(SessionService.TOKEN_CLAIM)?.Value);
+
+        //El archivo lleva los titulos de las columnas en el idioma del usuario
+        request.Headers.AcceptLanguage.TryParseAdd(CultureInfo.CurrentUICulture.Name);
 
         try
         {

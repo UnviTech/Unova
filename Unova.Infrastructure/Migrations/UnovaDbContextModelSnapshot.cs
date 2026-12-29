@@ -560,40 +560,6 @@ namespace Unova.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("AspNetLanguages", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            ID = 1,
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = true,
-                            Iso639Code = "ES",
-                            Name = "Español"
-                        },
-                        new
-                        {
-                            ID = 2,
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = true,
-                            Iso639Code = "EN",
-                            Name = "English"
-                        },
-                        new
-                        {
-                            ID = 3,
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = true,
-                            Iso639Code = "EU",
-                            Name = "Euskera"
-                        },
-                        new
-                        {
-                            ID = 4,
-                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsActive = true,
-                            Iso639Code = "FR",
-                            Name = "Français"
-                        });
                 });
 
             modelBuilder.Entity("Unova.Domain.Entities.Location", b =>
@@ -642,46 +608,6 @@ namespace Unova.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("AspNetLocations", (string)null);
-                });
-
-            modelBuilder.Entity("Unova.Domain.Entities.Resource", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(55)
-                        .HasColumnType("nvarchar(55)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("LanguageID")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Text")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("ID");
-
-                    b.HasIndex("LanguageID");
-
-                    b.ToTable("AspNetResources", (string)null);
                 });
 
             modelBuilder.Entity("Unova.Domain.Entities.User", b =>
@@ -898,17 +824,6 @@ namespace Unova.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Unova.Domain.Entities.Resource", b =>
-                {
-                    b.HasOne("Unova.Domain.Entities.Language", "Language")
-                        .WithMany("Resources")
-                        .HasForeignKey("LanguageID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Language");
-                });
-
             modelBuilder.Entity("Unova.Domain.Entities.User", b =>
                 {
                     b.HasOne("Unova.Domain.Entities.Language", "Language")
@@ -944,8 +859,6 @@ namespace Unova.Infrastructure.Migrations
 
             modelBuilder.Entity("Unova.Domain.Entities.Language", b =>
                 {
-                    b.Navigation("Resources");
-
                     b.Navigation("Users");
                 });
 

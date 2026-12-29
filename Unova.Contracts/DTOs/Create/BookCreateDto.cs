@@ -2,20 +2,20 @@ namespace Unova.Contracts.DTOs.Create;
 
 public class BookCreateDto
 {
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(55, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(55, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string Title { get; set; } = string.Empty;
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(13, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(13, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string ISBN { get; set; } = string.Empty;
-    [Range(0, int.MaxValue, ErrorMessage = "No puede ser negativo")]
+    [Range(0, int.MaxValue, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.NotNegative))]
     public int Stock { get; set; }
-    [StringLength(255, ErrorMessage = "Máximo {1} caracteres")]
+    [StringLength(255, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string? Synopsis { get; set; }
     public DateTime PublicationAt { get; set; } = DateTime.UtcNow;
 
-    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una opción")]
+    [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Select))]
     public int AuthorID { get; set; }
-    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una opción")]
+    [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Select))]
     public int CategoryID { get; set; }
 }

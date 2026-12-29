@@ -1,31 +1,31 @@
 @page "/catalogo"
 @inherits ApiComponent
 
-<PageHeader Title="Catálogo" />
+<PageHeader Title="@Texts.Get("Catalog.Title")" />
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     <div class="toolbar">
         <MudTextField Value="query" ValueChanged="SearchBy" T="string" Immediate="true" DebounceInterval="200"
-                      Placeholder="Título, autor o ISBN" Clearable="true" aria-label="Buscar por título, autor o ISBN"
+                      Placeholder="@Texts.Get("Catalog.SearchPlaceholder")" Clearable="true" aria-label="@Texts.Get("Catalog.SearchLabel")"
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Search"
                       Variant="Variant.Outlined" Margin="Margin.Dense" Class="toolbar-search" />
-        <LookupField Label="Categoría" Options="categories" Value="category" ValueChanged="FilterByCategory" Clearable="true" Class="toolbar-filter" />
-        <LookupField Label="Autor" Options="authors" Value="author" ValueChanged="FilterByAuthor" Clearable="true" Class="toolbar-filter" />
-        <MudSwitch T="bool" Value="onlyAvailable" ValueChanged="FilterByAvailable" Color="Color.Primary" Label="Solo disponibles" />
+        <LookupField Label="@Texts.Get("Catalog.Category")" Options="categories" Value="category" ValueChanged="FilterByCategory" Clearable="true" Class="toolbar-filter" />
+        <LookupField Label="@Texts.Get("Catalog.Author")" Options="authors" Value="author" ValueChanged="FilterByAuthor" Clearable="true" Class="toolbar-filter" />
+        <MudSwitch T="bool" Value="onlyAvailable" ValueChanged="FilterByAvailable" Color="Color.Primary" Label="@Texts.Get("Catalog.OnlyAvailable")" />
     </div>
 
     @if (books.Count == 0)
     {
-        <EmptyState Title="El catálogo está vacío" Text="Cuando la biblioteca añada libros, aparecerán aquí." />
+        <EmptyState Title="@Texts.Get("Catalog.EmptyTitle")" Text="@Texts.Get("Catalog.EmptyText")" />
     }
     else if (Results.Count == 0)
     {
-        <EmptyState Title="Ningún libro coincide" Text="Prueba con menos palabras o quita algún filtro."
-                    Action="Quitar filtros" OnAction="Clear" />
+        <EmptyState Title="@Texts.Get("Catalog.NoResultsTitle")" Text="@Texts.Get("Catalog.NoResultsText")"
+                    Action="@Texts.Get("Catalog.ClearFilters")" OnAction="Clear" />
     }
     else
     {
-        <p class="count" role="status">@(Results.Count == 1 ? "1 libro" : $"{Results.Count} libros")</p>
+        <p class="count" role="status">@(Results.Count == 1 ? Texts.Get("Catalog.CountOne") : Texts.Get("Catalog.CountMany", Results.Count))</p>
         <div class="books">
             @foreach (var book in PageResults)
             {
@@ -37,7 +37,7 @@
             {
                 <MudPagination Count="PageCount" @bind-Selected="page" Color="Color.Primary" />
             }
-            <MudSelect T="int" Value="pageSize" ValueChanged="ChangePageSize" Label="Libros por página"
+            <MudSelect T="int" Value="pageSize" ValueChanged="ChangePageSize" Label="@Texts.Get("Catalog.PageSize")"
                        Variant="Variant.Outlined" Margin="Margin.Dense" Class="pager-size">
                 @foreach (var size in new[] { 25, 50, 100 })
                 {

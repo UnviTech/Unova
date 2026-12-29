@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
@@ -10,6 +11,7 @@ using Unova.App.BackgroundServices;
 using Unova.App.Contracts;
 using Unova.App.MappingProfiles.Common;
 using Unova.App.Services;
+using Unova.Contracts;
 using Unova.Domain.Entities;
 using Unova.Infrastructure;
 
@@ -21,7 +23,7 @@ builder.Services.AddOpenApi();
 string sCS = builder.Configuration.GetConnectionString("UNOVA_CS")!;
 builder.Services.AddDbContext<UnovaDbContext>(cfg => cfg
     .UseSqlServer(sCS)
-    .UseAdminSeeding(builder.Configuration["ADMIN_EMAIL"], builder.Configuration["ADMIN_PASSWORD"]));
+    .UseUnovaSeeding(builder.Configuration["ADMIN_EMAIL"], builder.Configuration["ADMIN_PASSWORD"]));
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -34,7 +36,6 @@ builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddScoped<ICopyService, CopyService>();
 builder.Services.AddScoped<ILanguageService, LanguageService>();
 builder.Services.AddScoped<IInventoryService, InventoryService>();
-builder.Services.AddScoped<IResourceService, ResourceService>();
 builder.Services.AddScoped<IExportService, ExportService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
@@ -45,7 +46,7 @@ builder.Services.AddAutoMapper(cfg => { }, typeof(UnovaProfile<,,,>));
 builder.Services.AddIdentityCore<User>()
     //.AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<UnovaDbContext>()
-    .AddErrorDescriber<SpanishIdentityErrors>()
+    .AddErrorDescriber<UnovaIdentityErrors>()
     .AddDefaultTokenProviders()
     .AddSignInManager();
 builder.Services.AddAuthentication().AddJwtBearer(cfg =>
@@ -115,6 +116,12 @@ if (string.IsNullOrWhiteSpace(adminEmail) is false)
 app.MapGet("/", () => "Hello World!");
 
 app.UseHttpsRedirection();
+//Idioma de los mensajes, segun la cabecera Accept-Language
+app.UseRequestLocalization(cfg =>
+{
+    cfg.SetDefaultCulture(LanguageRules.CULTURES[0]).AddSupportedCultures(LanguageRules.CULTURES).AddSupportedUICultures(LanguageRules.CULTURES);
+    cfg.RequestCultureProviders = [new AcceptLanguageHeaderRequestCultureProvider { Options = cfg }];
+});
 app.UseMiddleware<UnovaCatchMiddleware>();
 app.MapControllers();
 app.UseCors();

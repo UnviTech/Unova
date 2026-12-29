@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
+using Unova.Contracts;
 using Unova.Contracts.DTOs.Auth;
 using Unova.Contracts.DTOs.Read;
 using Unova.Web.Components.Shared;
@@ -13,7 +14,7 @@ public partial class Users
     [Inject] private ISnackbar Snackbar { get; set; } = default!;
     [Inject] private IDialogService Dialogs { get; set; } = default!;
 
-    private static readonly Dictionary<int, string> States = new() { [1] = "Activo", [2] = "De baja" };
+    private Dictionary<int, string> States => new() { [1] = Texts.Get("Field.Active"), [2] = Texts.Get("Users.Inactive") };
 
     private CrudPage<UserReadDto, UserForm> crud = default!;
     private Dictionary<int, string> languages = [];
@@ -23,36 +24,36 @@ public partial class Users
         languages = (await Api.List<LanguageReadDto>("api/languages")).ToDictionary(x => x.ID, x => x.Name);
 
     private Task MakeAdmin(UserReadDto user) => Act(
-        $"¿Hacer administrador a {user.UserName}?",
-        "Podrá gestionar el catálogo, las reservas y los usuarios. Tendrá efecto cuando vuelva a iniciar sesión.",
-        "Hacer administrador",
+        Texts.Get("Users.MakeAdminConfirm", user.UserName),
+        Texts.Get("Users.MakeAdminNote"),
+        Texts.Get("Users.MakeAdmin"),
         () => Api.Post("api/auth/admin/add", new ClaimDto { Email = user.Email }),
-        $"{user.UserName} ya es administrador");
+        Texts.Get("Users.MakeAdminOk", user.UserName));
 
     private Task RemoveAdmin(UserReadDto user) => Act(
-        $"¿Quitar el rol de administrador a {user.UserName}?",
-        "Conservará el acceso hasta que cierre sesión o caduque, como máximo en 8 horas. Para cortarlo ya, dale de baja.",
-        "Quitar rol",
+        Texts.Get("Users.RemoveAdminConfirm", user.UserName),
+        Texts.Get("Users.RemoveAdminNote"),
+        Texts.Get("Users.RemoveAdminYes"),
         () => Api.Post("api/auth/admin/remove", new ClaimDto { Email = user.Email }),
-        $"{user.UserName} ya no es administrador");
+        Texts.Get("Users.RemoveAdminOk", user.UserName));
 
     private Task Deactivate(UserReadDto user) => Act(
-        $"¿Dar de baja a {user.UserName}?",
-        "Perderá el acceso de inmediato. Su historial se conserva y podrás reactivarlo.",
-        "Dar de baja",
+        Texts.Get("Users.DeactivateConfirm", user.UserName),
+        Texts.Get("Users.DeactivateNote"),
+        Texts.Get("Users.Deactivate"),
         () => Api.Delete($"api/users/{user.ID}"),
-        $"{user.UserName} está de baja");
+        Texts.Get("Users.DeactivateOk", user.UserName));
 
     private Task Reactivate(UserReadDto user) => Act(
-        $"¿Reactivar a {user.UserName}?",
-        "Podrá volver a iniciar sesión.",
-        "Reactivar",
+        Texts.Get("Users.ReactivateConfirm", user.UserName),
+        Texts.Get("Users.ReactivateNote"),
+        Texts.Get("Users.Reactivate"),
         () => Api.Post($"api/users/reactivate/{user.ID}"),
-        $"{user.UserName} vuelve a estar activo");
+        Texts.Get("Users.ReactivateOk", user.UserName));
 
     private async Task Act(string title, string text, string yes, Func<Task> action, string success)
     {
-        if (await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: "Volver") is not true) return;
+        if (await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: Texts.Get("Common.Back")) is not true) return;
 
         try
         {

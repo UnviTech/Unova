@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Unova.Contracts;
 using Unova.Contracts.Responses;
 using Unova.Domain.Exceptions;
 
@@ -43,7 +44,7 @@ public class UnovaCatchMiddleware
         var response = new MiddlewareExceptionResponse(
             statusCode,
             statusCode == HttpStatusCode.InternalServerError
-            ? "Ha ocurrido un error inesperado en el servidor. Por favor, inténtelo de nuevo más tarde."
+            ? Texts.Get("Error.Unexpected")
             : ex.Message
         );
 

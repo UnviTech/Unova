@@ -60,7 +60,7 @@ public class UserService : IUserService
             .AsNoTracking()
             .ProjectTo<T>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El usuario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserNotFound", ID));
 
         user.IsAdmin = await AdminClaims().AnyAsync(x => x.UserId == ID);
 
@@ -73,7 +73,7 @@ public class UserService : IUserService
     public async Task<UserReadDto> Update(int ID, UserUpdateDto dto)
     {
         if (await _userManager.Users.AnyAsync(x => x.Id != ID && x.CIF == dto.CIF))
-            throw new BadRequestException($"El CIF {dto.CIF} ya está registrado");
+            throw new BadRequestException(Texts.Get("Error.UserTaxIDExists", dto.CIF));
 
         return await Update(ID, dto, user => user.CIF = dto.CIF);
     }
@@ -84,10 +84,10 @@ public class UserService : IUserService
     private async Task<UserReadDto> Update(int ID, ProfileUpdateDto dto, Action<User> apply)
     {
         var user = await _userManager.FindByIdAsync(ID.ToString())
-            ?? throw new NotFoundException($"El usuario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserNotFound", ID));
 
         if (await _context.Languages.AnyAsync(x => x.ID == dto.LanguageID) is false)
-            throw new NotFoundException($"El idioma con ID {dto.LanguageID} no existe");
+            throw new NotFoundException(Texts.Get("Error.LanguageNotFound", dto.LanguageID));
 
         user.UserName = dto.UserName;
         user.LanguageID = dto.LanguageID;
@@ -96,7 +96,7 @@ public class UserService : IUserService
 
         var result = await _userManager.UpdateAsync(user);
         if (result.Succeeded is false)
-            throw new BadRequestException($"No se pudo actualizar el usuario: {string.Join(", ", result.Errors.Select(x => x.Description))}");
+            throw new BadRequestException(Texts.Get("Error.UserUpdate", string.Join(", ", result.Errors.Select(x => x.Description))));
 
         return await GetByID(ID);
     }
@@ -105,21 +105,21 @@ public class UserService : IUserService
     {
         var existsEmail = await _userManager.FindByEmailAsync(dto.Email);
         if (existsEmail is not null)
-            throw new BadRequestException($"El email {dto.Email} ya está registrado");
+            throw new BadRequestException(Texts.Get("Error.UserEmailExists", dto.Email));
 
         var existsCIF = await _userManager.Users.AnyAsync(x => x.CIF.Equals(dto.CIF));
         if (existsCIF)
-            throw new BadRequestException($"El CIF {dto.CIF} ya está registrado");
+            throw new BadRequestException(Texts.Get("Error.UserTaxIDExists", dto.CIF));
 
         var existsLanguage = await _context.Languages.AnyAsync(x => x.ID == dto.LanguageID);
         if (existsLanguage is false)
-            throw new NotFoundException($"El idioma con ID {dto.LanguageID} no existe");
+            throw new NotFoundException(Texts.Get("Error.LanguageNotFound", dto.LanguageID));
 
         var user = _mapper.Map<User>(dto);
         var result = await _userManager.CreateAsync(user, dto.Password);
 
         if (result.Succeeded is false)
-            throw new BadRequestException($"No se pudo crear el usuario: {string.Join(", ", result.Errors.Select(x => x.Description))}");
+            throw new BadRequestException(Texts.Get("Error.UserCreate", string.Join(", ", result.Errors.Select(x => x.Description))));
 
         return await GetByID(user.Id);
     }
@@ -127,14 +127,14 @@ public class UserService : IUserService
     public async Task Delete(int ID)
     {
         var user = await _userManager.FindByIdAsync(ID.ToString())
-            ?? throw new NotFoundException($"El usuario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserNotFound", ID));
 
         if (user.IsActive is false)
-            throw new BadRequestException($"El usuario con ID {ID} ya está dado de baja");
+            throw new BadRequestException(Texts.Get("Error.UserInactive", ID));
 
         var userHasAnyBooking = await _context.Bookings.AnyAsync(x => x.UserID == ID && x.Status == EBookingStatus.Active);
         if (userHasAnyBooking)
-            throw new BadRequestException($"No se puede dar de baja el usuario con ID {ID} porque tiene reservas activas");
+            throw new BadRequestException(Texts.Get("Error.UserHasBookings", ID));
 
         //No permitimos quedarnos sin ningun administrador activo
         var isAdmin = (await _userManager.GetClaimsAsync(user)).Any(x => x.Type == "admin");
@@ -142,7 +142,7 @@ public class UserService : IUserService
         {
             var admins = await _userManager.GetUsersForClaimAsync(new Claim("admin", "true"));
             if (admins.Count(x => x.IsActive) <= 1)
-                throw new BadRequestException("No se puede dar de baja el último administrador");
+                throw new BadRequestException(Texts.Get("Error.LastAdminDeactivate"));
         }
 
         //Baja logica: el usuario se conserva para no perder su historial de reservas e inventarios
@@ -151,22 +151,22 @@ public class UserService : IUserService
 
         var result = await _userManager.UpdateAsync(user);
         if (result.Succeeded is false)
-            throw new BadRequestException($"No se pudo dar de baja el usuario: {string.Join(", ", result.Errors.Select(x => x.Description))}");
+            throw new BadRequestException(Texts.Get("Error.UserDeactivate", string.Join(", ", result.Errors.Select(x => x.Description))));
     }
 
     public async Task Reactivate(int ID)
     {
         var user = await _userManager.FindByIdAsync(ID.ToString())
-            ?? throw new NotFoundException($"El usuario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserNotFound", ID));
 
         if (user.IsActive)
-            throw new BadRequestException($"El usuario con ID {ID} ya está activo");
+            throw new BadRequestException(Texts.Get("Error.UserActive", ID));
 
         user.IsActive = true;
         user.UpdatedAt = DateTime.UtcNow;
 
         var result = await _userManager.UpdateAsync(user);
         if (result.Succeeded is false)
-            throw new BadRequestException($"No se pudo reactivar el usuario: {string.Join(", ", result.Errors.Select(x => x.Description))}");
+            throw new BadRequestException(Texts.Get("Error.UserReactivate", string.Join(", ", result.Errors.Select(x => x.Description))));
     }
 }

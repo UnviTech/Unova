@@ -1,15 +1,15 @@
 @page "/"
 @inherits ApiComponent
 
-<PageHeader Title="@($"Hola, {me?.UserName}")" />
+<PageHeader Title="@Texts.Get("Home.Greeting", me?.UserName)" />
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     <section class="block">
-        <h2>Para recoger</h2>
+        <h2>@Texts.Get("Home.ToCollect")</h2>
         @if (active.Count == 0)
         {
-            <EmptyState Title="No tienes reservas activas" Text="Busca un libro y resérvalo para recogerlo en la biblioteca."
-                        Action="Buscar en el catálogo" Href="/catalogo" />
+            <EmptyState Title="@Texts.Get("Home.EmptyTitle")" Text="@Texts.Get("Home.EmptyText")"
+                        Action="@Texts.Get("Common.SearchCatalog")" Href="/catalogo" />
         }
         else
         {
@@ -26,8 +26,8 @@
     {
         <section class="block">
             <div class="block-head">
-                <h2>Últimas incorporaciones</h2>
-                <MudLink Href="/catalogo">Ver todo el catálogo</MudLink>
+                <h2>@Texts.Get("Home.NewBooks")</h2>
+                <MudLink Href="/catalogo">@Texts.Get("Home.SeeCatalog")</MudLink>
             </div>
             <div class="books">
                 @foreach (var book in books)

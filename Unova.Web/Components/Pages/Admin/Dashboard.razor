@@ -1,22 +1,22 @@
 @page "/admin"
 @inherits ApiComponent
 
-<PageHeader Title="Panel" />
+<PageHeader Title="@Texts.Get("Dashboard.Title")" />
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     <dl class="figures panel">
-        <div><dt>Reservas activas</dt><dd><a href="/admin/reservas">@active.Count</a></dd></div>
-        <div><dt>Ejemplares disponibles</dt><dd><a href="/admin/ejemplares">@AvailableCopies <small>de @copies.Count</small></a></dd></div>
-        <div><dt>Libros en catálogo</dt><dd><a href="/admin/libros">@books.Count</a></dd></div>
-        <div><dt>Usuarios activos</dt><dd><a href="/admin/usuarios">@ActiveUsers</a></dd></div>
+        <div><dt>@Texts.Get("Dashboard.ActiveBookings")</dt><dd><a href="/admin/reservas">@active.Count</a></dd></div>
+        <div><dt>@Texts.Get("Dashboard.AvailableCopies")</dt><dd><a href="/admin/ejemplares">@AvailableCopies <small>@Texts.Get("Dashboard.OfTotal", copies.Count)</small></a></dd></div>
+        <div><dt>@Texts.Get("Dashboard.Books")</dt><dd><a href="/admin/libros">@books.Count</a></dd></div>
+        <div><dt>@Texts.Get("Dashboard.ActiveUsers")</dt><dd><a href="/admin/usuarios">@ActiveUsers</a></dd></div>
     </dl>
 
     <div class="dash">
         <section class="block dash-wide">
-            <h2>Próximas a caducar</h2>
+            <h2>@Texts.Get("Dashboard.ExpiringSoon")</h2>
             @if (active.Count == 0)
             {
-                <p class="panel panel-padded">No hay reservas activas.</p>
+                <p class="panel panel-padded">@Texts.Get("Dashboard.NoActiveBookings")</p>
             }
             else
             {
@@ -24,7 +24,7 @@
                     @foreach (var booking in active.Take(6))
                     {
                         <li class="booking" @key="booking.ID">
-                            <div class="booking-main"><a href="/libros/@booking.BookID">@booking.BookTitle</a><span>Ejemplar @booking.CopyCode, reservado por @booking.UserName</span></div>
+                            <div class="booking-main"><a href="/libros/@booking.BookID">@booking.BookTitle</a><span>@Texts.Get("Dashboard.BookedBy", booking.CopyCode, booking.UserName)</span></div>
                             <div class="booking-dates"><strong>@AppTime.Remaining(booking.PickupDeadline)</strong><span>@AppTime.Short(booking.PickupDeadline)</span></div>
                         </li>
                     }
@@ -33,19 +33,19 @@
         </section>
 
         <section class="block">
-            <h2>Ubicaciones más llenas</h2>
+            <h2>@Texts.Get("Dashboard.Fullest")</h2>
             <MeterList Items="Fullest"
-                       Empty="Todavía no hay ubicaciones." WarnWhenFull="true" />
+                       Empty="@Texts.Get("Dashboard.NoLocations")" WarnWhenFull="true" />
         </section>
 
         <section class="block">
-            <h2>Libros más reservados</h2>
-            <MeterList Items="Popular" Empty="Todavía no hay reservas." />
+            <h2>@Texts.Get("Dashboard.Popular")</h2>
+            <MeterList Items="Popular" Empty="@Texts.Get("Bookings.Empty")" />
         </section>
 
         <section class="block">
-            <h2>Disponibilidad por categoría</h2>
-            <MeterList Items="Categories" Empty="Todavía no hay ejemplares." />
+            <h2>@Texts.Get("Dashboard.ByCategory")</h2>
+            <MeterList Items="Categories" Empty="@Texts.Get("Dashboard.NoCopies")" />
         </section>
     </div>
 </PageState>

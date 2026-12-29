@@ -35,7 +35,7 @@ public class InventoryService : IInventoryService
             .AsNoTracking()
             .ProjectTo<InventoryReadDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El inventario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.InventoryNotFound", ID));
 
         return inventory;
     }
@@ -46,7 +46,7 @@ public class InventoryService : IInventoryService
             .AsNoTracking()
             .ProjectTo<InventoryDetailDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El inventario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.InventoryNotFound", ID));
 
         return inventory;
     }
@@ -57,7 +57,7 @@ public class InventoryService : IInventoryService
             .Include(x => x.Copies)
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.ID == dto.BookID)
-            ?? throw new NotFoundException($"El libro con ID {dto.BookID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookNotFound", dto.BookID));
 
         var currentUser = await _userService.GetMe();
         var inventory = _mapper.Map<Inventory>(dto);
@@ -87,7 +87,7 @@ public class InventoryService : IInventoryService
     {
         var inventory = await _context.Inventories
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El inventario con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.InventoryNotFound", ID));
 
         _context.Inventories.Remove(inventory);
         await _context.SaveChangesAsync();

@@ -33,7 +33,7 @@ public class CategoryService : ICategoryService
             .AsNoTracking()
             .ProjectTo<CategoryReadDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID) ??
-            throw new NotFoundException($"La categoría con ID {ID} no existe");
+            throw new NotFoundException(Texts.Get("Error.CategoryNotFound", ID));
 
         return category;
     }
@@ -44,7 +44,7 @@ public class CategoryService : ICategoryService
             .AsNoTracking()
             .ProjectTo<CategoryDetailDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID) ??
-            throw new NotFoundException($"La categoría con ID {ID} no existe");
+            throw new NotFoundException(Texts.Get("Error.CategoryNotFound", ID));
 
         return category;
     }
@@ -53,7 +53,7 @@ public class CategoryService : ICategoryService
     {
         var categoryExists = await _context.Categories.AnyAsync(x => x.Name.Equals(dto.Name));
         if (categoryExists)
-            throw new BadRequestException($"Ya existe una categoría con el nombre {dto.Name}");
+            throw new BadRequestException(Texts.Get("Error.CategoryNameExists", dto.Name));
 
         var category = _mapper.Map<Category>(dto);
 
@@ -66,11 +66,11 @@ public class CategoryService : ICategoryService
     public async Task<CategoryReadDto> Update(int ID, CategoryCreateDto dto)
     {
         var category = await _context.Categories.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"La categoría con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.CategoryNotFound", ID));
 
         var duplicated = await _context.Categories.AnyAsync(x => x.ID != ID && x.Name == dto.Name);
         if (duplicated)
-            throw new BadRequestException($"Ya existe una categoría con el nombre {dto.Name}");
+            throw new BadRequestException(Texts.Get("Error.CategoryNameExists", dto.Name));
 
 
         _mapper.Map(dto, category);
@@ -84,11 +84,11 @@ public class CategoryService : ICategoryService
     public async Task Delete(int ID)
     {
         var category = await _context.Categories.FirstOrDefaultAsync(x => x.ID == ID) ??
-            throw new NotFoundException($"La categoría con ID {ID} no existe");
+            throw new NotFoundException(Texts.Get("Error.CategoryNotFound", ID));
 
         var categoryHasAnyBook = await _context.Books.AnyAsync(x => x.CategoryID == ID);
         if (categoryHasAnyBook)
-            throw new BadRequestException($"No se puede eliminar la categoría con ID {ID} porque tiene libros asociados");
+            throw new BadRequestException(Texts.Get("Error.CategoryHasBooks", ID));
 
         _context.Remove(category);
         await _context.SaveChangesAsync();

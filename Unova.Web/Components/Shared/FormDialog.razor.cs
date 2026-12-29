@@ -14,7 +14,6 @@ public partial class FormDialog<TForm>
     [Parameter] public FormContext<TForm> Form { get; set; } = default!;
     [Parameter] public RenderFragment<FormContext<TForm>> Fields { get; set; } = default!;
     [Parameter] public Func<TForm, Task> Save { get; set; } = default!;
-    [Parameter] public string SubmitText { get; set; } = "Guardar";
 
     private async Task Submit()
     {

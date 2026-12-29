@@ -2,5 +2,5 @@
                  SearchFunc="Search" ToStringFunc="@(id => Options.GetValueOrDefault(id, ""))"
                  Variant="Variant.Outlined" Margin="Margin.Dense" Class="@Class" Clearable="@Clearable"
                  ResetValueOnEmptyText="true" Strict="false" MaxItems="100" DebounceInterval="100">
-    <NoItemsTemplate><div class="pa-3">No hay coincidencias</div></NoItemsTemplate>
+    <NoItemsTemplate><div class="pa-3">@Texts.Get("Common.NoMatches")</div></NoItemsTemplate>
 </MudAutocomplete>

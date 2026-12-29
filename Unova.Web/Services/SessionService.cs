@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
-using Unova.Contracts.DTOs.Read;
+using Unova.Contracts;
+using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.Responses;
 
 namespace Unova.Web.Services;
@@ -9,10 +10,11 @@ namespace Unova.Web.Services;
 public class SessionService(ApiClient api)
 {
     public const string TOKEN_CLAIM = "access_token";
+    public const string LANGUAGE_CLAIM = "language";
 
     public async Task SignIn(HttpContext context, AuthResponse auth)
     {
-        var user = await api.GetWithToken<UserReadDto>("api/users/me", auth.Token);
+        var user = await api.GetWithToken<UserDetailDto>("api/users/me", auth.Token);
         await SignIn(context, user, auth.Token, new DateTimeOffset(auth.Expiration.ToUniversalTime()));
     }
 
@@ -22,11 +24,11 @@ public class SessionService(ApiClient api)
         var token = current.Principal?.FindFirst(TOKEN_CLAIM)?.Value;
         if (token is null) return;
 
-        var user = await api.GetWithToken<UserReadDto>("api/users/me", token);
+        var user = await api.GetWithToken<UserDetailDto>("api/users/me", token);
         await SignIn(context, user, token, current.Properties?.ExpiresUtc);
     }
 
-    private static async Task SignIn(HttpContext context, UserReadDto user, string token, DateTimeOffset? expires)
+    private static async Task SignIn(HttpContext context, UserDetailDto user, string token, DateTimeOffset? expires)
     {
         var claims = new List<Claim>
         {
@@ -34,6 +36,7 @@ public class SessionService(ApiClient api)
             new(ClaimTypes.Name, user.UserName),
             new(ClaimTypes.Email, user.Email),
             new(TOKEN_CLAIM, token),
+            new(LANGUAGE_CLAIM, user.Language?.Iso639Code ?? LanguageRules.CULTURES[0]),
         };
         if (user.IsAdmin)
             claims.Add(new Claim("admin", "true"));

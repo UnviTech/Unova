@@ -1,12 +1,12 @@
 @switch (Value)
 {
     case BookingRules.ACTIVE:
-        <Status Kind="ok">Activa</Status>
+        <Status Kind="ok">@Texts.Get("Booking.Active")</Status>
         break;
     case BookingRules.EXPIRED:
-        <Status Kind="warn">Caducada</Status>
+        <Status Kind="warn">@Texts.Get("Booking.Expired")</Status>
         break;
     default:
-        <Status Kind="off">Cancelada</Status>
+        <Status Kind="off">@Texts.Get("Booking.Cancelled")</Status>
         break;
 }

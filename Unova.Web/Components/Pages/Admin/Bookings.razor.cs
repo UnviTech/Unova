@@ -6,7 +6,7 @@ namespace Unova.Web.Components.Pages.Admin;
 public partial class Bookings
 {
     //El 0 es el filtro vacio y tambien BookingRules.CANCELLED, por eso el filtro usa sus propios valores
-    private static readonly Dictionary<int, string> States = new() { [1] = "Activa", [2] = "Caducada", [3] = "Cancelada" };
+    private Dictionary<int, string> States => new() { [1] = Texts.Get("Booking.Active"), [2] = Texts.Get("Booking.Expired"), [3] = Texts.Get("Booking.Cancelled") };
 
     private int state;
 

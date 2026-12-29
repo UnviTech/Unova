@@ -1,14 +1,14 @@
 <li class="booking">
     <div class="booking-main">
         <a href="/libros/@Booking.BookID">@Booking.BookTitle</a>
-        <span>Ejemplar @Booking.CopyCode</span>
+        <span>@Texts.Get("Booking.Copy", Booking.CopyCode)</span>
     </div>
     <div class="booking-dates">
         @if (Booking.Status == BookingRules.ACTIVE)
         {
-            <strong>Recoger hasta el @AppTime.Short(Booking.PickupDeadline)</strong>
+            <strong>@Texts.Get("Booking.CollectBy", AppTime.Short(Booking.PickupDeadline))</strong>
             <span>@(AppTime.ToLocal(Booking.StartTime) > AppTime.Now
-                ? $"Disponible desde el {AppTime.Short(Booking.StartTime)}"
+                ? Texts.Get("Booking.AvailableFrom", AppTime.Short(Booking.StartTime))
                 : AppTime.Remaining(Booking.PickupDeadline))</span>
         }
         else
@@ -16,19 +16,19 @@
             <BookingStatus Value="Booking.Status" />
             @if (Booking.Status == BookingRules.EXPIRED)
             {
-                <span>El plazo terminó el @AppTime.Short(Booking.PickupDeadline)</span>
+                <span>@Texts.Get("Booking.EndedOn", AppTime.Short(Booking.PickupDeadline))</span>
             }
         }
     </div>
     @if (OnCancel.HasDelegate && Booking.Status == BookingRules.ACTIVE)
     {
-        <MudButton Color="Color.Error" Variant="Variant.Text" OnClick="() => OnCancel.InvokeAsync(Booking)">Cancelar reserva</MudButton>
+        <MudButton Color="Color.Error" Variant="Variant.Text" OnClick="() => OnCancel.InvokeAsync(Booking)">@Texts.Get("Booking.Cancel")</MudButton>
     }
     @if (OnDelete.HasDelegate)
     {
         <AuthorizeView Policy="admin">
             <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small" OnClick="() => OnDelete.InvokeAsync(Booking)"
-                           title="Eliminar" aria-label="@($"Eliminar la reserva de {Booking.BookTitle}")" />
+                           title="@Texts.Get("Common.Delete")" aria-label="@Texts.Get("Booking.DeleteLabel", Booking.BookTitle)" />
         </AuthorizeView>
     }
 </li>

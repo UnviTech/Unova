@@ -2,10 +2,10 @@ namespace Unova.Contracts.DTOs.Create;
 
 public class ProfileUpdateDto
 {
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(25, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(25, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string UserName { get; set; } = string.Empty;
 
-    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una opción")]
+    [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Select))]
     public int LanguageID { get; set; }
 }

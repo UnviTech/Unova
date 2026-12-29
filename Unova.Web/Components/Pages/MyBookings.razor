@@ -1,15 +1,15 @@
 @page "/reservas"
 @inherits ApiComponent
 
-<PageHeader Title="Mis reservas" />
+<PageHeader Title="@Texts.Get("MyBookings.Title")" />
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     @if (bookings.Count == 0)
     {
-        <EmptyState Title="Aún no has reservado nada" Text="Elige un libro del catálogo y tendrás 3 días para recogerlo."
-                    Action="Buscar en el catálogo" Href="/catalogo" />
+        <EmptyState Title="@Texts.Get("MyBookings.EmptyTitle")" Text="@Texts.Get("MyBookings.EmptyText", BookingRules.PICKUP_DAYS)"
+                    Action="@Texts.Get("Common.SearchCatalog")" Href="/catalogo" />
     }
-    @foreach (var (title, items) in new[] { ("Activas", Active), ("Anteriores", Past) })
+    @foreach (var (title, items) in new[] { (Texts.Get("MyBookings.Active"), Active), (Texts.Get("MyBookings.Past"), Past) })
     {
         if (items.Count > 0)
         {

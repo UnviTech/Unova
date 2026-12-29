@@ -1,6 +1,6 @@
 @page "/sin-permiso"
 
-<PageTitle>Sin permiso - Unova</PageTitle>
-<EmptyState Title="No tienes permiso para ver esta página"
-            Text="Esta sección es solo para administradores. Si te acaban de dar acceso, cierra sesión y vuelve a entrar."
-            Action="Ir al catálogo" Href="/catalogo" />
+<PageTitle>@Texts.Get("App.ForbiddenPage") - Unova</PageTitle>
+<EmptyState Title="@Texts.Get("App.ForbiddenTitle")"
+            Text="@Texts.Get("App.ForbiddenText")"
+            Action="@Texts.Get("Common.GoToCatalog")" Href="/catalogo" />

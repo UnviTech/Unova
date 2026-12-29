@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
+using Unova.Contracts;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Read;
 using Unova.Web.Services;
@@ -27,12 +28,12 @@ public partial class ReserveDialog
     {
         if (later && (date is null || time is null))
         {
-            error = "Indica el día y la hora.";
+            error = Texts.Get("Reserve.DateRequired");
             return;
         }
         if (later && StartUtc <= DateTime.UtcNow)
         {
-            error = "Esa hora ya ha pasado. Elige una posterior.";
+            error = Texts.Get("Reserve.DatePast");
             return;
         }
 

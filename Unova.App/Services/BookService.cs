@@ -35,7 +35,7 @@ public class BookService : IBookService
             .AsNoTracking()
             .ProjectTo<BookReadDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El libro con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookNotFound", ID));
 
         return book;
     }
@@ -46,7 +46,7 @@ public class BookService : IBookService
             .AsNoTracking()
             .ProjectTo<BookDetailDto>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El libro con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookNotFound", ID));
 
         //Los inventarios son solo para administradores
         if (_currentUser.IsAdmin is false)
@@ -59,19 +59,19 @@ public class BookService : IBookService
     {
         var bookExists = await _context.Books.AnyAsync(x => x.ISBN.Equals(dto.ISBN));
         if (bookExists)
-            throw new BadRequestException($"Ya existe un libro con el ISBN {dto.ISBN}");
+            throw new BadRequestException(Texts.Get("Error.BookIsbnExists", dto.ISBN));
 
         var categoryExists = await _context.Categories.AnyAsync(x => x.ID == dto.CategoryID);
         if (categoryExists is false)
-            throw new NotFoundException($"La categoría con ID {dto.CategoryID} no existe");
+            throw new NotFoundException(Texts.Get("Error.CategoryNotFound", dto.CategoryID));
 
         var authorExists = await _context.Authors.AnyAsync(x => x.ID == dto.AuthorID);
         if (authorExists is false)
-            throw new NotFoundException($"El autor con ID {dto.AuthorID} no existe");
+            throw new NotFoundException(Texts.Get("Error.AuthorNotFound", dto.AuthorID));
 
         //Si la fecha es mayor a la fecha actual, lanzamos badrequest
         if (dto.PublicationAt > DateTime.UtcNow)
-            throw new BadRequestException($"La fecha de publicación no puede ser posterior a la fecha actual");
+            throw new BadRequestException(Texts.Get("Error.BookFutureDate"));
 
         var book = _mapper.Map<Book>(dto);
 
@@ -83,20 +83,20 @@ public class BookService : IBookService
     public async Task<BookReadDto> Update(int ID, BookCreateDto dto)
     {
         var book = await _context.Books.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El libro con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookNotFound", ID));
 
         var duplicated = await _context.Books.AnyAsync(x => x.ID != ID && x.ISBN == dto.ISBN);
         if (duplicated)
-            throw new BadRequestException($"Ya existe un libro con el ISBN {dto.ISBN}");
+            throw new BadRequestException(Texts.Get("Error.BookIsbnExists", dto.ISBN));
 
         if (await _context.Categories.AnyAsync(x => x.ID == dto.CategoryID) is false)
-            throw new NotFoundException($"La categoría con ID {dto.CategoryID} no existe");
+            throw new NotFoundException(Texts.Get("Error.CategoryNotFound", dto.CategoryID));
 
         if (await _context.Authors.AnyAsync(x => x.ID == dto.AuthorID) is false)
-            throw new NotFoundException($"El autor con ID {dto.AuthorID} no existe");
+            throw new NotFoundException(Texts.Get("Error.AuthorNotFound", dto.AuthorID));
 
         if (dto.PublicationAt > DateTime.UtcNow)
-            throw new BadRequestException("La fecha de publicación no puede ser posterior a la fecha actual");
+            throw new BadRequestException(Texts.Get("Error.BookFutureDate"));
 
         _mapper.Map(dto, book);
 
@@ -109,15 +109,15 @@ public class BookService : IBookService
     public async Task Delete(int ID)
     {
         var book = await _context.Books.FirstOrDefaultAsync(x => x.ID == ID)
-            ?? throw new NotFoundException($"El libro con ID {ID} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.BookNotFound", ID));
 
         var bookHasAnyCopy = await _context.Copies.AnyAsync(x => x.BookID == ID);
         if (bookHasAnyCopy)
-            throw new BadRequestException($"No se puede eliminar el libro con ID {ID} porque tiene ejemplares asociados");
+            throw new BadRequestException(Texts.Get("Error.BookHasCopies", ID));
 
         var bookHasAnyInventory = await _context.Inventories.AnyAsync(x => x.BookID == ID);
         if (bookHasAnyInventory)
-            throw new BadRequestException($"No se puede eliminar el libro con ID {ID} porque tiene inventarios asociados");
+            throw new BadRequestException(Texts.Get("Error.BookHasInventories", ID));
 
         _context.Remove(book);
         await _context.SaveChangesAsync();

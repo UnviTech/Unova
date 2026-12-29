@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
 using MudBlazor;
 using MudBlazor.Services;
+using Unova.Contracts;
 using Unova.Web.Components;
 using Unova.Web.Services;
 
@@ -53,8 +55,21 @@ if (app.Environment.IsDevelopment() is false)
 
 app.UseStatusCodePagesWithReExecute("/no-encontrado", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
-app.UseRequestLocalization("es-ES");
 app.UseAuthentication();
+app.UseRequestLocalization(cfg =>
+{
+    cfg.SetDefaultCulture(LanguageRules.CULTURES[0]).AddSupportedCultures(LanguageRules.CULTURES).AddSupportedUICultures(LanguageRules.CULTURES);
+
+    //Primero el idioma del perfil y, sin sesion, el del navegador
+    cfg.RequestCultureProviders =
+    [
+        new CustomRequestCultureProvider(context => Task.FromResult(
+            context.User.FindFirst(SessionService.LANGUAGE_CLAIM)?.Value is { } language
+                ? new ProviderCultureResult([language, LanguageRules.CULTURES[0]])
+                : null)),
+        new AcceptLanguageHeaderRequestCultureProvider { Options = cfg },
+    ];
+});
 app.UseAuthorization();
 app.UseAntiforgery();
 

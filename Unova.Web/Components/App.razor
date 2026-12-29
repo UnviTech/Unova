@@ -1,5 +1,6 @@
+@using System.Globalization
 <!DOCTYPE html>
-<html lang="es" data-themes="@UnovaTheme.IDs" data-fonts="@UnovaFonts.IDs" data-font="@UnovaFonts.DEFAULT">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-themes="@UnovaTheme.IDs" data-fonts="@UnovaFonts.IDs" data-font="@UnovaFonts.DEFAULT">
 
 <head>
     <meta charset="utf-8" />
@@ -22,8 +23,8 @@
     <Routes @rendermode="Mode" />
     <div id="components-reconnect-modal" role="alert">
         <div>
-            <p class="reconnect-show">Se ha perdido la conexión. Reconectando…</p>
-            <p class="reconnect-ended">No se ha podido recuperar la conexión. <a href="">Recarga la página</a> para continuar.</p>
+            <p class="reconnect-show">@Texts.Get("App.Reconnecting")</p>
+            <p class="reconnect-ended">@Texts.Get("App.ReconnectFailed") <a href="">@Texts.Get("App.ReconnectReload")</a></p>
         </div>
     </div>
     <script src="@Assets["_framework/blazor.web.js"]"></script>

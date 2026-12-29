@@ -1,34 +1,34 @@
 @page "/admin/ejemplares"
 
-<CrudPage T="CopyReadDto" TForm="CopyUpdateDto" Title="Ejemplares" Endpoint="api/copies" ExportEntity="copies"
-          NewText="Nuevo ejemplar" EditText="Editar ejemplar" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.BookTitle} {x.LocationCode} {x.LocationName}")"
+<CrudPage T="CopyReadDto" TForm="CopyUpdateDto" Title="@Texts.Get("Copies.Title")" Endpoint="api/copies" ExportEntity="copies"
+          NewText="@Texts.Get("Copies.New")" EditText="@Texts.Get("Copies.Edit")" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.BookTitle} {x.LocationCode} {x.LocationName}")"
           NewForm="() => new()" ToForm="x => new() { Code = x.Code, BookID = x.BookID, LocationID = x.LocationID, IsActive = x.IsActive }"
           LoadLookups="LoadLookups" Filter="x => state == 0 || State(x) == state" FilterValue="state"
-          DeleteNote="Solo se puede eliminar si nunca se ha reservado. Si ya no está en la biblioteca, edítalo y sácalo de préstamo.">
+          DeleteNote="@Texts.Get("Copies.DeleteNote")">
     <Filters>
-        <LookupField @bind-Value="state" Options="States" Label="Estado" Clearable="true" Class="toolbar-filter" />
+        <LookupField @bind-Value="state" Options="States" Label="@Texts.Get("Field.Status")" Clearable="true" Class="toolbar-filter" />
     </Filters>
     <Columns>
-        <PropertyColumn Property="x => x.Code" Title="Código" />
-        <PropertyColumn Property="x => x.BookTitle" Title="Libro">
+        <PropertyColumn Property="x => x.Code" Title="@Texts.Get("Field.Code")" />
+        <PropertyColumn Property="x => x.BookTitle" Title="@Texts.Get("Field.Book")">
             <CellTemplate Context="cell"><a href="/libros/@cell.Item!.BookID">@cell.Item.BookTitle</a></CellTemplate>
         </PropertyColumn>
-        <PropertyColumn Property="x => x.LocationName" Title="Ubicación">
+        <PropertyColumn Property="x => x.LocationName" Title="@Texts.Get("Field.Location")">
             <CellTemplate Context="cell"><span class="call-number">@cell.Item!.LocationName</span></CellTemplate>
         </PropertyColumn>
-        <PropertyColumn Property="x => State(x)" Title="Estado">
+        <PropertyColumn Property="x => State(x)" Title="@Texts.Get("Field.Status")">
             <CellTemplate Context="cell">
                 <Status Kind="@StateKind(cell.Item!)">@States[State(cell.Item!)]</Status>
             </CellTemplate>
         </PropertyColumn>
     </Columns>
     <Fields Context="f">
-        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="Código" MaxLength="50" Variant="Variant.Outlined" Margin="Margin.Dense" />
-        <LookupField @bind-Value="f.Model.BookID" For="() => f.Model.BookID" Label="Libro" Options="books" />
-        <LookupField @bind-Value="f.Model.LocationID" For="() => f.Model.LocationID" Label="Ubicación" Options="locations" />
+        <MudTextField @bind-Value="f.Model.Code" For="() => f.Model.Code" Label="@Texts.Get("Field.Code")" MaxLength="50" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        <LookupField @bind-Value="f.Model.BookID" For="() => f.Model.BookID" Label="@Texts.Get("Field.Book")" Options="books" />
+        <LookupField @bind-Value="f.Model.LocationID" For="() => f.Model.LocationID" Label="@Texts.Get("Field.Location")" Options="locations" />
         @if (f.IsNew is false)
         {
-            <MudSwitch @bind-Value="f.Model.IsActive" Color="Color.Primary" Label="Se puede reservar" />
+            <MudSwitch @bind-Value="f.Model.IsActive" Color="Color.Primary" Label="@Texts.Get("Copies.CanReserve")" />
         }
     </Fields>
 </CrudPage>

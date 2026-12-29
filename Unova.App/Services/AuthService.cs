@@ -28,19 +28,19 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponse> Login(LoginDto dto)
     {
-        const string LOGIN_ERROR_MSG = "Email o contraseña incorrectos";
+        var loginError = Texts.Get("Error.LoginFailed");
 
         var user = await _userManager.FindByEmailAsync(dto.Email)
-            ?? throw new BadRequestException(LOGIN_ERROR_MSG);
+            ?? throw new BadRequestException(loginError);
 
         //Verificamos credenciales
         var result = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
 
         if (result.Succeeded is false)
-            throw new BadRequestException(LOGIN_ERROR_MSG);
+            throw new BadRequestException(loginError);
 
         if (user.IsActive is false)
-            throw new BadRequestException($"El usuario con email {dto.Email} está dado de baja");
+            throw new BadRequestException(Texts.Get("Error.UserEmailInactive", dto.Email));
 
         return await GetJwtToken(dto.Email);
     }
@@ -48,11 +48,11 @@ public class AuthService : IAuthService
     public async Task MakeAdmin(ClaimDto dto)
     {
         var user = await _userManager.FindByEmailAsync(dto.Email)
-            ?? throw new NotFoundException($"El usuario con email {dto.Email} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserEmailNotFound", dto.Email));
 
         var isAdmin = (await _userManager.GetClaimsAsync(user)).Any(x => x.Type == "admin");
         if (isAdmin)
-            throw new BadRequestException($"El usuario {dto.Email} ya es administrador");
+            throw new BadRequestException(Texts.Get("Error.UserAlreadyAdmin", dto.Email));
 
         await _userManager.AddClaimAsync(user, new Claim("admin", "true"));
     }
@@ -60,16 +60,16 @@ public class AuthService : IAuthService
     public async Task RemoveAdmin(ClaimDto dto)
     {
         var user = await _userManager.FindByEmailAsync(dto.Email)
-            ?? throw new NotFoundException($"El usuario con email {dto.Email} no existe");
+            ?? throw new NotFoundException(Texts.Get("Error.UserEmailNotFound", dto.Email));
 
         var isAdmin = (await _userManager.GetClaimsAsync(user)).Any(x => x.Type == "admin");
         if (isAdmin is false)
-            throw new BadRequestException($"El usuario {dto.Email} no es administrador");
+            throw new BadRequestException(Texts.Get("Error.UserNotAdmin", dto.Email));
 
         //No permitimos quedarnos sin ningun administrador activo
         var admins = await _userManager.GetUsersForClaimAsync(new Claim("admin", "true"));
         if (admins.Count(x => x.IsActive) <= 1)
-            throw new BadRequestException("No se puede quitar el último administrador");
+            throw new BadRequestException(Texts.Get("Error.LastAdminRole"));
 
         await _userManager.RemoveClaimAsync(user, new Claim("admin", "true"));
     }
@@ -77,7 +77,7 @@ public class AuthService : IAuthService
     private async Task<AuthResponse> GetJwtToken(string email)
     {
         var user = await _userManager.FindByEmailAsync(email)
-            ?? throw new BadRequestException($"El usuario con email {email} no existe");
+            ?? throw new BadRequestException(Texts.Get("Error.UserEmailNotFound", email));
 
         var claims = new List<Claim>
         {

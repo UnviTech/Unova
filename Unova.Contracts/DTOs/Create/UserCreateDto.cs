@@ -2,18 +2,18 @@ namespace Unova.Contracts.DTOs.Create;
 
 public class UserCreateDto
 {
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [EmailAddress(ErrorMessage = "Email no válido")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Email))]
     public string Email { get; set; } = string.Empty;
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(9, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(9, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string CIF { get; set; } = string.Empty;
-    [Required(ErrorMessage = "Campo obligatorio")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
     public string Password { get; set; } = string.Empty;
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [StringLength(25, ErrorMessage = "Máximo {1} caracteres")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [StringLength(25, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.MaxLength))]
     public string UserName { get; set; } = string.Empty;
 
-    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una opción")]
+    [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Select))]
     public int LanguageID { get; set; }
 }

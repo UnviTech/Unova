@@ -2,6 +2,6 @@
 @layout MainLayout
 @attribute [AllowAnonymous]
 
-<PageTitle>Página no encontrada - Unova</PageTitle>
-<EmptyState Title="Esta página no existe" Text="Puede que la dirección esté mal escrita o que el elemento se haya eliminado."
-            Action="Ir al inicio" Href="/" />
+<PageTitle>@Texts.Get("App.NotFoundPage") - Unova</PageTitle>
+<EmptyState Title="@Texts.Get("App.NotFoundTitle")" Text="@Texts.Get("App.NotFoundText")"
+            Action="@Texts.Get("Common.GoHome")" Href="/" />

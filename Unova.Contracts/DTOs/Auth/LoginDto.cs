@@ -2,9 +2,9 @@
 
 public class LoginDto
 {
-    [Required(ErrorMessage = "Campo obligatorio")]
-    [EmailAddress(ErrorMessage = "Email no válido")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Email))]
     public string Email { get; set; } = string.Empty;
-    [Required(ErrorMessage = "Campo obligatorio")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Required))]
     public string Password { get; set; } = string.Empty;
 }

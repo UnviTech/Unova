@@ -35,6 +35,7 @@ API REST en ASP.NET Core y aplicación web en Blazor.
 - [📡 Endpoints](#-endpoints)
 - [🚀 Puesta en marcha](#-puesta-en-marcha)
 - [⚙️ Configuración](#️-configuración)
+- [🌍 Traducciones](#-traducciones)
 - [❗ Gestión de errores](#-gestión-de-errores)
 - [🗺️ Roadmap](#️-roadmap)
 - [📄 Licencia](#-licencia)
@@ -53,7 +54,7 @@ API REST en ASP.NET Core y aplicación web en Blazor.
 | 📤 **Exportación** | Libros, ejemplares, ubicaciones, categorías y autores en Excel o CSV, solo para administradores. |
 | 🔐 **Seguridad** | JWT + ASP.NET Identity, con roles **usuario** y **admin**. Solo los administradores pueden exportar datos y crear usuarios. Las reservas se asignan siempre al usuario del token. |
 | 👤 **Baja lógica** | Los usuarios no se borran: se dan de baja y pueden reactivarse, sin perder su historial. |
-| 🌍 **Multiidioma** | Recursos de texto traducibles según el idioma de cada usuario (ES, EN, EU, FR). |
+| 🌍 **Multiidioma** | Interfaz, avisos y mensajes de error en español e inglés, según el idioma de cada usuario. |
 | 🖥️ **Aplicación web** | Frontend en Blazor con catálogo y reservas para usuarios, y panel de administración. Tema claro y oscuro, adaptado a móvil. |
 | 📘 **Documentación interactiva** | OpenAPI + Scalar para probar la API desde el navegador. |
 
@@ -105,7 +106,8 @@ Unova
 ├── Unova.Web              → Frontend Blazor (Interactive Server + MudBlazor). Solo habla con la API
 │   ├── Components         → Páginas, layout y componentes compartidos
 │   └── Services           → Cliente de la API, sesión, tema y fechas
-├── Unova.Contracts        → DTOs y respuestas, compartidos por la API y el frontend
+├── Unova.Contracts        → DTOs, respuestas y textos, compartidos por la API y el frontend
+│   └── Resources          → Textos en español (Texts.resx) e inglés (Texts.en.resx)
 ├── Unova.App              → Lógica de negocio
 │   ├── BackgroundServices → Caducidad de reservas
 │   ├── Contracts          → Interfaces de los servicios
@@ -134,7 +136,6 @@ erDiagram
     BOOK     ||--o{ INVENTORY : "se inventaría en"
     USER     ||--o{ INVENTORY : registra
     LANGUAGE ||--o{ USER      : "idioma de"
-    LANGUAGE ||--o{ RESOURCE  : traduce
 
     BOOK {
         string Title
@@ -205,7 +206,7 @@ Authorization: Bearer <token>
 | Acción | 👤 Usuario | 🛡️ Admin |
 |---|:---:|:---:|
 | Registrarse e iniciar sesión | ❌ | ✅ |
-| Consultar el catálogo (libros, ejemplares, autores, categorías, idiomas, ubicaciones, direcciones, recursos) | ✅ | ✅ |
+| Consultar el catálogo (libros, ejemplares, autores, categorías, idiomas, ubicaciones, direcciones) | ✅ | ✅ |
 | Exportar libros, ejemplares, ubicaciones, categorías y autores a Excel o CSV | ❌ | ✅ |
 | Crear, editar y eliminar en el catálogo | ❌ | ✅ |
 | Editar su propio nombre de usuario e idioma | ✅ | ✅ |
@@ -299,22 +300,6 @@ Todos siguen el mismo patrón:
 </details>
 
 <details>
-<summary>🌍 <b>Recursos de texto</b> · <code>/api/resources</code></summary>
-
-| Método | Ruta | Acceso | Descripción |
-|---|---|:---:|---|
-| `GET` | `/api/resources` | 🔑 | Listado |
-| `GET` | `/api/resources/page` | 🔑 | Listado por páginas |
-| `GET` | `/api/resources/{id}` | 🔑 | Recurso por ID |
-| `GET` | `/api/resources/detail/{id}` | 🔑 | Detalle con su idioma |
-| `GET` | `/api/resources/rsc/{code}` | 🔑 | Texto del recurso en el idioma del usuario |
-| `POST` | `/api/resources` | 🛡️ | Crear |
-| `PUT` | `/api/resources/{id}` | 🛡️ | Editar |
-| `DELETE` | `/api/resources/{id}` | 🛡️ | Eliminar |
-
-</details>
-
-<details>
 <summary>📊 <b>Inventarios</b> · <code>/api/inventories</code></summary>
 
 | Método | Ruta | Acceso | Descripción |
@@ -402,7 +387,9 @@ dotnet user-secrets set "ADMIN_PASSWORD" "<tu-contraseña>" --project Unova.API
 dotnet ef database update --project Unova.Infrastructure --startup-project Unova.API
 ```
 
-Se crean las tablas y se cargan los datos iniciales: 4 idiomas, 3 autores, 3 categorías y el usuario administrador.
+Se crean las tablas y se cargan los datos iniciales: idiomas, 3 autores, 3 categorías y el usuario administrador.
+
+Los idiomas están en `Unova.Infrastructure/Seed/languages.json`. Al ejecutar el comando se añaden los que falten.
 
 ### 4️⃣ Ejecutar
 
@@ -448,6 +435,17 @@ En `Unova.Web`:
 
 > [!CAUTION]
 > No subas claves reales al repositorio. Usa user-secrets en local y variables de entorno en producción.
+
+---
+
+## 🌍 Traducciones
+
+Los textos de la web y los mensajes de la API están en `Unova.Contracts/Resources`: `Texts.resx` (español) y `Texts.en.resx` (inglés). Los que no tienen traducción salen en español.
+
+- **Web:** usa el idioma del perfil o, sin sesión, el del navegador.
+- **API:** usa la cabecera `Accept-Language`. Sin ella, responde en español.
+
+Para añadir un idioma, crea su `Texts.<código>.resx` e inclúyelo en `LanguageRules.CULTURES` y en `languages.json`.
 
 ---
 

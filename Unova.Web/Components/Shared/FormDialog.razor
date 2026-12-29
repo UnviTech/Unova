@@ -12,7 +12,7 @@
         </EditForm>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Volver</MudButton>
-        <MudButton ButtonType="ButtonType.Submit" form="@formID" Color="Color.Primary" Variant="Variant.Filled" Disabled="saving">@SubmitText</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@Texts.Get("Common.Back")</MudButton>
+        <MudButton ButtonType="ButtonType.Submit" form="@formID" Color="Color.Primary" Variant="Variant.Filled" Disabled="saving">@Texts.Get("Common.Save")</MudButton>
     </DialogActions>
 </MudDialog>

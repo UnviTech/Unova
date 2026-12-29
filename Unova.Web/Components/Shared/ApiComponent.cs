@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
+using Unova.Contracts;
 using Unova.Web.Services;
 
 namespace Unova.Web.Components.Shared;
@@ -52,5 +53,5 @@ public abstract class ApiComponent : ComponentBase
     }
 
     protected async Task<bool> Confirm(string title, string text, string yes) =>
-        await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: "Volver") is true;
+        await Dialogs.ShowMessageBoxAsync(title, text, yesText: yes, cancelText: Texts.Get("Common.Back")) is true;
 }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using MudBlazor;
+using Unova.Contracts;
 using Unova.Web.Services;
 
 namespace Unova.Web.Components.Shared;
@@ -23,9 +24,9 @@ public partial class CrudPage<T, TForm>
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter] public string? Text { get; set; }
     [Parameter, EditorRequired] public string Endpoint { get; set; } = "";
-    [Parameter] public string NewText { get; set; } = "Añadir";
-    [Parameter] public string EditText { get; set; } = "Editar";
-    [Parameter] public string EmptyText { get; set; } = "Todavía no hay nada aquí. Añade el primer registro.";
+    [Parameter] public string? NewText { get; set; }
+    [Parameter] public string? EditText { get; set; }
+    [Parameter] public string? EmptyText { get; set; }
     [Parameter, EditorRequired] public RenderFragment Columns { get; set; } = default!;
     [Parameter] public RenderFragment? Filters { get; set; }
     [Parameter] public RenderFragment<T>? RowActions { get; set; }
@@ -43,7 +44,7 @@ public partial class CrudPage<T, TForm>
     [Parameter] public Func<FormContext<TForm>, object>? ToBody { get; set; }
     [Parameter] public Func<Task>? LoadLookups { get; set; }
     [Parameter] public bool CanDelete { get; set; } = true;
-    [Parameter] public string DeleteNote { get; set; } = "No se puede deshacer.";
+    [Parameter] public string? DeleteNote { get; set; }
 
     //Entidad de api/export. Sin ella no se muestra el boton
     [Parameter] public string? ExportEntity { get; set; }
@@ -142,7 +143,7 @@ public partial class CrudPage<T, TForm>
 
         if (await dialog.Result is { Canceled: false })
         {
-            Snackbar.Add("Cambios guardados", Severity.Success);
+            Snackbar.Add(Texts.Get("Common.Saved"), Severity.Success);
             await Refresh();
         }
     }
@@ -158,8 +159,8 @@ public partial class CrudPage<T, TForm>
 
     private async Task Delete(T item)
     {
-        if (await Confirm($"¿Eliminar {Name(item)}?", DeleteNote, "Eliminar")
-            && await Run(() => Api.Delete($"{Endpoint}/{item.ID}"), "Eliminado"))
+        if (await Confirm(Texts.Get("Common.DeleteConfirm", Name(item)), DeleteNote ?? Texts.Get("Common.DeleteNote"), Texts.Get("Common.Delete"))
+            && await Run(() => Api.Delete($"{Endpoint}/{item.ID}"), Texts.Get("Common.Deleted")))
             await Refresh();
     }
 }

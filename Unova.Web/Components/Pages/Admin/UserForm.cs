@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Unova.Contracts;
 using Unova.Contracts.DTOs.Create;
 
 namespace Unova.Web.Components.Pages.Admin;
@@ -9,7 +10,7 @@ public class UserForm : UserUpdateDto
     public bool IsNew { get; init; }
 
     [RequiredForNew]
-    [EmailAddress(ErrorMessage = "Email no válido")]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.Email))]
     public string? Email { get; set; }
 
     [RequiredForNew]
@@ -25,7 +26,7 @@ public class UserForm : UserUpdateDto
 
         protected override ValidationResult? IsValid(object? value, ValidationContext context) =>
             context.ObjectInstance is UserForm { IsNew: true } && string.IsNullOrWhiteSpace(value as string)
-                ? new ValidationResult("Campo obligatorio", [context.MemberName!])
+                ? new ValidationResult(ValidationTexts.Required, [context.MemberName!])
                 : ValidationResult.Success;
     }
 }
