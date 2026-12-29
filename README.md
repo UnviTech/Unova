@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📚 Unova
+<h1><img src="docs/logo.svg" alt="Unova" width="640"></h1>
 
 **Gestión de bibliotecas: catálogo, ejemplares, ubicaciones, reservas e inventarios.**
 

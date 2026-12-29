@@ -42,7 +42,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--mud-palette-pri
 .app-bar .mud-toolbar { gap: 8px; }
 .page { max-width: 1240px; margin: 0 auto; padding: 36px 32px 72px; }
 
-.brand { display: flex; align-items: center; gap: 12px; padding: 20px 22px 16px; font-family: var(--book); font-size: 1.375rem; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+/* Logo (Components/Shared/Logo.razor): hereda el color del texto y la nova lleva el acento del tema */
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo-mark { width: 36px; height: 36px; flex: none; }
+.logo-word { width: 94px; height: 16px; flex: none; }
+.logo-nova { fill: var(--u-accent); }
+
+.brand { display: flex; padding: 20px 22px 16px; color: #fff; }
 .brand:focus-visible { outline-color: #fff; outline-offset: -4px; }
 .nav .mud-nav-link { position: relative; border-radius: 0 var(--radius) var(--radius) 0; margin: 1px 12px 1px 0; width: calc(100% - 12px); padding: 8px 12px 8px 22px; }
 .nav .mud-nav-link:hover { background: rgba(255, 255, 255, .06); }
@@ -196,7 +202,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--mud-palette-pri
 .auth-shelf { display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding: 0 6%; background: var(--u-drawer); border-bottom: 28px solid color-mix(in srgb, var(--u-drawer) 70%, #000); overflow: hidden; }
 .spine { flex: 1 1 0; max-width: 64px; border-radius: 3px 3px 0 0; background: linear-gradient(var(--foil), var(--foil)) 50% 12% / 60% 2px no-repeat, linear-gradient(var(--foil), var(--foil)) 50% 15% / 60% 2px no-repeat, linear-gradient(#fff, #fff) 50% 88% / 70% 34px no-repeat, var(--cloth); }
 .auth-main { align-self: center; width: 100%; max-width: 420px; margin: 0 auto; padding: 40px 24px; }
-.auth-brand { display: flex; align-items: center; gap: 12px; margin: 0 0 36px; font-family: var(--book); font-size: 1.375rem; font-weight: 600; }
+.auth-brand { margin: 0 0 36px; }
+.auth-brand .logo { gap: 16px; }
+.auth-brand .logo-mark { width: 52px; height: 52px; }
+.auth-brand .logo-word { width: 142px; height: 24px; }
 .auth h1 { margin: 0 0 22px; font-family: var(--book); font-size: 2.25rem; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
 .auth a { color: var(--u-primary); font-weight: 700; text-decoration: underline; }
 .auth-form { display: flex; flex-direction: column; margin-bottom: 20px; }
