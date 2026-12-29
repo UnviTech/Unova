@@ -29,6 +29,12 @@ public class BookingService : IBookingService
         return bookings;
     }
 
+    public Task<PageResponse<BookingReadDto>> GetPage(PageQuery query) =>
+        _context.Bookings
+            .AsNoTracking()
+            .ProjectTo<BookingReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<IEnumerable<BookingReadDto>> GetBookingsByUserAsync(int userID)
     {
         var userExists = await _userManager.Users

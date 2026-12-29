@@ -23,6 +23,12 @@ public class ResourceService : IResourceService
         return resources;
     }
 
+    public Task<PageResponse<ResourceReadDto>> GetPage(PageQuery query) =>
+        _context.Resources
+            .AsNoTracking()
+            .ProjectTo<ResourceReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<ResourceReadDto> GetByID(int ID)
     {
         var resource = await _context.Resources

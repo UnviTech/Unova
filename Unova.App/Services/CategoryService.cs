@@ -21,6 +21,12 @@ public class CategoryService : ICategoryService
         return categories;
     }
 
+    public Task<PageResponse<CategoryReadDto>> GetPage(PageQuery query) =>
+        _context.Categories
+            .AsNoTracking()
+            .ProjectTo<CategoryReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<CategoryReadDto> GetByID(int ID)
     {
         var category = await _context.Categories

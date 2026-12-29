@@ -21,6 +21,12 @@ public class CopyService : ICopyService
         return copies;
     }
 
+    public Task<PageResponse<CopyReadDto>> GetPage(PageQuery query) =>
+        _context.Copies
+            .AsNoTracking()
+            .ProjectTo<CopyReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<CopyReadDto> GetByID(int ID)
     {
         var copy = await _context.Copies

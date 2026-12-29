@@ -21,6 +21,12 @@ public class AddressService : IAddressService
         return addresses;
     }
 
+    public Task<PageResponse<AddressReadDto>> GetPage(PageQuery query) =>
+        _context.Addresses
+            .AsNoTracking()
+            .ProjectTo<AddressReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<AddressReadDto> GetByID(int ID)
     {
         var address = await _context.Addresses

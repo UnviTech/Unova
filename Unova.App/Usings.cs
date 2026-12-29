@@ -2,11 +2,13 @@
 global using AutoMapper.QueryableExtensions;
 global using Microsoft.EntityFrameworkCore;
 global using Unova.App.Contracts;
+global using Unova.App.Extensions;
 global using Unova.Contracts;
 global using Unova.Contracts.DTOs.Common;
 global using Unova.Contracts.DTOs.Create;
 global using Unova.Contracts.DTOs.Detail;
 global using Unova.Contracts.DTOs.Read;
+global using Unova.Contracts.Responses;
 global using Unova.Domain;
 global using Unova.Domain.Entities;
 global using Unova.Domain.Exceptions;

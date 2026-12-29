@@ -2,7 +2,7 @@
 
 <CrudPage T="ResourceReadDto" TForm="ResourceCreateDto" Title="Textos" Text="Textos traducidos que la API sirve según el idioma de cada usuario."
           Endpoint="api/resources" NewText="Nuevo texto" EditText="Editar texto" Name="@(x => $"{x.Code} ({x.LanguageCode})")"
-          SearchText="@(x => $"{x.Code} {x.Text} {x.Description}")" Filter="x => language == 0 || x.LanguageID == language"
+          SearchText="@(x => $"{x.Code} {x.Text} {x.Description}")" Filter="x => language == 0 || x.LanguageID == language" FilterValue="language"
           NewForm="() => new()" ToForm="x => new() { Code = x.Code, Text = x.Text, Description = x.Description, LanguageID = x.LanguageID }"
           LoadLookups="LoadLookups">
     <Filters>

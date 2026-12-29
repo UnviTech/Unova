@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components.Authorization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using Unova.Contracts.Responses;
 
 namespace Unova.Web.Services;
 
@@ -22,6 +23,9 @@ public class ApiClient(
     }
 
     public Task<List<T>> List<T>(string path) => Get<List<T>>(path);
+
+    public Task<PageResponse<T>> Page<T>(string endpoint, int page, int pageSize) =>
+        Get<PageResponse<T>>($"{endpoint}/page?page={page}&pageSize={pageSize}");
 
     public async Task Post(string path, object? body = null) =>
         (await Send(HttpMethod.Post, path, body, await CurrentToken())).Dispose();

@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 
 using Unova.API.Controllers.Common;
 using Unova.App.Contracts;
+using Unova.Contracts.DTOs.Common;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.DTOs.Read;
+using Unova.Contracts.Responses;
 
 namespace Unova.API.Controllers;
 
@@ -22,6 +24,10 @@ public class AuthorController : UnovaController
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AuthorReadDto>>> Get() =>
         Ok(await _authorService.GetAll());
+
+    [HttpGet("page")]
+    public async Task<ActionResult<PageResponse<AuthorReadDto>>> GetPage([FromQuery] PageQuery query) =>
+        Ok(await _authorService.GetPage(query));
 
     [HttpGet]
     [Route("{id:int}")]

@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 
 using Unova.API.Controllers.Common;
 using Unova.App.Contracts;
+using Unova.Contracts.DTOs.Common;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.DTOs.Read;
+using Unova.Contracts.Responses;
 
 namespace Unova.API.Controllers;
 
@@ -22,6 +24,10 @@ public class BookController : UnovaController
     [HttpGet]
     public async Task<ActionResult<IEnumerable<BookReadDto>>> Get() =>
         Ok(await _bookService.GetAll());
+
+    [HttpGet("page")]
+    public async Task<ActionResult<PageResponse<BookReadDto>>> GetPage([FromQuery] PageQuery query) =>
+        Ok(await _bookService.GetPage(query));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<BookReadDto>> GetById([FromRoute] int id) =>

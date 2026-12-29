@@ -6,8 +6,6 @@ namespace Unova.Web.Components.Pages;
 
 public partial class Catalog
 {
-    private const int PAGE_SIZE = 24;
-
     private List<BookReadDto> books = [];
     private Dictionary<int, string> categories = [];
     private Dictionary<int, string> authors = [];
@@ -16,6 +14,7 @@ public partial class Catalog
     private int author;
     private bool onlyAvailable;
     private int page = 1;
+    private int pageSize = 25;
     private (int?, int?) lastLink;
 
     [SupplyParameterFromQuery(Name = "categoria")] private int? CategoryLink { get; set; }
@@ -28,8 +27,8 @@ public partial class Catalog
         .Where(x => TextSearch.Matches($"{x.Title} {x.AuthorName} {x.ISBN}", query))
         .ToList();
 
-    private IEnumerable<BookReadDto> PageResults => Results.Skip((page - 1) * PAGE_SIZE).Take(PAGE_SIZE);
-    private int PageCount => (int)Math.Ceiling(Results.Count / (double)PAGE_SIZE);
+    private IEnumerable<BookReadDto> PageResults => Results.Skip((page - 1) * pageSize).Take(pageSize);
+    private int PageCount => (int)Math.Ceiling(Results.Count / (double)pageSize);
 
     protected override void OnParametersSet()
     {
@@ -55,6 +54,8 @@ public partial class Catalog
     private void FilterByCategory(int value) => (category, page) = (value, 1);
     private void FilterByAuthor(int value) => (author, page) = (value, 1);
     private void FilterByAvailable(bool value) => (onlyAvailable, page) = (value, 1);
+
+    private void ChangePageSize(int value) => (pageSize, page) = (value, 1);
 
     private void Clear() => (query, category, author, onlyAvailable, page) = (null, 0, 0, false, 1);
 }

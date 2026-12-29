@@ -248,6 +248,7 @@ Authorization: Bearer <token>
 | Método | Ruta | Acceso | Descripción |
 |---|---|:---:|---|
 | `GET` | `/api/users` | 🛡️ | Lista usuarios |
+| `GET` | `/api/users/page` | 🛡️ | Usuarios por páginas |
 | `GET` | `/api/users/me` | 🔑 | Datos del usuario autenticado |
 | `GET` | `/api/users/{id}` | 🛡️ | Usuario por ID |
 | `GET` | `/api/users/detail/{id}` | 🛡️ | Detalle con reservas e inventarios |
@@ -265,6 +266,7 @@ Authorization: Bearer <token>
 | Método | Ruta | Acceso | Descripción |
 |---|---|:---:|---|
 | `GET` | `/api/bookings` | 🛡️ | Todas las reservas |
+| `GET` | `/api/bookings/page` | 🛡️ | Reservas por páginas |
 | `GET` | `/api/bookings/me` | 🔑 | Reservas del usuario autenticado |
 | `GET` | `/api/bookings/user/{userID}` | 🛡️ | Reservas de un usuario |
 | `GET` | `/api/bookings/{id}` | 🔑 | Reserva por ID (propietario o admin) |
@@ -283,6 +285,7 @@ Todos siguen el mismo patrón:
 | Método | Ruta | Acceso | Descripción |
 |---|---|:---:|---|
 | `GET` | `/api/{recurso}` | 🔑 | Listado |
+| `GET` | `/api/{recurso}/page` | 🔑 | Listado por páginas |
 | `GET` | `/api/{recurso}/{id}` | 🔑 | Elemento por ID |
 | `GET` | `/api/{recurso}/detail/{id}` | 🔑 | Detalle con sus relaciones |
 | `POST` | `/api/{recurso}` | 🛡️ | Crear |
@@ -301,6 +304,7 @@ Todos siguen el mismo patrón:
 | Método | Ruta | Acceso | Descripción |
 |---|---|:---:|---|
 | `GET` | `/api/resources` | 🔑 | Listado |
+| `GET` | `/api/resources/page` | 🔑 | Listado por páginas |
 | `GET` | `/api/resources/{id}` | 🔑 | Recurso por ID |
 | `GET` | `/api/resources/detail/{id}` | 🔑 | Detalle con su idioma |
 | `GET` | `/api/resources/rsc/{code}` | 🔑 | Texto del recurso en el idioma del usuario |
@@ -316,6 +320,7 @@ Todos siguen el mismo patrón:
 | Método | Ruta | Acceso | Descripción |
 |---|---|:---:|---|
 | `GET` | `/api/inventories` | 🛡️ | Listado |
+| `GET` | `/api/inventories/page` | 🛡️ | Listado por páginas |
 | `GET` | `/api/inventories/{id}` | 🛡️ | Inventario por ID |
 | `GET` | `/api/inventories/detail/{id}` | 🛡️ | Detalle con libro y usuario |
 | `POST` | `/api/inventories` | 🛡️ | Hace el recuento de un libro |
@@ -332,6 +337,29 @@ Todos siguen el mismo patrón:
 | `GET` | `/api/export/csv/{entity}` | 🔑 | CSV de una entidad (separado por `;`, UTF-8) |
 
 **Entidades:** `books` · `copies` · `locations` · `categories` · `authors`
+
+</details>
+
+<details>
+<summary>📄 <b>Paginación</b> · <code>/api/{recurso}/page</code></summary>
+
+| Parámetro | Por defecto | Descripción |
+|---|:---:|---|
+| `page` | `1` | Número de página |
+| `pageSize` | `25` | Registros por página, 100 como máximo |
+
+Los registros salen del más reciente al más antiguo.
+
+`GET /api/books/page?page=2&pageSize=25` devuelve:
+
+```json
+{
+  "items": [ … ],
+  "total": 60,
+  "page": 2,
+  "pageSize": 25
+}
+```
 
 </details>
 
@@ -458,7 +486,7 @@ Todos los errores devuelven el mismo formato:
 - [ ] Préstamo y devolución de ejemplares
 - [x] Cancelar reservas sin borrarlas (estado `Cancelled`)
 - [ ] Bloqueo de cuenta tras varios intentos fallidos
-- [ ] Paginación en los listados
+- [x] Paginación en los listados
 
 ---
 

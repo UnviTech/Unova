@@ -6,6 +6,7 @@ public interface IUnovaContract<TRead, TDetail, TCreate>
     where TCreate : class
 {
     Task<IEnumerable<TRead>> GetAll();
+    Task<PageResponse<TRead>> GetPage(PageQuery query);
     Task<TRead> GetByID(int ID);
     Task<TDetail> GetDetail(int ID);
     Task<TRead> Create(TCreate entity);

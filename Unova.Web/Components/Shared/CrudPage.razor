@@ -13,7 +13,7 @@
 
 <PageState Loading="Loading" Error="@Error" OnRetry="Reload">
     <div class="toolbar">
-        <MudTextField @bind-Value="query" Immediate="true" DebounceInterval="200" Placeholder="Buscar" Clearable="true"
+        <MudTextField T="string" Value="query" ValueChanged="SearchBy" Immediate="true" DebounceInterval="200" Placeholder="Buscar" Clearable="true"
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Search"
                       Variant="Variant.Outlined" Margin="Margin.Dense" Class="toolbar-search" aria-label="Buscar" />
         @Filters
@@ -26,7 +26,7 @@
             </MudMenu>
         }
     </div>
-    <MudDataGrid T="T" Items="items" QuickFilter="Visible" Elevation="0" Hover="true" Dense="true" Class="grid"
+    <MudDataGrid T="T" @ref="grid" ServerData="LoadPage" Elevation="0" Hover="true" Dense="true" Class="grid"
                  SortMode="SortMode.Single" Filterable="false" ShowColumnOptions="false" ShowMenuIcon="false" RowsPerPage="25">
         <Columns>
             @Columns
@@ -50,8 +50,21 @@
             </TemplateColumn>
         </Columns>
         <NoRecordsContent>
-            <p class="grid-empty">@(items.Count == 0 ? EmptyText : "Ningún resultado coincide con la búsqueda.")</p>
+            @if (gridError is not null)
+            {
+                <MudAlert Severity="Severity.Error">
+                    <div>@gridError</div>
+                    <MudButton Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined" Class="mt-2" OnClick="() => grid!.ReloadServerData()">Reintentar</MudButton>
+                </MudAlert>
+            }
+            else
+            {
+                <p class="grid-empty">@(IsFiltered ? "Ningún resultado coincide con la búsqueda." : EmptyText)</p>
+            }
         </NoRecordsContent>
+        <LoadingContent>
+            <p class="grid-empty">Cargando…</p>
+        </LoadingContent>
         <PagerContent>
             <MudDataGridPager T="T" PageSizeOptions="[25, 50, 100]" RowsPerPageString="Filas por página:" InfoFormat="{first_item}-{last_item} de {all_items}" />
         </PagerContent>

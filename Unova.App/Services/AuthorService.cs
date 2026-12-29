@@ -23,6 +23,12 @@ public class AuthorService : IAuthorService
         return authors;
     }
 
+    public Task<PageResponse<AuthorReadDto>> GetPage(PageQuery query) =>
+        _context.Authors
+            .AsNoTracking()
+            .ProjectTo<AuthorReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<AuthorReadDto> GetByID(int ID)
     {
         var author = await _context.Authors

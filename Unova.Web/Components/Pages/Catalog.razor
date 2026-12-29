@@ -32,9 +32,18 @@
                 <BookCard Book="book" @key="book.ID" />
             }
         </div>
-        @if (PageCount > 1)
-        {
-            <MudPagination Count="PageCount" @bind-Selected="page" Color="Color.Primary" Class="mt-6" />
-        }
+        <div class="pager">
+            @if (PageCount > 1)
+            {
+                <MudPagination Count="PageCount" @bind-Selected="page" Color="Color.Primary" />
+            }
+            <MudSelect T="int" Value="pageSize" ValueChanged="ChangePageSize" Label="Libros por página"
+                       Variant="Variant.Outlined" Margin="Margin.Dense" Class="pager-size">
+                @foreach (var size in new[] { 25, 50, 100 })
+                {
+                    <MudSelectItem T="int" Value="size">@size</MudSelectItem>
+                }
+            </MudSelect>
+        </div>
     }
 </PageState>

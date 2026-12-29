@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 
 using Unova.API.Controllers.Common;
 using Unova.App.Contracts;
+using Unova.Contracts.DTOs.Common;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.DTOs.Read;
+using Unova.Contracts.Responses;
 
 namespace Unova.API.Controllers;
 
@@ -22,6 +24,10 @@ public class AddressController : UnovaController
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AddressReadDto>>> Get() =>
         Ok(await _addressService.GetAll());
+
+    [HttpGet("page")]
+    public async Task<ActionResult<PageResponse<AddressReadDto>>> GetPage([FromQuery] PageQuery query) =>
+        Ok(await _addressService.GetPage(query));
 
     [HttpGet]
     [Route("{id:int}")]

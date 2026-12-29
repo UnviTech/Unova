@@ -23,6 +23,12 @@ public class BookService : IBookService
         return books;
     }
 
+    public Task<PageResponse<BookReadDto>> GetPage(PageQuery query) =>
+        _context.Books
+            .AsNoTracking()
+            .ProjectTo<BookReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<BookReadDto> GetByID(int ID)
     {
         var book = await _context.Books

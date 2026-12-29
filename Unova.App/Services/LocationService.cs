@@ -21,6 +21,12 @@ public class LocationService : ILocationService
         return locations;
     }
 
+    public Task<PageResponse<LocationReadDto>> GetPage(PageQuery query) =>
+        _context.Locations
+            .AsNoTracking()
+            .ProjectTo<LocationReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<LocationReadDto> GetByID(int ID)
     {
         var location = await _context.Locations

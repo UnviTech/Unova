@@ -13,8 +13,12 @@ public partial class CrudPage<T, TForm>
 
     //Sin rol admin el listado es de solo lectura, igual que en la API
     private bool isAdmin;
-    private List<T> items = [];
+    private MudDataGrid<T>? grid;
+    private string? gridError;
     private string? query;
+    private int lastFilterValue;
+
+    private bool IsFiltered => !string.IsNullOrWhiteSpace(query) || FilterValue != 0;
 
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter] public string? Text { get; set; }
@@ -31,6 +35,9 @@ public partial class CrudPage<T, TForm>
     [Parameter, EditorRequired] public Func<T, string> Name { get; set; } = default!;
     [Parameter] public Func<T, string>? SearchText { get; set; }
     [Parameter] public Func<T, bool>? Filter { get; set; }
+
+    //Opcion elegida en Filters. Al cambiar, el listado vuelve a la primera pagina. El 0 es sin filtro
+    [Parameter] public int FilterValue { get; set; }
     [Parameter] public Func<TForm>? NewForm { get; set; }
     [Parameter] public Func<T, TForm>? ToForm { get; set; }
     [Parameter] public Func<FormContext<TForm>, object>? ToBody { get; set; }
@@ -45,16 +52,78 @@ public partial class CrudPage<T, TForm>
     {
         isAdmin = (await Authentication).User.HasClaim(x => x.Type == "admin");
 
-        var lookups = LoadLookups?.Invoke() ?? Task.CompletedTask;
-        var list = Api.List<T>(Endpoint);
-        await Task.WhenAll(lookups, list);
-        items = list.Result.OrderByDescending(x => x.ID).ToList();
+        if (LoadLookups is not null)
+            await LoadLookups();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (lastFilterValue == FilterValue) return;
+
+        lastFilterValue = FilterValue;
+        await FirstPage();
+    }
+
+    private async Task<GridData<T>> LoadPage(GridState<T> state, CancellationToken token)
+    {
+        GridData<T> data;
+        string? error = null;
+        try
+        {
+            data = await ReadPage(state);
+        }
+        catch (ApiException ex)
+        {
+            data = new() { Items = [], TotalItems = 0 };
+            error = ex.Message;
+        }
+
+        //Una carga mas reciente ya se ocupa del mensaje
+        if (!token.IsCancellationRequested)
+            gridError = error;
+        return data;
+    }
+
+    private async Task<GridData<T>> ReadPage(GridState<T> state)
+    {
+        var sort = state.SortDefinitions.FirstOrDefault();
+        if (!IsFiltered && sort is null)
+        {
+            var page = await Api.Page<T>(Endpoint, state.Page + 1, state.PageSize);
+            return new() { Items = page.Items, TotalItems = page.Total };
+        }
+
+        //La API solo pagina: para buscar, filtrar u ordenar hace falta el listado completo
+        var items = (await Api.List<T>(Endpoint)).Where(Visible).OrderByDescending(x => x.ID).ToList();
+        if (sort is not null)
+            items = (sort.Descending ? items.OrderByDescending(sort.SortFunc, sort.Comparer) : items.OrderBy(sort.SortFunc, sort.Comparer)).ToList();
+
+        return new() { Items = items.Skip(state.Page * state.PageSize).Take(state.PageSize), TotalItems = items.Count };
+    }
+
+    private Task SearchBy(string? value)
+    {
+        query = value;
+        return FirstPage();
+    }
+
+    private async Task FirstPage()
+    {
+        if (grid is null) return;
+
+        //Cambiar de pagina ya recarga los datos
+        if (grid.CurrentPage > 0)
+            grid.NavigateTo(Page.First);
+        else
+            await grid.ReloadServerData();
     }
 
     public async Task Refresh()
     {
         await Reload();
         StateHasChanged();
+        if (grid is not null && Error is null)
+            await grid.ReloadServerData();
     }
 
     private bool Visible(T item) =>
@@ -74,7 +143,7 @@ public partial class CrudPage<T, TForm>
         if (await dialog.Result is { Canceled: false })
         {
             Snackbar.Add("Cambios guardados", Severity.Success);
-            await Reload();
+            await Refresh();
         }
     }
 
@@ -91,6 +160,6 @@ public partial class CrudPage<T, TForm>
     {
         if (await Confirm($"¿Eliminar {Name(item)}?", DeleteNote, "Eliminar")
             && await Run(() => Api.Delete($"{Endpoint}/{item.ID}"), "Eliminado"))
-            await Reload();
+            await Refresh();
     }
 }

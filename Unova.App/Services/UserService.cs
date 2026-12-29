@@ -32,6 +32,22 @@ public class UserService : IUserService
         return users;
     }
 
+    public async Task<PageResponse<UserReadDto>> GetPage(PageQuery query)
+    {
+        var adminIDs = AdminClaims().Select(x => x.UserId);
+        var page = await _userManager.Users
+            .AsNoTracking()
+            .ProjectTo<UserReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
+        var pageIDs = page.Items.Select(x => x.ID).ToList();
+        var pageAdminIDs = await adminIDs.Where(x => pageIDs.Contains(x)).ToListAsync();
+        foreach (var user in page.Items)
+            user.IsAdmin = pageAdminIDs.Contains(user.ID);
+
+        return page;
+    }
+
     public async Task<UserReadDto> GetByID(int ID) => await Read<UserReadDto>(ID);
 
     public async Task<UserDetailDto> GetDetail(int ID) => await Read<UserDetailDto>(ID);

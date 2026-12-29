@@ -2,7 +2,7 @@
 
 <CrudPage @ref="crud" T="UserReadDto" TForm="UserForm" Title="Usuarios" Endpoint="api/users"
           NewText="Nuevo usuario" EditText="Editar usuario" Name="x => x.UserName" SearchText="@(x => $"{x.UserName} {x.Email} {x.CIF}")"
-          Filter="x => state == 0 || x.IsActive == (state == 1)" CanDelete="false"
+          Filter="x => state == 0 || x.IsActive == (state == 1)" FilterValue="state" CanDelete="false"
           NewForm="() => new() { IsNew = true }" ToForm="x => new() { UserName = x.UserName, CIF = x.CIF, LanguageID = x.LanguageID }"
           ToBody="f => f.Model.ToBody()" LoadLookups="LoadLookups">
     <Filters>

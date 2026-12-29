@@ -22,6 +22,13 @@ public class InventoryService : IInventoryService
 
         return inventories;
     }
+
+    public Task<PageResponse<InventoryReadDto>> GetPage(PageQuery query) =>
+        _context.Inventories
+            .AsNoTracking()
+            .ProjectTo<InventoryReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<InventoryReadDto> GetByID(int ID)
     {
         var inventory = await _context.Inventories

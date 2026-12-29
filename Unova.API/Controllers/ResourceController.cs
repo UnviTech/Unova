@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Mvc;
 
 using Unova.API.Controllers.Common;
+using Unova.Contracts.DTOs.Common;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.DTOs.Read;
+using Unova.Contracts.Responses;
 
 namespace Unova.API.Controllers;
 
@@ -25,6 +27,10 @@ public class ResourceController : UnovaController
 
         return Ok(resources);
     }
+
+    [HttpGet("page")]
+    public async Task<ActionResult<PageResponse<ResourceReadDto>>> GetPage([FromQuery] PageQuery query) =>
+        Ok(await _resourceService.GetPage(query));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ResourceReadDto>> GetByID(

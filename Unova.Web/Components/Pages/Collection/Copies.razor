@@ -3,7 +3,7 @@
 <CrudPage T="CopyReadDto" TForm="CopyUpdateDto" Title="Ejemplares" Endpoint="api/copies" ExportEntity="copies"
           NewText="Nuevo ejemplar" EditText="Editar ejemplar" Name="x => x.Code" SearchText="@(x => $"{x.Code} {x.BookTitle} {x.LocationCode} {x.LocationName}")"
           NewForm="() => new()" ToForm="x => new() { Code = x.Code, BookID = x.BookID, LocationID = x.LocationID, IsActive = x.IsActive }"
-          LoadLookups="LoadLookups" Filter="x => state == 0 || State(x) == state"
+          LoadLookups="LoadLookups" Filter="x => state == 0 || State(x) == state" FilterValue="state"
           DeleteNote="Solo se puede eliminar si nunca se ha reservado. Si ya no está en la biblioteca, edítalo y sácalo de préstamo.">
     <Filters>
         <LookupField @bind-Value="state" Options="States" Label="Estado" Clearable="true" Class="toolbar-filter" />

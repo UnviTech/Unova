@@ -21,6 +21,12 @@ public class LanguageService : ILanguageService
         return languages;
     }
 
+    public Task<PageResponse<LanguageReadDto>> GetPage(PageQuery query) =>
+        _context.Languages
+            .AsNoTracking()
+            .ProjectTo<LanguageReadDto>(_mapper.ConfigurationProvider)
+            .ToPage(query);
+
     public async Task<LanguageReadDto> GetByID(int ID)
     {
         var language = await _context.Languages

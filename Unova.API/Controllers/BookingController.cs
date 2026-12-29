@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 
 using Unova.API.Controllers.Common;
 using Unova.App.Contracts;
+using Unova.Contracts.DTOs.Common;
 using Unova.Contracts.DTOs.Create;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.DTOs.Read;
+using Unova.Contracts.Responses;
 
 namespace Unova.API.Controllers;
 
@@ -23,6 +25,11 @@ public class BookingController : UnovaController
     [HttpGet]
     public async Task<ActionResult<IEnumerable<BookingReadDto>>> GetAll()
         => Ok(await _bookingService.GetAll());
+
+    [Authorize(Policy = "admin")]
+    [HttpGet("page")]
+    public async Task<ActionResult<PageResponse<BookingReadDto>>> GetPage([FromQuery] PageQuery query) =>
+        Ok(await _bookingService.GetPage(query));
 
     [HttpGet("me")]
     public async Task<ActionResult<IEnumerable<BookingReadDto>>> GetMine() =>
