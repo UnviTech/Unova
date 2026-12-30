@@ -136,7 +136,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--mud-palette-pri
         repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 1px, transparent 1px 3px),
         var(--cloth);
 }
-.cover-title { font-size: 1.1rem; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.cover-title { font-size: 1.1rem; font-weight: 500; line-height: 1.2; padding-bottom: .2em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .cover-author { font-size: .8125rem; font-style: italic; line-height: 1.25; }
 .cover-small { width: 20px; flex: none; padding: 0; border-radius: 1px 2px 2px 1px; box-shadow: none; }
 
