@@ -145,7 +145,7 @@
     <value>Show password</value>
   </data>
   <data name="Login.NoAccount" xml:space="preserve">
-    <value>No account? Ask an administrator for one, or send an email to unovaof.gmail.com.</value>
+    <value>No account? Ask an administrator for one, or send an email to unovaof@gmail.com.</value>
   </data>
   <data name="Layout.ToggleMenu" xml:space="preserve">
     <value>Show or hide the menu</value>
