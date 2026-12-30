@@ -18,7 +18,7 @@ API REST en ASP.NET Core y aplicación web en Blazor.
 ![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
 ![AutoMapper](https://img.shields.io/badge/AutoMapper-17-BE1E2D?style=flat-square)
 ![Scalar](https://img.shields.io/badge/Docs-Scalar%20%2F%20OpenAPI-1A1A1A?style=flat-square&logo=openapiinitiative&logoColor=white)
-![License](https://img.shields.io/badge/Licencia-Apache_2.0-D22128?style=flat-square&logo=apache&logoColor=white)
+![License](https://img.shields.io/badge/Licencia-Todos_los_derechos_reservados-555555?style=flat-square)
 ![Last commit](https://img.shields.io/github/last-commit/unai-dev/Unova?style=flat-square&label=último%20commit)
 
 </div>
@@ -490,7 +490,7 @@ Todos los errores devuelven el mismo formato:
 
 ## 📄 Licencia
 
-Distribuido bajo la licencia **Apache 2.0**. Consulta [`LICENSE.txt`](LICENSE.txt) para más información.
+© 2026 Unai Villar López. **Todos los derechos reservados.** Código publicado solo para consulta como portfolio. Consulta [`LICENSE.txt`](LICENSE.txt).
 
 <div align="center">
 
