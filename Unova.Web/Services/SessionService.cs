@@ -1,6 +1,8 @@
+using System.Security.Claims;
+
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using System.Security.Claims;
+
 using Unova.Contracts;
 using Unova.Contracts.DTOs.Detail;
 using Unova.Contracts.Responses;

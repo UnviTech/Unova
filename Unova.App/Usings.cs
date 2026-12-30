@@ -1,6 +1,8 @@
 ﻿global using AutoMapper;
 global using AutoMapper.QueryableExtensions;
+
 global using Microsoft.EntityFrameworkCore;
+
 global using Unova.App.Contracts;
 global using Unova.App.Extensions;
 global using Unova.Contracts;

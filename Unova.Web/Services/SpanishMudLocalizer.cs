@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Localization;
+
 using MudBlazor;
 
 namespace Unova.Web.Services;

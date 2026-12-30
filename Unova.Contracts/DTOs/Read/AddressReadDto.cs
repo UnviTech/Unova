@@ -1,6 +1,4 @@
-﻿using Unova.Contracts.DTOs.Common;
-
-namespace Unova.Contracts.DTOs.Read;
+﻿namespace Unova.Contracts.DTOs.Read;
 
 public class AddressReadDto : UnovaDTO
 {

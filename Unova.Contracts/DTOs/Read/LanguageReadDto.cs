@@ -1,5 +1,3 @@
-using Unova.Contracts.DTOs.Common;
-
 namespace Unova.Contracts.DTOs.Read;
 
 public class LanguageReadDto : UnovaDTO

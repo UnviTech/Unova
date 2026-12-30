@@ -132,10 +132,10 @@ public class BookingService : IBookingService
     {
         var booking = await _context.Bookings.FirstOrDefaultAsync(x => x.ID == bookingID)
             ?? throw new NotFoundException(Texts.Get("Error.BookingNotFound", bookingID));
-        
+
         if (booking.Status == EBookingStatus.Active)
             throw new BadRequestException(Texts.Get("Error.BookingActive"));
-        
+
         CheckOwner(booking.ID, booking.UserID);
 
         _context.Remove(booking);
@@ -153,7 +153,7 @@ public class BookingService : IBookingService
 
         booking.Status = EBookingStatus.Cancelled;
         booking.UpdatedAt = DateTime.UtcNow;
-        
+
         return await _context.SaveChangesAsync() > 0;
     }
 

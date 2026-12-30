@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+
 using Unova.Contracts;
 using Unova.Contracts.Responses;
 using Unova.Domain.Exceptions;

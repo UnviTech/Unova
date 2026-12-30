@@ -1,5 +1,4 @@
 using Unova.Contracts.DTOs.Auth;
-using Unova.Contracts.Responses;
 
 namespace Unova.App.Contracts;
 

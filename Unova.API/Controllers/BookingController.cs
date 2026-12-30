@@ -62,7 +62,7 @@ public class BookingController : UnovaController
         await _bookingService.Delete(id);
         return NoContent();
     }
-    
+
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Cancel(int ID) =>
         Ok(await _bookingService.Cancel(ID));

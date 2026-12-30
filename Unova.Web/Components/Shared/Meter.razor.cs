@@ -1,4 +1,5 @@
 using System.Globalization;
+
 using Microsoft.AspNetCore.Components;
 
 namespace Unova.Web.Components.Shared;
